@@ -457,7 +457,7 @@
       "model_reason": ""
     }
   ],
-  "confirmation_note": "用户授权完成软著材料；已选择核心CLI命令、数据库构建、物种层分析、菌株识别/丰度计算和批量处理源码。",
-  "confirmed_at": "2026-11-28T21:01:03+00:00",
+  "confirmation_note": "重新抽取：仅更新源码注释和代码材料，核心文件选择不变。",
+  "confirmed_at": "2026-11-28T21:22:14+00:00",
   "confirmed_content_sha256": "395c877d3b77504e95842af45f9d8920de6fe3353d15a729a89addef031c46ab"
 }
