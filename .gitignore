@@ -46,3 +46,7 @@ figure_raw_data/**/truth/
 /figure_raw_data/Fig07_saliva_2bRAD/reads
 /figure_raw_data/TableS3_clinical_oral/reads
 ~$*.docx
+
+# Sensitive copyright applicant details: retain locally only.
+软件著作权申请资料/正式资料/著作权人信息.txt
+软件著作权申请资料/正式资料/申请表信息_完整申报版.txt
