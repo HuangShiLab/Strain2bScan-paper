@@ -1,0 +1,25 @@
+{
+  "draft_file_sha256": {
+    "草稿/业务理解.json": "5137411d061d5cdb23429870931537e549085c9d7841cf8fc33db5c0da6cf42a",
+    "草稿/业务理解.md": "7213c794681c35c1fc6367c2951448d1537e4f34f1045172ea46ba6280d1a37e",
+    "草稿/业务理解模型稿模板.json": "22a56177082be9b08d747124a50e9930ce309a9ae1ea0ff24fe46ee48f6a63e0",
+    "草稿/业务理解证据.json": "555d688a1f50f680b6f2b6003bb1c7f0e731bc710c337d83a3bb46fb442ca736",
+    "草稿/业务理解证据.md": "c50fde87747c982e8ca2845d67900d88c8fa85f522d9772e7de443cc5bf42e6a",
+    "草稿/代码-前30页.md": "90bede01122447b8f83c49b0767ceacd75eaa17857923447ca3b4212db86ae06",
+    "草稿/代码-后30页.md": "bd193ddb967ef18fd8ca3444dddb3c04e70ce8ce7559fb1cc2bbc0e05893e08e",
+    "草稿/代码提取清单.json": "053f7befee76a1664d6615116127858d5c447dd073d2ad741d0cce064c3abce3",
+    "草稿/代码提取清单.md": "d15f4bf9e42af9fa8ac1b8b882675ab750be38f57b75972e32b2b4250ee5004f",
+    "草稿/代码文件候选清单.md": "5184db1ee5dc50d407ca57fbfa082b3df87a681fdaf6db8d026420ca8015d40f",
+    "草稿/代码文件选择.json": "7b170d04d30f15bf383a18aa95ccc5ccec4eef1ba3669334d353575215f9ca56",
+    "草稿/操作手册.md": "e05c80ff65c70e754dc0c3f399166beb971a7e371df05a645e3c7cd53cf620e5",
+    "草稿/操作手册自检记录.json": "6acfdde638a47eea5d4db93cceab25d2e739c62cbda56cad9f3c0931614275cd",
+    "草稿/操作手册自检记录.md": "14d4ad0866ee8e2690337822fa093849c60232c6c624a4bef9b335c81fee5f01",
+    "草稿/申请表信息.md": "48ac84e828d52b5b063780c2f3444151a8693bc1729a44a9fa89daa3e50d7b0f",
+    "草稿/申请表字段确认.json": "545142fdb9f35588b63dadec580f647cdf2d89eae17e259b989c63741ed85eef",
+    "截图方式确认.json": "ab02eb7fb4aebd5402471c1996e50b9079e9e6c6bf66f4bc1fb35497ed03ff8e"
+  },
+  "markdown_confirmed": true,
+  "confirmation_note": "已确认全部草稿；软件名/版本/业务理解/截图方式确认，代码材料和操作手册按核心CLI功能生成。",
+  "confirmed_at": "2026-11-28T21:02:06+00:00",
+  "confirmed_content_sha256": "68f85446bf4755a7e594d9159dddf4d8dd82f2c489f5b53926c20f3bef4fe452"
+}

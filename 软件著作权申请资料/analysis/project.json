@@ -1,0 +1,85 @@
+{
+  "project_root": "/Users/macstudio/Downloads/Strain2bScan",
+  "project_name": "Strain2bScan",
+  "software_name_candidate": "Strain2bScan",
+  "package": {
+    "name": "",
+    "path": "",
+    "version": "V1.0",
+    "scripts": {},
+    "dependency_names": []
+  },
+  "frameworks": [],
+  "language": "Python、Rust、Shell",
+  "source": {
+    "file_count": 44,
+    "line_count": 10242,
+    "total_file_count": 44,
+    "total_line_count": 10242,
+    "extension_counts": {
+      "": 1,
+      ".html": 1,
+      ".json": 4,
+      ".py": 4,
+      ".rs": 32,
+      ".sh": 2
+    },
+    "category_counts": {
+      "source": 44
+    },
+    "categorized_files": {
+      "source": [
+        "tests/batch_mode.rs",
+        "tests/kmer_mode.rs",
+        "tests/cli.rs",
+        "graphify-out/graph.html",
+        "graphify-out/cache/last_query_stamp",
+        "graphify-out/cache/ast/v0.9.122-s58-g8e49138c4a55/9eaff4c2be8fc8be9e4b978a644abb72f78027c270e4909a25c6ba7fafadf0b6.json",
+        "graphify-out/cache/ast/v0.9.122-s58-g8e49138c4a55/d823a8cad64196113e1643e7abcd3e9561ff39d00f52f979ff41c79790b2b4b3.json",
+        "graphify-out/cache/ast/v0.9.122-s58-g8e49138c4a55/9e7d1db007fe4ce8d149e4b547ba3f4c0afecb74f107636aed874e93a937cf1c.json",
+        "graphify-out/cache/ast/v0.9.122-s58-g8e49138c4a55/4c61afeaf1b41601bcd2baf4a6097ff42c200df3ade77055a827bebb097e4a32.json",
+        "scripts/evaluate.py",
+        "scripts/sweep_global_abundance.py",
+        "scripts/fetch_genomes.sh",
+        "scripts/sim_bench.py",
+        "scripts/merge_profiles.py",
+        "scripts/run_bench.sh",
+        "src/cst.rs",
+        "src/lib.rs",
+        "src/db.rs",
+        "src/tree.rs",
+        "src/report.rs",
+        "src/detect.rs",
+        "src/enzymes.rs",
+        "src/quality.rs",
+        "src/enet.rs",
+        "src/panel.rs",
+        "src/main.rs",
+        "src/parallel.rs",
+        "src/identify.rs",
+        "src/markers.rs",
+        "src/depth.rs",
+        "src/fxhash.rs",
+        "src/bench.rs",
+        "src/cli.rs",
+        "src/commands/cst_demo.rs",
+        "src/commands/batch.rs",
+        "src/commands/profile.rs",
+        "src/commands/diagnose_tree.rs",
+        "src/commands/multi_profile.rs",
+        "src/commands/build.rs",
+        "src/commands/mod.rs",
+        "src/commands/evaluate.rs",
+        "src/commands/info.rs",
+        "src/commands/demo.rs",
+        "src/commands/cluster.rs"
+      ]
+    }
+  },
+  "routes": [
+    "/"
+  ],
+  "readme_excerpt": "# Strain2bScan\n**Fast strain-level metagenomic profiling on 2bRAD-reduced k-mer markers** â a Rust\nreimplementation of the [StrainScan](https://github.com/liaoherui/StrainScan) resolution\nframework (clustering + unique-marker Layer-2) operating on **2bRAD tags** instead of the\nfull k-mer set. It trades a controlled amount of low-depth sensitivity for large gains in\nspeed and memory, and adds native handling of BcgI 2bRAD experimental data.\n> Built on the ideas of StrainScan (Liao et al., *Microbiome* 2023) and the 2bRAD tag\n> extraction of [Fast2bRAD-M](https://github.com/HuangShiLab/Fast2bRAD-M).\n## Why 2bRAD markers\nStrainScan resolves strains by scoring **unique markers** (k-mers specific to a strain or\ncluster). 2bRAD type-IIB digestion yields a sparse, reproducible ~1â2% subset of the genome â\nexactly the kind of low-redundancy marker set that algorithm wants. Using tags instead of all\nk-mers shrinks the database ~50â100Ã, so digestion and matching are far faster and lighter,\nwhile clustering and Layer-2 logic are preserved.\n> **Testing this build on HPC:** see [HPC_TESTING.md](HPC_TESTING.md) â what changed,\n> which existing results are still valid, and a reproducible accuracy benchmark\n> (`scripts/sim_bench.py`).\n## Highlights\n- **All 16 type-IIB enzymes**; single-enzyme (BcgI 2bRAD data) or multi-enzyme digital\ndigestion of shotgun reads (`--enzyme all`).\n- **Within-species clustering (CST):** single-linkage at 0.95; exact Jaccard for small panels,\n**MinHash sketches** for large ones (identical partitions on real data, near-linear build).\n- **Layer-2 profiling:** present-cluster detection from unique markers + **absolute** per-tag\ndepth from a zero-inclusive trimmed mean over the unique-marker panel.\n- **Both of StrainScan's layers ported and selectable** (`--layer1`, `--layer2`): a Cluster\nSearch Tree descent with unique-path pooling, and a joint non-negative ElasticNet over the\nshared-marker matrix. `--layer1` defaults to **`auto`**, which reads off the database whether\na tree can help here at all and says which path it took â the answer is panel-dependent, and\non a dense conspecific panel it is *no*. `diagnose-tree` reports the same measurement for a\ngenome directory before any database is built.\n- **Multi-species mode (`multi-profile`):** digest a sample **once**, match all per-species DBs\nin parallel. A Layer-1 **species gate** suppresses absent species, and detection/quantification\nare automatically restricted to markers specific to their species *across the whole panel* â\nwithout that, a co-present congener's reads land on tags that merely look cluster-specific\nwithin one database and inflate its depth (3Ã on a two-congener mock). Abundance is\nreported at **three** scopes, because per-species fractions cannot simply be concatenated into\na community composition:\n| column | denominator | question it answers |\n|---|---|---|\n| `abundance` | this species | given the species is present, how does it split across strains? (**primary**) |\n| `global_abundance` | what this run resolved | composition of the resolved part â fine for a defined mock, **not comparable between samples** |\n| `sample_fraction` | all tag observations | share of the sequencing; denominator fixed by the data, so it **is** comparable between samples |\n`global_abundance â depth` is a **cell** fraction (what CAMI and the ATCC standards call\n*taxonomic abundance*) â unique markers are single-copy, so reads-per-tag cancels genome size\nout. `sample_fraction â depth Ã n_markers` puts it back in and is a **DNA** fraction (*sequence\n/ genomic abundance*). Match the column to how your ground truth is stated: ATCC MSA mixes give\ntaxonomic abundance, so benchmark against `global_abundance`. The unclassified remainder is\nprinted rather than hidden.\n- **Depth-adaptive gating:** the singleton filter and the species-marker floor scale with the\nestimated per-tag depth (`1 â e^(âÎ",
+  "run_command_candidates": [],
+  "feature_candidates": []
+}

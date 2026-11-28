@@ -1,0 +1,481 @@
+{
+  "software_name": "Strain2bScan微生物菌株分析软件",
+  "business_understanding_required": true,
+  "source_documents": [
+    {
+      "path": "CHANGELOG.md",
+      "size": 42099
+    },
+    {
+      "path": "HPC_TESTING.md",
+      "size": 10164
+    },
+    {
+      "path": "README.md",
+      "size": 21954
+    },
+    {
+      "path": "graphify-out/GRAPH_REPORT.md",
+      "size": 9049
+    },
+    {
+      "path": "LICENSE",
+      "size": 1367
+    }
+  ],
+  "project_evidence_file": "业务理解证据.md",
+  "product_positioning": "面向微生物组和公共卫生研究的本地命令行菌株水平分析软件，用于从2bRAD简化基因组标签、常规宏基因组测序reads或k-mer标记中构建菌株参考数据库，并输出物种内菌株簇组成和丰度。",
+  "industry": "生物信息学、微生物组研究、公共卫生与病原微生物溯源",
+  "target_users": [
+    "微生物组研究人员",
+    "医院和公共卫生实验室分析人员",
+    "病原微生物溯源团队",
+    "基因组学和生物信息学工程师"
+  ],
+  "core_value": "将2bRAD标记或经过确定性 sketch 的k-mer标记压缩为轻量菌株数据库，通过物种过滤、物种内聚类、特异标记检测和丰度估计，快速获得菌株水平的组成、覆盖度、支持标记数和深度信息，适合大规模样本和低冗余标记数据。",
+  "business_features": [
+    "参考菌株数据库构建",
+    "物种内Cluster Search Tree构建与诊断",
+    "单样本菌株谱分析",
+    "多物种联合分析",
+    "批量样本分析",
+    "结果准确性评估",
+    "数据库信息查看与示例演示",
+    "酶切标签与k-mer双模式支持"
+  ],
+  "business_feature_details": {
+    "参考菌株数据库构建": "用户选择同一物种的一组参考基因组FASTA，程序按指定BcgI等限制酶或k-mer模式提取单拷贝标记，进行组装质量提示和物种内聚类，生成包含标记集合、聚类关系和CST结构的菌株数据库。",
+    "物种内Cluster Search Tree构建与诊断": "程序在0.95相似度阈值下对参考基因组进行物种内聚类，构建Cluster Search Tree；用户可先诊断数据库或基因组目录是否存在可用的层级信号，再决定是否使用CST。",
+    "单样本菌株谱分析": "对一个FASTA/FASTQ样本进行酶切标记或k-mer标记计数，与单物种数据库中的特异标记比较，输出菌株簇、物种内丰度、覆盖度、支持标记数、绝对深度和样本丰度。",
+    "多物种联合分析": "用户指定包含多个物种数据库的目录后，程序只需对样本做一次标记计数，并行匹配各物种数据库；通过物种层门控区分未检测、可检测但不可分辨、可菌株分辨三类结果。",
+    "批量样本分析": "用户准备样本清单CSV，程序一次性加载多物种参考面板，逐个分析样本，并将所有样本的菌株水平结果合并为统一表格。",
+    "结果准确性评估": "用户将预测结果与真实簇标签表比较，在指定丰度阈值下计算precision、recall和F1，用于参考数据库、参数和标记模式的评估。",
+    "数据库信息查看与示例演示": "用户可查看数据库的菌株数量、标记数量、特异标记比例和酶模式；也可运行内置示例了解同种混合样本和Cluster Search Tree的基本结果。",
+    "酶切标签与k-mer双模式支持": "软件支持16种type-IIB酶切标签模式，包括BcgI 2bRAD实验数据，也支持确定性k-mer sketch模式；两种模式的数据库和样本标记空间不会混用。"
+  },
+  "operation_flow": [
+    "准备参考基因组FASTA并按物种整理目录。",
+    "使用cluster命令构建单物种菌株数据库。",
+    "如需评估层级是否有效，运行diagnose-tree。",
+    "使用profile分析单物种样本，或使用multi-profile分析多物种样本。",
+    "准备样本清单CSV后使用batch批量分析一批样本。",
+    "使用evaluate比较预测结果与真实标签，检查precision、recall和F1。",
+    "根据输出表中的coverage、support、depth、abundance、global_abundance和sample_fraction解释菌株组成。"
+  ],
+  "application_purpose": "用于微生物组样本的菌株识别、丰度定量和批量结果评估。",
+  "main_functions": "本软件提供参考菌株数据库构建、物种内菌株簇聚类、Cluster Search Tree构建与诊断、单物种样本分析、多物种宏基因组样本分析、批量样本队列处理、结果准确性评估、数据库信息查看和内置示例演示功能。软件支持BcgI 2bRAD实验标签、16种type-IIB酶切标签及确定性k-mer sketch标记读取，可根据参考基因组FASTA构建菌株数据库，并按照酶切模式或k-mer参数计算菌株特异标记集合。在样本分析阶段，软件可进行物种层门控、跨物种标记过滤、物种内特异标记检测、支持标记计数、标记覆盖度计算、零包含winsorized深度估计、物种内丰度计算、全局丰度计算、样本丰度计算和低丰度结果过滤。软件还可输出物种是否已分辨、可检测但不可分辨或缺失的状态，并支持用户调整最小支持标记数、最小覆盖度、一致性阈值、物种内丰度阈值和全局丰度阈值。在批量模式下，软件可读取样本清单、逐个处理FASTQ或FASTA文件，并将所有样本的菌株谱结果合并为统一表格。在评估模式下，软件可将预测菌株簇与真实标签表比较，计算precision、recall和F1，帮助用户检查参考数据库、酶切模式、标记参数和阈值设置的分析表现。",
+  "technical_characteristics": "采用Rust实现，支持流式读取、并行标记计数、MinHash聚类、跨物种过滤和零包含深度估计。",
+  "software_technical_option": "应用软件",
+  "software_category": "应用软件",
+  "manual_sections": [
+    {
+      "title": "一、相关文档",
+      "intent": "列出使用软件前应一并查阅的项目说明、数据库构建说明、测试说明和许可证文件。",
+      "paragraphs": [
+        "使用本软件前，建议同时查阅项目README、HPC测试说明、变更记录和许可证文件。README介绍软件功能、安装方法、输入输出格式和常用命令；HPC测试说明说明在高性能计算环境中的验证要点；变更记录说明主要功能更新；许可证文件规定软件使用和分发条件。"
+      ],
+      "include_feature_overview": false,
+      "include_operation_modules": false,
+      "include_operation_flow": false
+    },
+    {
+      "title": "二、说明",
+      "intent": "说明软件用途、分析对象和输出含义。",
+      "paragraphs": [
+        "Strain2bScan用于微生物组样本的菌株水平分析。软件以参考基因组构建菌株数据库，从BcgI 2bRAD标签、多酶切标签或k-mer标记中识别物种内菌株簇，并计算各菌株簇的覆盖度、支持标记数、深度、物种内丰度和样本丰度。软件既可分析单个物种样本，也可分析包含多个物种的宏基因组样本，并可批量处理多个样本。",
+        "软件结果中的物种名称来自数据库文件名，菌株簇名称来自物种内聚类结果。同一物种内的丰度表示该物种内部不同菌株簇的相对组成；跨物种丰度表示某个菌株簇在全部已输出菌株簇中的相对丰度。"
+      ],
+      "include_feature_overview": true,
+      "include_operation_modules": false,
+      "include_operation_flow": false
+    },
+    {
+      "title": "三、功能特点",
+      "intent": "概述软件的主要功能和特点。",
+      "paragraphs": [
+        "软件支持参考菌株数据库构建、物种内聚类、Cluster Search Tree构建与诊断、单样本和多物种菌株谱分析、批量样本分析、结果准确性评估、数据库信息查看和示例演示。用户可以选择BcgI单酶标签模式、16种type-IIB酶联合模式或k-mer sketch模式。",
+        "软件会报告每个物种的物种特异标记数量、检测到的标记数量、估计深度和是否具备菌株分辨条件。对因标记冗余或测序深度不足而无法可靠区分的物种，软件会明确标记为可检测但不可菌株分辨。"
+      ],
+      "include_feature_overview": true,
+      "include_operation_modules": false,
+      "include_operation_flow": false
+    },
+    {
+      "title": "四、系统要求",
+      "intent": "说明运行环境要求。",
+      "paragraphs": [
+        "软件为本地命令行程序，可在macOS或Linux的64位环境运行。用户需安装Rust编译环境以从源码构建程序；已构建的可执行文件不需要额外运行时依赖。分析大规模参考基因组或多物种数据库时，建议使用64位Linux服务器、多核CPU、较大内存和高速本地存储。",
+        "输入FASTA和FASTQ文件应可读且格式完整。.gz压缩文件可直接读取。批量分析时，样本清单应为UTF-8文本CSV，表头为sample,reads1,reads2，其中reads2为可选项。"
+      ],
+      "include_feature_overview": false,
+      "include_operation_modules": false,
+      "include_operation_flow": false
+    },
+    {
+      "title": "五、操作流程",
+      "intent": "说明从数据库构建到结果评估的总体业务流程。",
+      "paragraphs": [
+        "标准分析流程包括：整理参考基因组；按物种构建菌株数据库；确认数据库信息；准备待分析样本；运行单样本、多物种或批量分析；查看输出表中的菌株簇和丰度；使用evaluate命令评估预测结果。",
+        "对于BcgI 2bRAD实验数据，使用--enzyme BcgI；对于常规宏基因组测序数据，可使用--enzyme all进行多酶数字酶切，或选择k-mer sketch模式。批量分析时，多物种参考面板只加载一次，软件逐个处理样本清单中的FASTQ或FASTA文件。"
+      ],
+      "include_feature_overview": false,
+      "include_operation_modules": true,
+      "include_operation_flow": true
+    }
+  ],
+  "manual_modules": [
+    {
+      "title": "参考菌株数据库构建",
+      "evidence": [
+        "README.md 的 Install 和 Usage 部分",
+        "src/commands/build.rs",
+        "src/commands/cluster.rs",
+        "src/db.rs",
+        "src/cst.rs"
+      ],
+      "purpose": "将同一物种的一组参考基因组转换为包含标记集合、特异标记和聚类结构的菌株数据库。",
+      "usage": "用户已经收集某物种的多套参考基因组，需要建立该物种的菌株簇数据库，供后续样本菌株谱分析使用。",
+      "entry": "在终端进入Strain2bScan程序所在目录，使用strain2bscan cluster命令。",
+      "visible_elements": [
+        "--genomes参数指定的参考基因组目录",
+        "--enzyme参数指定的酶切模式",
+        "--similarity参数指定的物种内聚类阈值",
+        "--out参数指定的数据库输出文件"
+      ],
+      "operation_steps": [
+        "将同一物种的参考基因组FASTA文件放入一个目录。",
+        "在命令行输入strain2bscan cluster，并通过--genomes指定该目录。",
+        "通过--enzyme选择BcgI或其他酶切模式。",
+        "如需调整物种内聚类阈值，设置--similarity。",
+        "通过--out指定数据库输出文件名。",
+        "执行命令并等待构建完成。"
+      ],
+      "validation_rules": [
+        "基因组文件必须为可读FASTA格式。",
+        "所有基因组应属于同一物种或同一物种复合群。",
+        "严重碎片化基因组装会被提示为可能不完整。",
+        "低于指定标记阈值的簇在后续分析中可能无法可靠分辨。"
+      ],
+      "feedback": [
+        "终端输出每个基因组的标记数量。",
+        "终端输出聚类数量、标记类别、特异标记数量和数据库保存路径。",
+        "成功后生成.tsv数据库文件；使用cluster命令时还会生成.members.tsv成员表。"
+      ],
+      "screenshot": "【截图预留：请在此处插入参考菌株数据库构建命令和构建完成输出截图。】"
+    },
+    {
+      "title": "Cluster Search Tree诊断",
+      "evidence": [
+        "README.md 的 The two ported layers 部分",
+        "src/commands/diagnose_tree.rs",
+        "src/cst.rs"
+      ],
+      "purpose": "在正式建库前判断当前物种面板是否具有可用的层级聚类信号。",
+      "usage": "用户不确定该物种的多个基因组是否适合构建Cluster Search Tree，希望先查看聚类阈值和可用节点标记。",
+      "entry": "在终端使用strain2bscan diagnose-tree命令。",
+      "visible_elements": [
+        "--genomes指定的基因组目录",
+        "--enzyme或--marker-source指定的标记模式",
+        "--similarity指定的聚类阈值",
+        "输出的节点数量、可合并分支和标记统计"
+      ],
+      "operation_steps": [
+        "准备包含同一物种基因组的目录。",
+        "运行strain2bscan diagnose-tree。",
+        "指定酶切模式或k-mer模式。",
+        "查看终端输出的层级诊断结果。",
+        "根据结果决定使用CST还是保留默认分析方式。"
+      ],
+      "validation_rules": [
+        "基因组目录必须包含FASTA文件。",
+        "标记模式必须与后续建库和分析一致。",
+        "没有足够层级标记时不应强行使用CST。"
+      ],
+      "feedback": [
+        "终端输出基因组数量、相似度阈值、节点数量和可用节点标记统计。",
+        "用户可据此判断CST是否能提高低支持簇的可分辨性。"
+      ],
+      "screenshot": "【截图预留：请在此处插入diagnose-tree命令输出截图。】"
+    },
+    {
+      "title": "单物种样本菌株谱分析",
+      "evidence": [
+        "README.md 的 Usage 部分",
+        "src/commands/profile.rs",
+        "src/identify.rs",
+        "src/markers.rs",
+        "src/depth.rs"
+      ],
+      "purpose": "对单个样本进行菌株簇识别和丰度估计。",
+      "usage": "用户已有某物种菌株数据库和一个FASTQ或FASTA样本，需要获得该样本中各菌株簇的覆盖度、支持标记数、深度和丰度。",
+      "entry": "在终端使用strain2bscan profile命令。",
+      "visible_elements": [
+        "--db指定的菌株数据库",
+        "--reads指定的样本文件",
+        "--enzyme指定的酶切模式",
+        "--out指定的预测结果文件",
+        "输出的cluster、abundance、coverage、support、depth、global_abundance、sample_fraction列"
+      ],
+      "operation_steps": [
+        "确认已经完成该物种的菌株数据库构建。",
+        "运行strain2bscan profile。",
+        "通过--db指定数据库文件。",
+        "通过--reads指定FASTQ或FASTA样本文件。",
+        "必要时设置--min-support、--min-coverage、--min-consistency和--min-abundance。",
+        "通过--out指定结果表路径并执行。"
+      ],
+      "validation_rules": [
+        "数据库和样本必须使用同一酶切模式或同一k-mer参数。",
+        "样本文件必须为可读FASTQ或FASTA。",
+        "支持标记数低于阈值时不会输出对应菌株簇。",
+        "覆盖度低于阈值时不会输出对应菌株簇。"
+      ],
+      "feedback": [
+        "终端输出检测到的标记数量和分析参数。",
+        "结果表列出每个菌株簇的物种内丰度、覆盖度、支持标记数、绝对深度、全局丰度和样本丰度。",
+        "生成--out指定的预测结果文件。"
+      ],
+      "screenshot": "【截图预留：请在此处插入单物种profile命令和结果表截图。】"
+    },
+    {
+      "title": "多物种联合菌株谱分析",
+      "evidence": [
+        "README.md 的 Usage 部分",
+        "src/commands/multi_profile.rs",
+        "src/panel.rs"
+      ],
+      "purpose": "对一个宏基因组样本同时匹配多个物种数据库，输出跨物种菌株簇结果。",
+      "usage": "用户拥有多个物种的菌株数据库，需要分析宏基因组样本中多个可菌株分辨物种的组成。",
+      "entry": "在终端使用strain2bscan multi-profile命令。",
+      "visible_elements": [
+        "--dbs指定的多物种数据库目录",
+        "--reads指定的样本文件",
+        "--min-species-markers和--min-species-detect物种层门控",
+        "输出的物种名、菌株簇、丰度、覆盖度、支持标记数、深度和样本丰度"
+      ],
+      "operation_steps": [
+        "将各物种数据库.tsv文件放入同一目录。",
+        "运行strain2bscan multi-profile。",
+        "通过--dbs指定数据库目录。",
+        "通过--reads指定样本文件。",
+        "设置BcgI酶切模式或k-mer模式。",
+        "设置物种层门控参数。",
+        "查看终端输出或将结果写入--out文件。"
+      ],
+      "validation_rules": [
+        "目录中的数据库必须使用同一标记模式。",
+        "物种名称来自数据库文件名，且不得重复。",
+        "低于物种层检测门槛的物种不会进行菌株分辨。",
+        "跨物种共享标记会默认排除，以减少误匹配。"
+      ],
+      "feedback": [
+        "终端输出样本标记总数、加载数据库数量和物种层门槛。",
+        "逐物种显示resolved、detected-not-resolvable或absent状态。",
+        "结果表输出所有通过门控的菌株簇及其丰度和覆盖度。"
+      ],
+      "screenshot": "【截图预留：请在此处插入multi-profile命令和多物种输出截图。】"
+    },
+    {
+      "title": "批量样本分析",
+      "evidence": [
+        "README.md 的 Usage 部分",
+        "src/commands/batch.rs",
+        "scripts/merge_profiles.py"
+      ],
+      "purpose": "对同一参考面板下的多个样本统一执行菌株谱分析，并合并结果。",
+      "usage": "用户需要一次性处理一个队列或时间序列的多个FASTQ/FASTA样本，并获得包含样本名称的合并结果表。",
+      "entry": "在终端使用strain2bscan batch命令。",
+      "visible_elements": [
+        "--dbs指定的参考面板目录",
+        "--manifest指定的样本清单CSV",
+        "--out指定的合并结果表",
+        "可选的--enzyme和门控参数"
+      ],
+      "operation_steps": [
+        "准备样本清单CSV，表头为sample,reads1,reads2。",
+        "reads1填写单端文件或双端数据的第一段文件；双端数据可在reads2填写第二段文件。",
+        "运行strain2bscan batch。",
+        "通过--dbs指定多物种面板目录。",
+        "通过--manifest指定样本清单。",
+        "通过--out指定合并输出文件并执行。"
+      ],
+      "validation_rules": [
+        "样本清单第一行必须为sample,reads1,reads2表头。",
+        "每个样本名称不得重复。",
+        "指定的FASTQ或FASTA文件必须存在且可读。",
+        "reads2为可选项，单端数据可留空。",
+        "所有样本必须使用与参考面板相同的标记模式。"
+      ],
+      "feedback": [
+        "程序逐个报告样本的处理进度、标记数量和菌株调用数量。",
+        "完成后生成包含sample列的合并菌株谱表。",
+        "终端报告每个样本的处理耗时和整体完成状态。"
+      ],
+      "screenshot": "【截图预留：请在此处插入batch命令、样本清单和合并输出截图。】"
+    },
+    {
+      "title": "结果准确性评估",
+      "evidence": [
+        "README.md 的 Usage 部分",
+        "src/commands/evaluate.rs",
+        "scripts/evaluate.py",
+        "tests/cli.rs"
+      ],
+      "purpose": "将预测菌株簇与已知真实标签比较，评估分析结果。",
+      "usage": "用户拥有模拟样本、混合标准品或已有菌株组成的真实标签表，需要计算precision、recall和F1。",
+      "entry": "在终端使用strain2bscan evaluate命令。",
+      "visible_elements": [
+        "--pred指定的预测表",
+        "--truth指定的真实标签表",
+        "--present参数指定的判定丰度阈值",
+        "输出的precision、recall和F1"
+      ],
+      "operation_steps": [
+        "准备预测结果文件和真实标签文件。",
+        "确认两者的菌株簇命名规则一致。",
+        "运行strain2bscan evaluate。",
+        "通过--pred指定预测表。",
+        "通过--truth指定真实标签表。",
+        "必要时设置--present阈值并查看结果。"
+      ],
+      "validation_rules": [
+        "预测表和真实标签表必须可读且列格式匹配。",
+        "菌株簇或标签命名必须一致。",
+        "丰度阈值影响是否判定某个簇存在。",
+        "无对应真实标签的预测按假阳性处理。"
+      ],
+      "feedback": [
+        "终端输出precision、recall和F1。",
+        "用户可据此比较不同数据库、酶切模式或参数设置。"
+      ],
+      "screenshot": "【截图预留：请在此处插入evaluate命令和评估结果截图。】"
+    },
+    {
+      "title": "数据库信息查看与示例演示",
+      "evidence": [
+        "README.md 的 Usage 部分",
+        "src/commands/info.rs",
+        "src/commands/demo.rs",
+        "src/commands/cst_demo.rs"
+      ],
+      "purpose": "查看数据库基本信息，并通过内置示例理解软件输出。",
+      "usage": "用户在新环境中安装软件或获得数据库后，需要确认软件可用、检查数据库规模或学习输出含义。",
+      "entry": "在终端分别使用strain2bscan info、strain2bscan demo或strain2bscan cst-demo命令。",
+      "visible_elements": [
+        "--db指定的数据库文件",
+        "info输出的菌株数量、标记数量和特异标记比例",
+        "demo输出的混合样本分析结果",
+        "cst-demo输出的聚类和标记类别说明"
+      ],
+      "operation_steps": [
+        "运行strain2bscan info并通过--db指定数据库。",
+        "运行strain2bscan demo查看同种混合示例。",
+        "运行strain2bscan cst-demo查看Cluster Search Tree示例。",
+        "对照终端输出理解结果列和菌株簇名称。"
+      ],
+      "validation_rules": [
+        "info命令要求数据库文件存在且格式完整。",
+        "demo命令不需要外部数据。",
+        "cst-demo不需要外部数据。"
+      ],
+      "feedback": [
+        "info输出数据库统计信息。",
+        "demo输出示例混合样本的检测结果。",
+        "cst-demo输出标记类别、聚类关系和示例菌株谱。"
+      ],
+      "screenshot": "【截图预留：请在此处插入info、demo和cst-demo命令输出截图。】"
+    }
+  ],
+  "system_requirements": [
+    {
+      "item": "操作系统",
+      "minimum": "macOS 64位或Linux 64位",
+      "recommended": "Linux 64位服务器"
+    },
+    {
+      "item": "运行方式",
+      "minimum": "本地命令行终端",
+      "recommended": "支持作业调度的多核计算服务器"
+    },
+    {
+      "item": "编译环境",
+      "minimum": "Rust stable",
+      "recommended": "最新Rust stable工具链"
+    },
+    {
+      "item": "内存",
+      "minimum": "满足单物种参考基因组建库",
+      "recommended": "满足多物种大面板建库和批量样本分析"
+    },
+    {
+      "item": "输入格式",
+      "minimum": "可读FASTA/FASTQ文本或.gz压缩文件",
+      "recommended": "完整、校验通过的FASTA/FASTQ文件"
+    }
+  ],
+  "faq": [
+    {
+      "question": "BcgI 2bRAD数据和常规宏基因组数据能否使用同一个数据库？",
+      "answer": "不能直接混用。BcgI 2bRAD数据应使用--enzyme BcgI构建和分析；常规宏基因组数据可使用--enzyme all进行多酶数字酶切，或使用k-mer模式。数据库和样本的标记模式必须一致。"
+    },
+    {
+      "question": "为什么某物种显示可检测但不可菌株分辨？",
+      "answer": "说明该物种通过了物种层检测，但没有足够的物种内特异标记或测序深度来可靠区分菌株簇。可尝试增加参考基因组、更换酶切模式或调整标记支持阈值。"
+    },
+    {
+      "question": "结果中abundance和global_abundance有什么区别？",
+      "answer": "abundance是同一物种内部各菌株簇的相对丰度，所有簇之和为1。global_abundance是该菌株簇在全部已输出菌株簇中的丰度，可理解为物种丰度乘以物种内丰度。"
+    },
+    {
+      "question": "batch分析支持双端FASTQ吗？",
+      "answer": "支持。样本清单表头应为sample,reads1,reads2。单端数据reads2可留空；双端数据分别填写两段FASTQ文件。"
+    },
+    {
+      "question": "能否用k-mer代替2bRAD标签？",
+      "answer": "可以。使用--marker-source kmer并设置kmer-size和sketch-scale构建数据库。数据库会记录k-mer模式参数，后续分析会自动检测并拒绝与不同标记空间混用。"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "2bRAD标记",
+      "definition": "使用type-IIB限制酶获得的短片段基因组标记，用于微生物菌株水平识别。"
+    },
+    {
+      "term": "菌株簇",
+      "definition": "物种内按照标记相似度聚类得到的一组相近基因组或菌株单元。"
+    },
+    {
+      "term": "Cluster Search Tree",
+      "definition": "在物种内聚类基础上构建的层级搜索结构，用于改善部分低支持簇的识别。"
+    },
+    {
+      "term": "特异标记",
+      "definition": "仅被某个菌株簇或物种携带、可用于判断其是否存在的标记。"
+    },
+    {
+      "term": "coverage",
+      "definition": "某菌株簇特异标记中被样本检测到的比例。"
+    },
+    {
+      "term": "depth",
+      "definition": "某菌株簇特异标记上的零包含平均标记深度，用于估计样本中该菌株簇的相对含量。"
+    },
+    {
+      "term": "sample_fraction",
+      "definition": "某菌株簇在样本全部已输出菌株簇标记观察量中的相对比例。"
+    }
+  ],
+  "model_authored": true,
+  "external_research_notes": "",
+  "confirmation_required": true,
+  "user_confirmed": true,
+  "confirmation_stage": "business",
+  "next_action": "请确认 草稿/业务理解.md 中的软件用途、行业、目标用户、核心功能、手册结构和申请口径；确认后运行 confirm_stage.py --stage business。",
+  "review_notes": [
+    "请确认模型判断的行业领域、目标用户和主要功能是否符合实际申报口径。",
+    "请确认操作手册结构是否按真实页面和流程展开，而不是套用抽象功能列表。"
+  ],
+  "confirmation_note": "用户确认软件全称、版本和业务理解；软件名Strain2bScan微生物菌株分析软件，版本V1.0。",
+  "confirmed_at": "2026-11-28T20:59:48+00:00",
+  "confirmed_content_sha256": "281fb92838ee30ab2e50ac7c6ab914706a020d6765ec274b33af2e8b1c2945f2"
+}

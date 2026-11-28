@@ -1,0 +1,463 @@
+{
+  "project_root": "/Users/macstudio/Downloads/Strain2bScan",
+  "selection_required": true,
+  "model_selection_required": false,
+  "confirmation_required": true,
+  "user_confirmed": true,
+  "target_pages": 60,
+  "lines_per_page": 55,
+  "target_lines": 3300,
+  "estimated_selected_lines": 3485,
+  "estimated_selected_pages": 61.27272727272727,
+  "estimated_all_candidate_lines": 16772,
+  "estimated_all_candidate_pages": 305,
+  "supplement_rule": "模型优先选择能体现软件核心功能和真实运行逻辑的源码；不足60页时再从其他相关源码中补充；候选源码仍不足时才生成全部代码材料。",
+  "confirmation_stage": "code-selection",
+  "next_action": "请由模型填写 草稿/代码文件选择.json 的抽取选择和选择理由，再让用户确认；确认后运行 confirm_stage.py --stage code-selection。",
+  "instructions": "The script only inventories source files. The model must choose selected/model_reason before user confirmation. Selected files are extracted in full with blank-only lines removed and long lines wrapped to deterministic physical lines.",
+  "files": [
+    {
+      "path": "graphify-out/graph.html",
+      "selected": false,
+      "line_count": 477,
+      "material_line_count": 7116,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.122-s58-g8e49138c4a55/4c61afeaf1b41601bcd2baf4a6097ff42c200df3ade77055a827bebb097e4a32.json",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 29,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.122-s58-g8e49138c4a55/9e7d1db007fe4ce8d149e4b547ba3f4c0afecb74f107636aed874e93a937cf1c.json",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 5,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.122-s58-g8e49138c4a55/9eaff4c2be8fc8be9e4b978a644abb72f78027c270e4909a25c6ba7fafadf0b6.json",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 29,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "graphify-out/cache/ast/v0.9.122-s58-g8e49138c4a55/d823a8cad64196113e1643e7abcd3e9561ff39d00f52f979ff41c79790b2b4b3.json",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 14,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "graphify-out/cache/last_query_stamp",
+      "selected": false,
+      "line_count": 1,
+      "material_line_count": 1,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "scripts/evaluate.py",
+      "selected": false,
+      "line_count": 448,
+      "material_line_count": 435,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "scripts/fetch_genomes.sh",
+      "selected": false,
+      "line_count": 69,
+      "material_line_count": 64,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "scripts/merge_profiles.py",
+      "selected": false,
+      "line_count": 133,
+      "material_line_count": 118,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "scripts/run_bench.sh",
+      "selected": false,
+      "line_count": 65,
+      "material_line_count": 63,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "scripts/sim_bench.py",
+      "selected": false,
+      "line_count": 194,
+      "material_line_count": 184,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "scripts/sweep_global_abundance.py",
+      "selected": false,
+      "line_count": 68,
+      "material_line_count": 62,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "src/bench.rs",
+      "selected": true,
+      "line_count": 142,
+      "material_line_count": 130,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "实现基准分析辅助逻辑。"
+    },
+    {
+      "path": "src/cli.rs",
+      "selected": true,
+      "line_count": 325,
+      "material_line_count": 321,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "定义全部子命令、参数、默认阈值和输入输出选项。"
+    },
+    {
+      "path": "src/commands/batch.rs",
+      "selected": true,
+      "line_count": 98,
+      "material_line_count": 96,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "实现批量样本清单处理和合并输出。"
+    },
+    {
+      "path": "src/commands/build.rs",
+      "selected": true,
+      "line_count": 27,
+      "material_line_count": 26,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "实现BcgI/k-mer标记数据库构建入口。"
+    },
+    {
+      "path": "src/commands/cluster.rs",
+      "selected": true,
+      "line_count": 120,
+      "material_line_count": 122,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "实现物种内聚类和Cluster Search Tree数据库构建。"
+    },
+    {
+      "path": "src/commands/cst_demo.rs",
+      "selected": true,
+      "line_count": 63,
+      "material_line_count": 57,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "实现CST标记类别演示。"
+    },
+    {
+      "path": "src/commands/demo.rs",
+      "selected": true,
+      "line_count": 50,
+      "material_line_count": 45,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "实现同种混合样本演示。"
+    },
+    {
+      "path": "src/commands/diagnose_tree.rs",
+      "selected": true,
+      "line_count": 105,
+      "material_line_count": 110,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "实现CST层级信号诊断。"
+    },
+    {
+      "path": "src/commands/evaluate.rs",
+      "selected": true,
+      "line_count": 17,
+      "material_line_count": 16,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "实现预测结果评估入口。"
+    },
+    {
+      "path": "src/commands/info.rs",
+      "selected": true,
+      "line_count": 38,
+      "material_line_count": 36,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "实现数据库信息查看。"
+    },
+    {
+      "path": "src/commands/mod.rs",
+      "selected": true,
+      "line_count": 75,
+      "material_line_count": 72,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "统一校验和转换分析参数。"
+    },
+    {
+      "path": "src/commands/multi_profile.rs",
+      "selected": true,
+      "line_count": 177,
+      "material_line_count": 178,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "实现多物种联合分析和物种层门控。"
+    },
+    {
+      "path": "src/commands/profile.rs",
+      "selected": true,
+      "line_count": 84,
+      "material_line_count": 80,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "实现单物种样本菌株谱分析入口。"
+    },
+    {
+      "path": "src/cst.rs",
+      "selected": false,
+      "line_count": 980,
+      "material_line_count": 1004,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "src/db.rs",
+      "selected": false,
+      "line_count": 758,
+      "material_line_count": 787,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "src/depth.rs",
+      "selected": true,
+      "line_count": 152,
+      "material_line_count": 158,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "实现特异标记支持度、覆盖度和深度估计。"
+    },
+    {
+      "path": "src/detect.rs",
+      "selected": true,
+      "line_count": 24,
+      "material_line_count": 22,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "实现存在检测逻辑。"
+    },
+    {
+      "path": "src/enet.rs",
+      "selected": true,
+      "line_count": 221,
+      "material_line_count": 214,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "实现非负ElasticNet丰度备选模型。"
+    },
+    {
+      "path": "src/enzymes.rs",
+      "selected": false,
+      "line_count": 525,
+      "material_line_count": 531,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "src/fxhash.rs",
+      "selected": true,
+      "line_count": 112,
+      "material_line_count": 104,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "实现标记hash和集合容器。"
+    },
+    {
+      "path": "src/identify.rs",
+      "selected": false,
+      "line_count": 1226,
+      "material_line_count": 1163,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "src/lib.rs",
+      "selected": true,
+      "line_count": 29,
+      "material_line_count": 27,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "模块组织和公共API。"
+    },
+    {
+      "path": "src/main.rs",
+      "selected": true,
+      "line_count": 385,
+      "material_line_count": 373,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "程序入口、命令解析和总体调度逻辑。"
+    },
+    {
+      "path": "src/markers.rs",
+      "selected": false,
+      "line_count": 1163,
+      "material_line_count": 1152,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "src/panel.rs",
+      "selected": true,
+      "line_count": 535,
+      "material_line_count": 508,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "实现多物种面板加载、跨物种过滤和物种层门控。"
+    },
+    {
+      "path": "src/parallel.rs",
+      "selected": false,
+      "line_count": 71,
+      "material_line_count": 65,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "src/quality.rs",
+      "selected": true,
+      "line_count": 169,
+      "material_line_count": 161,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "实现基因组组装质量提示和过滤。"
+    },
+    {
+      "path": "src/report.rs",
+      "selected": true,
+      "line_count": 201,
+      "material_line_count": 195,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "实现输出表和报告格式。"
+    },
+    {
+      "path": "src/tree.rs",
+      "selected": true,
+      "line_count": 281,
+      "material_line_count": 269,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "实现CST下降和层级回退。"
+    },
+    {
+      "path": "tests/batch_mode.rs",
+      "selected": false,
+      "line_count": 403,
+      "material_line_count": 376,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "tests/cli.rs",
+      "selected": true,
+      "line_count": 55,
+      "material_line_count": 50,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": "验证命令行入口行为。"
+    },
+    {
+      "path": "tests/kmer_mode.rs",
+      "selected": false,
+      "line_count": 172,
+      "material_line_count": 160,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    }
+  ],
+  "confirmation_note": "用户授权完成软著材料；已选择核心CLI命令、数据库构建、物种层分析、菌株识别/丰度计算和批量处理源码。",
+  "confirmed_at": "2026-11-28T21:01:03+00:00",
+  "confirmed_content_sha256": "395c877d3b77504e95842af45f9d8920de6fe3353d15a729a89addef031c46ab"
+}
