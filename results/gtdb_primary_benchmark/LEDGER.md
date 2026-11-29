@@ -8,11 +8,11 @@
 | G03 | Build GTDB all-enzyme per-species cluster databases | G02 | done | HPC job 4528251 completed in 1:09; 15 cluster DBs plus member tables |
 | G04 | Generate deterministic GTDB single-species simulation reads | G03 | done | HPC job 4528449 generated 2,050 libraries; 40/450 `same_k5` configs impossible; manifest-glob repair and reconciliation under job 4528758 |
 | G05 | Generate deterministic GTDB multi-species simulation reads | G02 | doing | HPC job 4528953; previous run exposed a missing script entrypoint and generated no files |
-| G06 | Profile simulations and summarize accuracy | G04/G05 | doing | Profile job 4528954 queued after multi reads; score job 4528955 queued after profiling |
+| G06 | Profile simulations and summarize accuracy | G04/G05 | done | Jobs 4528966/4528967 completed; 2,050 single-species and 60 multi-species profiles scored |
 | G07 | Build/run GTDB WMS saliva 32-library workflow | G01 | done | Array job 4528412 completed; 32 libraries, 1,933 calls; broad GTDB full-genome panel gave low host R2 (species 0.0699, strain 0.0483) versus native BcgI GTDB (0.782/0.768), so this is a negative real-WMS reference-scope result |
 | G08 | Build/run GTDB public-cohort workflow | G01 | done | HPC job 4528335 completed; valid full-genome 18-target GTDB panel; default 54 calls/11 positive libraries; low-biomass 311 calls/14 positive libraries; 4/6 and 5/6 isolate species self-calls |
-| G09 | Controlled comparison to NCBI/custom primary outputs | G06-G08 | todo | design-matched comparison tables; no cross-marker-space comparison |
-| G10 | Update manuscript methods/results/tables and pass release checks | G09 | todo | claim check, figure manifest, monkey output verification, diff check, DOCX render |
+| G09 | Controlled comparison to NCBI/custom primary outputs | G06-G08 | done | 1,900 design-label-matched simulation runs compared; WMS compared with native BcgI in the same GTDB selected79 species scope; public GTDB rerun summarized separately by gate |
+| G10 | Update manuscript methods/results/tables and pass release checks | G09 | done | Results/Methods/Tables S16–S18 updated; assemble, claim check, figure manifest, monkey verification, diff check and DOCX generation passed |
 
 Legend: `todo`, `doing`, `done`, `blocked`. This ledger is the execution memory;
 update it immediately after each task unit.
