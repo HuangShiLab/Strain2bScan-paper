@@ -26,6 +26,12 @@ def split_clusters(value: str) -> set[str]:
     return {component.strip() for component in value.split("|") if component.strip()}
 
 
+def read_tabular(path: Path) -> list[dict[str, str]]:
+    delimiter = "," if path.suffix.lower() == ".csv" else "\t"
+    with path.open(newline="") as handle:
+        return list(csv.DictReader(handle, delimiter=delimiter))
+
+
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -83,8 +89,7 @@ def score_single(profile_path: Path, manifest_path: Path, outdir: Path) -> int:
             if row.get("#sample") or row.get("sample"):
                 sample = row.get("#sample") or row.get("sample")
                 predictions[sample][row["species"]].update(split_clusters(row["cluster"]))
-    with manifest_path.open() as handle:
-        manifest = {row["sample"]: row for row in csv.DictReader(handle, delimiter="\t")}
+    manifest = {row["sample"]: row for row in read_tabular(manifest_path)}
     output_rows = []
     for sample in sorted(manifest):
         species = manifest[sample]["species"]
@@ -118,8 +123,7 @@ def score_multi(profile_path: Path, manifest_path: Path, outdir: Path) -> int:
         for row in csv.DictReader(handle, delimiter="\t"):
             sample = row.get("#sample") or row.get("sample")
             predictions[sample][row["species"]].update(split_clusters(row["cluster"]))
-    with manifest_path.open() as handle:
-        manifest = {row["sample"]: row for row in csv.DictReader(handle, delimiter="\t")}
+    manifest = {row["sample"]: row for row in read_tabular(manifest_path)}
     species_rows = []
     cluster_rows = []
     for sample in sorted(manifest):
