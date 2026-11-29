@@ -135,6 +135,8 @@ A second WMS sensitivity rerun used a complete-genome GTDB r226 oral panel match
 
 Public WGS cohorts showed application boundaries set by panel scope and sample type (Supplementary Table S3). A pregnancy multi-site subset produced 34 strain-cluster calls across five of six libraries, with saliva cluster-rich two-time-point descriptive profiles. Preterm vaginal/meconium libraries produced no strain calls because strain-marker evidence was sparse and panels were incomplete. Preterm-infant stool profiling detected weekly turnover with a generic panel and persistent *Bifidobacterium bifidum* LHCA82 with a cohort-specific panel. Six isolate WGS read sets recovered their expected panel units (6/6), but this was a panel/read compatibility result rather than independent classification.
 
+A GTDB r226 rerun expanded the public-cohort panel to 18 target species (880 representative genomes; NCBI *Gardnerella vaginalis* represented by GTDB *Bifidobacterium vaginale*). At default shotgun gates, 11 of 22 libraries produced 54 strain-cluster calls; low-biomass gates increased this to 311 calls in 14 libraries, including six of seven PRJNA1517970 libraries, but no Gardnerella call (Supplementary Table S18). Species-level self-calls rose from 4/6 to 5/6 isolates, with *Bifidobacterium longum* remaining undetected. Default and low-biomass batches required 229 s and 180 s for 22 libraries, with 370 MiB peak RSS. Thus, broad GTDB references improved low-biomass detection and infant isolate compatibility but did not eliminate niche-coverage limits.
+
 ##### Strain2bScan resolves compartment- and host-specific strain structure in the rhesus macaque gut (Fig 11, Supplementary Tables S6–S11)
 
 To test Strain2bScan in a host-associated, spatially structured community, we profiled a published rhesus macaque GI cohort [23]. The analysis set comprised 128 native BcgI 2bRAD-M libraries from four monkeys (two old, O1–O2; two young, Y1–Y2) sampled across five GI regions and two compartments (66 luminal and 62 mucosal samples; Fig 11A). A cohort-specific panel built from 315 MAGs assembled in the original study covered 18 prevalent gut species. Within-species clustering at 0.95 Jaccard similarity yielded 303 strain-cluster units (Supplementary Table S6). Within this panel, Strain2bScan recovered at least one strain call in 113/128 GI samples (88.3%): 56/66 luminal and 57/62 mucosal. Native 2bRAD-M libraries therefore supported strain-cluster profiling of mucosal tissue as well as luminal contents.
@@ -629,6 +631,12 @@ For the WMS sensitivity rerun, complete GTDB r226 genomes matching the saliva se
 were linked, capped at 50 genomes per GTDB species group and clustered at 0.95 with the recommended
 14-enzyme set. The resulting 32 WMS libraries were profiled with the same release and call gates as the
 shotgun simulations; native BcgI sensitivity used the separate BcgI-tag panel described above.
+
+For public-cohort sensitivity, an 18-target GTDB r226 panel was selected with up to 50 representative
+genomes per canonical species (880 genomes total). Each species was clustered with the recommended
+14-enzyme set at 0.95. The 22 public libraries were profiled under both default gates and low-biomass
+sensitivity gates (minimum support 2, minimum coverage 0.01, two detected species markers), and
+isolate compatibility was scored at the expected-species level.
 
 #### Simulation pool and comparator workflows
 
@@ -1322,6 +1330,16 @@ metrics match Table S14; the native GTDB rows are repeated for the controlled mo
 | Native BcgI / GTDB selected79 | Strain/cluster | 32 | 293 | 0.7675 | 0.0002 | 1.0000 |
 | WMS recommended / GTDB selected79 full genomes | Species | 32 | 123 | 0.0699 | 0.8636 | 0.0000 |
 | WMS recommended / GTDB selected79 full genomes | Strain/cluster | 32 | 589 | 0.0483 | 0.9996 | 0.0000 |
+
+**Table S18. GTDB r226 rerun of the 22-library public-cohort benchmark.**
+The panel contained 18 target species and 880 genomes. Isolate compatibility is expected-species
+self-call in the GTDB panel; PRJNA1191225 had three *E. coli*, one *B. breve*, one *B. bifidum*
+and one *B. longum* isolate read set.
+
+| Cohort | Gate | Libraries | Positive libraries | Calls | Expected-isolate species calls |
+|---|---|--:|--:|--:|--:|
+| All public cohorts | Default | 22 | 11 | 54 | 4/6 |
+| All public cohorts | Low biomass | 22 | 14 | 311 | 5/6 |
 
 ## References
 

@@ -400,6 +400,12 @@ were linked, capped at 50 genomes per GTDB species group and clustered at 0.95 w
 14-enzyme set. The resulting 32 WMS libraries were profiled with the same release and call gates as the
 shotgun simulations; native BcgI sensitivity used the separate BcgI-tag panel described above.
 
+For public-cohort sensitivity, an 18-target GTDB r226 panel was selected with up to 50 representative
+genomes per canonical species (880 genomes total). Each species was clustered with the recommended
+14-enzyme set at 0.95. The 22 public libraries were profiled under both default gates and low-biomass
+sensitivity gates (minimum support 2, minimum coverage 0.01, two detected species markers), and
+isolate compatibility was scored at the expected-species level.
+
 ### Simulation pool and comparator workflows
 
 A fixed 15-species pool containing 15–50 complete or near-complete NCBI genomes per species was used for

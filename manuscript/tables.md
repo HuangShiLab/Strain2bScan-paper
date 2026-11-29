@@ -463,3 +463,13 @@ metrics match Table S14; the native GTDB rows are repeated for the controlled mo
 | Native BcgI / GTDB selected79 | Strain/cluster | 32 | 293 | 0.7675 | 0.0002 | 1.0000 |
 | WMS recommended / GTDB selected79 full genomes | Species | 32 | 123 | 0.0699 | 0.8636 | 0.0000 |
 | WMS recommended / GTDB selected79 full genomes | Strain/cluster | 32 | 589 | 0.0483 | 0.9996 | 0.0000 |
+
+**Table S18. GTDB r226 rerun of the 22-library public-cohort benchmark.**
+The panel contained 18 target species and 880 genomes. Isolate compatibility is expected-species
+self-call in the GTDB panel; PRJNA1191225 had three *E. coli*, one *B. breve*, one *B. bifidum*
+and one *B. longum* isolate read set.
+
+| Cohort | Gate | Libraries | Positive libraries | Calls | Expected-isolate species calls |
+|---|---|--:|--:|--:|--:|
+| All public cohorts | Default | 22 | 11 | 54 | 4/6 |
+| All public cohorts | Low biomass | 22 | 14 | 311 | 5/6 |
