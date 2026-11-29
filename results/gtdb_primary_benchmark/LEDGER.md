@@ -8,8 +8,8 @@
 | G03 | Build GTDB all-enzyme per-species cluster databases | G02 | done | HPC job 4528251 completed in 1:09; 15 cluster DBs plus member tables |
 | G04 | Generate deterministic GTDB single-species simulation reads | G03 | doing | Resumable generation reached 143 libraries before thread-count increase; current HPC job 4528449; profile dependency job 4528450 |
 | G05 | Generate deterministic GTDB multi-species simulation reads | G02 | todo | 60 samples at low/medium/high depth |
-| G06 | Profile simulations and summarize accuracy | G04/G05 | todo | persample, by-species, by-depth and by-strategy tables with runtime and checksums |
-| G07 | Build/run GTDB WMS saliva 32-library workflow | G01 | doing | Full-genome selected79 all-enzyme DB build completed by job 4528362; serial profile was replaced by four-chunk array job 4528406 (8 libraries/chunk) |
+| G06 | Profile simulations and summarize accuracy | G04/G05 | doing | Profile job 4528450 queued after reads; score job 4528531 queued after profiling |
+| G07 | Build/run GTDB WMS saliva 32-library workflow | G01 | doing | Valid four-chunk array job 4528412 running; merge/host-discrimination job 4528530 queued after array |
 | G08 | Build/run GTDB public-cohort workflow | G01 | done | HPC job 4528335 completed; valid full-genome 18-target GTDB panel; default 54 calls/11 positive libraries; low-biomass 311 calls/14 positive libraries; 4/6 and 5/6 isolate species self-calls |
 | G09 | Controlled comparison to NCBI/custom primary outputs | G06-G08 | todo | design-matched comparison tables; no cross-marker-space comparison |
 | G10 | Update manuscript methods/results/tables and pass release checks | G09 | todo | claim check, figure manifest, monkey output verification, diff check, DOCX render |
