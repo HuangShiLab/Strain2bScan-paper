@@ -8,6 +8,11 @@
   r226 `Bifidobacterium vaginale` and its letter-suffixed species groups. The
   public-cohort panel records the NCBI-facing name `Gardnerella_vaginalis` but
   uses only GTDB r226 `Bifidobacterium vaginale` genomes.
+- Source-material gate: the historical saliva selected79 `gtdb_pseudo`
+  directories contain extracted BcgI tags. They are valid only for native
+  BcgI databases. WMS all-enzyme panels must be rebuilt from the complete
+  GTDB FASTAs linked through `gtdb_selected79_full_panel`; double digestion of
+  BcgI-pseudo records is prohibited.
 - Software release: Strain2bScan `strainscan-port` commit
   `0dec9dc14873da8c834ba663cadc7114414b5b7d`; benchmark-compatible analysis
   content is inherited from tag `benchmark-v0.1.1-6ae760c`.
@@ -24,8 +29,8 @@
 |---|---|---|---|---|---|---|
 | G-SIM-SINGLE | Shotgun; recommended 14 enzymes | in-silico simulation | 15 canonical species; 2/3/5 strains; diff/same; 5 replicates; 0.5/1/3/5/10x | as feasible after cluster availability, target historical 2,025-call design | GTDB r226, <=50 genomes/species-group, balanced across GTDB letter suffixes | persample precision/recall/F1; by species/depth/strategy |
 | G-SIM-MULTI | Shotgun; recommended 14 enzymes | in-silico simulation | 15 species/community; low/medium/high depth; 20 samples per gradient | 60 communities | same GTDB single-species panels | persample and by-depth accuracy |
-| G-REAL-SALIVA-BRADS | Native 2bRAD; BcgI | real saliva | 8 subjects x 4 within-day libraries | 32 libraries | GTDB r226 selected79 BcgI panel | species/strain profiles; host discrimination |
-| G-REAL-WMS | Shotgun; recommended 14 enzymes | real paired WMS saliva | 8 subjects x 4 within-day libraries | 32 libraries | GTDB r226 oral-panel equivalent | species/strain profiles; host discrimination |
+| G-REAL-SALIVA-BRADS | Native 2bRAD; BcgI | real saliva | 8 subjects x 4 within-day libraries | 32 libraries | GTDB r226 selected79 BcgI-tag panel | species/strain profiles; host discrimination |
+| G-REAL-WMS | Shotgun; recommended 14 enzymes | real paired WMS saliva | 8 subjects x 4 within-day libraries | 32 libraries | GTDB r226 selected79 complete-genome panel | species/strain profiles; host discrimination |
 | G-REAL-PUBLIC | Shotgun; recommended 14 enzymes | real public cohorts | PRJNA288562, PRJNA1517970, PRJNA1191223, PRJNA1191225 | 22 retained libraries | GTDB r226 18-target public panel; default and low-biomass gates | sample manifests, profiles, comparator-controlled metrics |
 | G-COMPARE | Controlled panels | cross-reference comparison | outputs above vs historical NCBI/custom outputs where design matches | exact design-matched cells only | both panels explicitly named | deltas with confidence/uncertainty where applicable |
 

@@ -1,0 +1,7 @@
+sample	expected_species	observed_species	expected_species_called	n_calls
+PRJNA1191225_SRR32076385	Escherichia_coli	Escherichia_coli	True	1
+PRJNA1191225_SRR32076393	Escherichia_coli	Escherichia_coli	True	1
+PRJNA1191225_SRR32076407	Escherichia_coli	Escherichia_coli	True	1
+PRJNA1191225_SRR32076422	Bifidobacterium_breve	--	False	0
+PRJNA1191225_SRR32076429	Bifidobacterium_bifidum	Bifidobacterium_bifidum	True	1
+PRJNA1191225_SRR32076444	Bifidobacterium_longum	--	False	0

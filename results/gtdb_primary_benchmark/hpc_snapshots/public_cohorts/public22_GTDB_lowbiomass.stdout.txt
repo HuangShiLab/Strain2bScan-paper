@@ -1,0 +1,2 @@
+cross-species filter: 1107682/1169629 markers usable for quantification (5.3% shared with another species in the panel, excluded)
+predictions (22 samples) -> /lustre1/g/aos_shihuang/projects/strain2bscan_gtdb_primary_benchmark_20261129/results/public_cohorts/public22_GTDB_lowbiomass.tsv

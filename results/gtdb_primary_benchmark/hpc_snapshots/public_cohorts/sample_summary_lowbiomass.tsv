@@ -1,0 +1,15 @@
+sample	project	n_calls	n_species	max_coverage	max_global_abundance	species
+PRJNA1191223_SRR32121883	PRJNA1191223	49	5	0.7128	0.953446	Bifidobacterium_bifidum;Bifidobacterium_breve;Cutibacterium_acnes;Enterococcus_faecalis;Staphylococcus_epidermidis
+PRJNA1191223_SRR32121884	PRJNA1191223	44	7	0.7162	0.832083	Bifidobacterium_bifidum;Bifidobacterium_breve;Cutibacterium_acnes;Enterococcus_faecalis;Escherichia_coli;Staphylococcus_epidermidis;Streptococcus_mitis
+PRJNA1191223_SRR32121885	PRJNA1191223	46	4	0.6189	0.979762	Bifidobacterium_bifidum;Bifidobacterium_breve;Enterococcus_faecalis;Staphylococcus_epidermidis
+PRJNA1191225_SRR32076385	PRJNA1191225	1	1	0.9111	1.0	Escherichia_coli
+PRJNA1191225_SRR32076393	PRJNA1191225	2	1	0.7516	0.99935	Escherichia_coli
+PRJNA1191225_SRR32076407	PRJNA1191225	1	1	0.7481	1.0	Escherichia_coli
+PRJNA1191225_SRR32076422	PRJNA1191225	3	1	0.0237	0.492937	Bifidobacterium_breve
+PRJNA1191225_SRR32076429	PRJNA1191225	14	1	0.965	0.985762	Bifidobacterium_bifidum
+PRJNA288562_SRR6747958	PRJNA288562	15	2	0.0934	0.190514	Prevotella_bivia;Staphylococcus_epidermidis
+PRJNA288562_SRR6748028	PRJNA288562	13	6	0.2437	0.540741	Bifidobacterium_adolescentis;Bifidobacterium_bifidum;Bifidobacterium_longum;Escherichia_coli;Prevotella_bivia;Streptococcus_mitis
+PRJNA288562_SRR6748033	PRJNA288562	18	4	0.125	0.24911	Bifidobacterium_bifidum;Bifidobacterium_longum;Escherichia_coli;Prevotella_bivia
+PRJNA288562_SRR6748088	PRJNA288562	56	3	0.4121	0.176964	Neisseria_meningitidis;Prevotella_bivia;Streptococcus_mitis
+PRJNA288562_SRR6748097	PRJNA288562	48	2	0.138	0.04027	Neisseria_meningitidis;Streptococcus_mitis
+PRJNA288562_SRR6748207	PRJNA288562	1	1	0.0118	1.0	Escherichia_coli

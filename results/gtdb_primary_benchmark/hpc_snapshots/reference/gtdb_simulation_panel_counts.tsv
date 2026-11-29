@@ -1,0 +1,19 @@
+canonical_species	genome_dir_species_stem	n_gtdb_species_groups	n_candidates_all	n_selected
+Bifidobacterium adolescentis	Bifidobacterium_adolescentis	1	472	50
+Bifidobacterium bifidum	Bifidobacterium_bifidum	1	399	50
+Bifidobacterium breve	Bifidobacterium_breve	1	358	50
+Bifidobacterium longum	Bifidobacterium_longum	1	842	50
+Cutibacterium acnes	Cutibacterium_acnes	1	528	50
+Enterococcus faecalis	Enterococcus_faecalis	1	4048	50
+Escherichia coli	Escherichia_coli	3	44775	50
+Gardnerella vaginalis	Gardnerella_vaginalis	9	129	50
+Lactobacillus gasseri	Lactobacillus_gasseri	1	142	50
+Lactobacillus jensenii	Lactobacillus_jensenii	1	142	50
+Neisseria meningitidis	Neisseria_meningitidis	2	2370	50
+Porphyromonas gingivalis	Porphyromonas_gingivalis	1	116	50
+Prevotella bivia	Prevotella_bivia	1	30	30
+Staphylococcus aureus	Staphylococcus_aureus	2	17544	50
+Staphylococcus epidermidis	Staphylococcus_epidermidis	1	1972	50
+Streptococcus agalactiae	Streptococcus_agalactiae	1	2015	50
+Streptococcus mitis	Streptococcus_mitis	18	60	50
+Streptococcus mutans	Streptococcus_mutans	1	375	50
