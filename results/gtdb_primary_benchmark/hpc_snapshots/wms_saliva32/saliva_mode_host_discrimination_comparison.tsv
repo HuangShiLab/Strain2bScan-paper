@@ -1,0 +1,5 @@
+mode	reference	level	n_samples	n_features	R2	pseudo_F	p_value	LOO_accuracy
+native_BcgI_2bRAD	GTDB_selected79_BcgI	species	32	76	0.781760	12.281	0.000200	0.968750
+native_BcgI_2bRAD	GTDB_selected79_BcgI	strain	32	293	0.767530	11.320	0.000200	1.000000
+raw_WMS_recommended	GTDB_selected79_full	species	32	123	0.06987349043331127	0.7011439526450927	0.8636	0.0
+raw_WMS_recommended	GTDB_selected79_full	strain	32	589	0.04825140239233952	0.4731779205774554	0.9996	0.0

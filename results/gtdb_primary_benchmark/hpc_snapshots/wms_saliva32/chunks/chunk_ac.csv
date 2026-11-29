@@ -1,0 +1,9 @@
+sample,reads1,reads2
+S17_1,/lustre1/g/aos_shihuang/Strain2b/data/saliva_data/WMS_data/complete_32_fqgz/WMS_S17_1_1.fq.gz,/lustre1/g/aos_shihuang/Strain2b/data/saliva_data/WMS_data/complete_32_fqgz/WMS_S17_1_2.fq.gz
+S17_2,/lustre1/g/aos_shihuang/Strain2b/data/saliva_data/WMS_data/complete_32_fqgz/WMS_S17_2_1.fq.gz,/lustre1/g/aos_shihuang/Strain2b/data/saliva_data/WMS_data/complete_32_fqgz/WMS_S17_2_2.fq.gz
+S17_6,/lustre1/g/aos_shihuang/Strain2b/data/saliva_data/WMS_data/complete_32_fqgz/WMS_S17_6_1.fq.gz,/lustre1/g/aos_shihuang/Strain2b/data/saliva_data/WMS_data/complete_32_fqgz/WMS_S17_6_2.fq.gz
+S17_7,/lustre1/g/aos_shihuang/Strain2b/data/saliva_data/WMS_data/complete_32_fqgz/WMS_S17_7_1.fq.gz,/lustre1/g/aos_shihuang/Strain2b/data/saliva_data/WMS_data/complete_32_fqgz/WMS_S17_7_2.fq.gz
+S17_9,/lustre1/g/aos_shihuang/Strain2b/data/saliva_data/WMS_data/complete_32_fqgz/WMS_S17_9_1.fq.gz,/lustre1/g/aos_shihuang/Strain2b/data/saliva_data/WMS_data/complete_32_fqgz/WMS_S17_9_2.fq.gz
+S17_11,/lustre1/g/aos_shihuang/Strain2b/data/saliva_data/WMS_data/complete_32_fqgz/WMS_S17_11_1.fq.gz,/lustre1/g/aos_shihuang/Strain2b/data/saliva_data/WMS_data/complete_32_fqgz/WMS_S17_11_2.fq.gz
+S17_12,/lustre1/g/aos_shihuang/Strain2b/data/saliva_data/WMS_data/complete_32_fqgz/WMS_S17_12_1.fq.gz,/lustre1/g/aos_shihuang/Strain2b/data/saliva_data/WMS_data/complete_32_fqgz/WMS_S17_12_2.fq.gz
+S17_14,/lustre1/g/aos_shihuang/Strain2b/data/saliva_data/WMS_data/complete_32_fqgz/WMS_S17_14_1.fq.gz,/lustre1/g/aos_shihuang/Strain2b/data/saliva_data/WMS_data/complete_32_fqgz/WMS_S17_14_2.fq.gz

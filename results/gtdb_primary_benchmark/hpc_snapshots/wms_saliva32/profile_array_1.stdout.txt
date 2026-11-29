@@ -1,0 +1,2 @@
+cross-species filter: 3414736/7036513 markers usable for quantification (51.5% shared with another species in the panel, excluded)
+predictions (8 samples) -> /lustre1/g/aos_shihuang/projects/strain2bscan_gtdb_primary_benchmark_20261129/results/wms_saliva32/wms_calls_array_1.tsv

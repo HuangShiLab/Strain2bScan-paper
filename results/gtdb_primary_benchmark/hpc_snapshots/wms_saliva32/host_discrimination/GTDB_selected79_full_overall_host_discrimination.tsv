@@ -1,0 +1,3 @@
+panel	level	n_samples	n_features	R2	pseudo_F	p_value	LOO_accuracy
+GTDB_selected79_full	species	32	123	0.06987349043331127	0.7011439526450927	0.8636	0.0
+GTDB_selected79_full	strain	32	589	0.04825140239233952	0.4731779205774554	0.9996	0.0
