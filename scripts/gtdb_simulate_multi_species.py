@@ -213,3 +213,7 @@ def main() -> int:
     (outdir / "simulation_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
     return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
