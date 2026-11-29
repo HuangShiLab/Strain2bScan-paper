@@ -1,0 +1,9 @@
+{
+  "gtdb_table": "results/gtdb_primary_benchmark/hpc_snapshots/simulations/gtdb_simulation_scores/single_persample.tsv",
+  "historical_table": "figure_raw_data/sim_headtohead/strain2bscan_single_native_persample.tsv",
+  "match_key": "sample",
+  "n_matched": 1900,
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 42,
+  "scope": "paired design-matched subset only; no cross-sample pooling"
+}

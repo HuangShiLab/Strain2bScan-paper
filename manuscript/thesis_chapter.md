@@ -169,6 +169,8 @@ A reference-scope sensitivity comparison asked whether this signal depended on t
 
 Strain2bScan was evaluated on all 2,025 ART error-modelled shotgun simulations from 15 species, followed by in-silico 2bRAD digestion. The pool comprised 2/3/5 co-present 0.95-cluster strains per species, five depth levels (0.5–10× per strain) and five replicates; Supplementary Table S13 enumerates the complete design. Median precision, recall and F1 were 1.000. Mean precision, recall and F1 were 0.890, 0.846 and 0.862, and mean F1 increased from 0.786 at 0.5× to 0.888 at 10×. Mean F1 was lowest for *Klebsiella pneumoniae* (0.519) and *Salmonella enterica* (0.725), whereas 11 species exceeded 0.90 (Fig 5).
 
+A GTDB r226 reference rerun tested whether this result depended on the NCBI-derived genome pool. The GTDB panel contained 750 representative genomes, with up to 50 per canonical species balanced across GTDB letter-suffixed species groups. The resulting 2,050 simulations preserved the 2/3/5-strain, five-depth and five-replicate design. Among the 1,900 runs whose species/strategy/strain-count/replicate/depth labels matched the historical simulation, mean precision was essentially unchanged (+0.0011; bootstrap 95% CI −0.0100 to 0.0127), whereas recall increased by +0.0976 (95% CI 0.0873–0.1081) and F1 by +0.0526 (95% CI 0.0424–0.0630; Supplementary Table S16). Thus, broad GTDB representation mainly recovered true co-present clusters that the narrower reference missed rather than increasing false calls.
+
 ##### Enzyme ladder is a marker-density control (Fig 6)
 
 A cumulative enzyme ladder on 225 matched simulations asked whether additional restriction sites improve strain resolution. Increasing enzymes from one to 14 increased median strain-specific markers from 816 to 12,298 while median cluster count remained 19. Median precision/recall/F1 improved from 0.667/0.333/0.500 to 1.000/1.000/1.000; four enzymes reached median precision 1.000 and F1 0.667 (Fig 6). This experiment identifies marker density as a design constraint; the native 2bRAD and primary shotgun comparisons below use the prespecified BcgI and all-enzyme settings, respectively.
@@ -198,6 +200,8 @@ Four ATCC shotgun mocks were profiled with Strain2bScan, StrainScan and inStrain
 The complete 32-pair PRJNA1131785 whole-metagenome shotgun (WMS)/native comparison used the same oral panel and gates. Full-depth WMS produced 2,487 strain-cluster calls (median 79 per sample) versus 1,368 native calls (median 35.5); 495 calls were shared (Fig 10A). Thus, 19.9% of WMS calls were present in native profiles and 36.2% of native calls were recovered in WMS. Unique calls were abundance-poor: WMS-only calls represented 80.1% of WMS calls but only 14.8% of WMS-detected sample fraction, whereas native-only calls represented 63.8% of native calls but 26.6% of native-detected sample fraction (Fig 10B).
 
 Full-depth WMS also reproduced the saliva time-course analysis. WMS species and strain profiles gave subject PERMANOVA R² of 0.628 and 0.572, respectively, and leave-one-timepoint-out subject accuracy of 78.1% and 84.4%. Thus, denser WMS calling did not produce stronger strain-level host discrimination than native 2bRAD. Because sequencing depth, representation and host content differ, this is a modality-scope comparison rather than accuracy validation.
+
+A second WMS sensitivity rerun used a complete-genome GTDB r226 oral panel matched to the saliva selected79 species list. This broader panel generated 1,933 strain-cluster calls across all 32 libraries but did not improve host discrimination: subject R² was 0.070 for species and 0.048 for strain features, and leave-one-timepoint-out accuracy was zero (Supplementary Table S17). In contrast, the BcgI GTDB sensitivity panel gave strong subject associations for the same subjects (R² 0.782 species and 0.768 strain). Broad shotgun references therefore add calls but can also add sparse, unresolved features; input processing and panel scope—not reference breadth alone—determine real-sample host discrimination.
 
 ##### Real shotgun cohorts (Tables 4–7)
 
@@ -782,6 +786,11 @@ native saliva libraries were reprofiled with the same species and strain gates a
 Host discrimination used the same PERMANOVA and leave-one-timepoint-out nearest-neighbour
 metrics as the primary saliva analysis.
 
+For the WMS sensitivity rerun, complete GTDB r226 genomes matching the saliva selected79 species list
+were linked, capped at 50 genomes per GTDB species group and clustered at 0.95 with the recommended
+14-enzyme set. The resulting 32 WMS libraries were profiled with the same release and call gates as the
+shotgun simulations; native BcgI sensitivity used the separate BcgI-tag panel described above.
+
 #### Simulation pool and comparator workflows
 
 A fixed 15-species pool containing 15–50 complete or near-complete NCBI genomes per species was used for
@@ -790,6 +799,14 @@ from the same or different 0.95 clusters at per-strain depths of 0.5, 1, 3, 5 an
 per cell (2,025 samples). Multi-species samples mixed approximately 18 species across three community depth
 gradients (60 samples). Truth tables recorded genome accession and 0.95-cluster assignment. Supplementary
 Table S13 enumerates the single-species design.
+
+A GTDB r226 simulation sensitivity rerun selected up to 50 representative genomes per canonical species,
+balancing across GTDB letter-suffixed species groups; the 15-species panel contained 750 genomes. Reads
+were regenerated with ART using the same 2/3/5-strain, 0.5–10× and five-replicate design and profiled in
+the recommended 14-enzyme space. The 1,900 runs matched by species, strategy, strain count, replicate and
+depth to the historical simulation were compared with paired bootstrap differences (10,000 resamples,
+seed 42). Source paths for all selected GTDB genomes were verified against
+`GTDBr226_reference_genome_path_list.txt`.
 
 Strain2bScan databases were built with `--enzyme all --similarity 0.95` (16 enzymes) and samples were
 profiled with `profile` or `multi-profile --enzyme all` using default depth-adaptive gates. StrainScan
@@ -1586,6 +1603,29 @@ strain-profile association with host identity; q is BH correction within each pa
 | GTDB | *Prevotella melaninogenica* | 12 | 11 | 0.2994 | 0.1114 | 0.1114 |
 | GTDB | *Rothia aeria* | 21 | 6 | 0.7221 | 0.0002 | 0.0003 |
 | GTDB | *Rothia dentocariosa* | 14 | 9 | 0.7292 | 0.0002 | 0.0003 |
+
+**Table S16. Matched comparison of the historical NCBI-derived and GTDB r226 simulation panels.**
+GTDB simulations used up to 50 representative genomes per canonical species, balanced across GTDB
+letter-suffixed species groups, and the recommended 14-enzyme marker space. Pairing is by identical
+species/strategy/strain-count/replicate/depth design label, not by identical truth genomes. CIs are
+percentile bootstrap intervals for paired mean differences (10,000 resamples, seed 42).
+
+| Metric | Matched runs | GTDB mean | Historical mean | Mean difference | 95% CI |
+|---|--:|--:|--:|--:|--:|
+| Precision | 1,900 | 0.9596 | 0.9584 | +0.0011 | −0.0100 to 0.0127 |
+| Recall | 1,900 | 0.9479 | 0.8503 | +0.0976 | 0.0873 to 0.1081 |
+| F1 | 1,900 | 0.9401 | 0.8874 | +0.0526 | 0.0424 to 0.0630 |
+
+**Table S17. WMS saliva profiling with a complete-genome GTDB r226 selected79 panel.**
+All 32 WMS libraries were profiled with 14-enzyme GTDB species databases. PERMANOVA and LOO
+metrics match Table S14; the native GTDB rows are repeated for the controlled modality contrast.
+
+| Data/reference | Level | Libraries | Features | R² | p value | LOO accuracy |
+|---|---|--:|--:|--:|--:|--:|
+| Native BcgI / GTDB selected79 | Species | 32 | 76 | 0.7818 | 0.0002 | 0.9688 |
+| Native BcgI / GTDB selected79 | Strain/cluster | 32 | 293 | 0.7675 | 0.0002 | 1.0000 |
+| WMS recommended / GTDB selected79 full genomes | Species | 32 | 123 | 0.0699 | 0.8636 | 0.0000 |
+| WMS recommended / GTDB selected79 full genomes | Strain/cluster | 32 | 589 | 0.0483 | 0.9996 | 0.0000 |
 
 ## 7. References
 

@@ -395,6 +395,11 @@ native saliva libraries were reprofiled with the same species and strain gates a
 Host discrimination used the same PERMANOVA and leave-one-timepoint-out nearest-neighbour
 metrics as the primary saliva analysis.
 
+For the WMS sensitivity rerun, complete GTDB r226 genomes matching the saliva selected79 species list
+were linked, capped at 50 genomes per GTDB species group and clustered at 0.95 with the recommended
+14-enzyme set. The resulting 32 WMS libraries were profiled with the same release and call gates as the
+shotgun simulations; native BcgI sensitivity used the separate BcgI-tag panel described above.
+
 ### Simulation pool and comparator workflows
 
 A fixed 15-species pool containing 15–50 complete or near-complete NCBI genomes per species was used for
@@ -403,6 +408,14 @@ from the same or different 0.95 clusters at per-strain depths of 0.5, 1, 3, 5 an
 per cell (2,025 samples). Multi-species samples mixed approximately 18 species across three community depth
 gradients (60 samples). Truth tables recorded genome accession and 0.95-cluster assignment. Supplementary
 Table S13 enumerates the single-species design.
+
+A GTDB r226 simulation sensitivity rerun selected up to 50 representative genomes per canonical species,
+balancing across GTDB letter-suffixed species groups; the 15-species panel contained 750 genomes. Reads
+were regenerated with ART using the same 2/3/5-strain, 0.5–10× and five-replicate design and profiled in
+the recommended 14-enzyme space. The 1,900 runs matched by species, strategy, strain count, replicate and
+depth to the historical simulation were compared with paired bootstrap differences (10,000 resamples,
+seed 42). Source paths for all selected GTDB genomes were verified against
+`GTDBr226_reference_genome_path_list.txt`.
 
 Strain2bScan databases were built with `--enzyme all --similarity 0.95` (16 enzymes) and samples were
 profiled with `profile` or `multi-profile --enzyme all` using default depth-adaptive gates. StrainScan

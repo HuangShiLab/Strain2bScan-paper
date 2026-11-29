@@ -1,0 +1,4 @@
+group	n	mean_precision	mean_recall	mean_f1	median_precision	median_recall	median_f1	fraction_perfect_f1
+depth_high	20	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+depth_low	20	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+depth_med	20	0.0	0.0	0.0	0.0	0.0	0.0	0.0

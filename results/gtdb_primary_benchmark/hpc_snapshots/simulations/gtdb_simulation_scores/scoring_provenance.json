@@ -1,0 +1,9 @@
+{
+  "reference": "GTDB r226; recommended enzymes",
+  "software_commit": "0dec9dc14873da8c834ba663cadc7114414b5b7d",
+  "binary_sha256": "8b3e515dd64e9869717fd6e36b2f4197e4adf8f7fcb3dc1fb948997dc1eb5295",
+  "single_samples_scored": 2050,
+  "multi_samples_scored": 60,
+  "single_metrics_space": "species-resolved 0.95 cluster components",
+  "multi_metrics": "species presence and species-resolved cluster components"
+}

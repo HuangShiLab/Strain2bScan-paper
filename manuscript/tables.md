@@ -440,3 +440,26 @@ strain-profile association with host identity; q is BH correction within each pa
 | GTDB | *Prevotella melaninogenica* | 12 | 11 | 0.2994 | 0.1114 | 0.1114 |
 | GTDB | *Rothia aeria* | 21 | 6 | 0.7221 | 0.0002 | 0.0003 |
 | GTDB | *Rothia dentocariosa* | 14 | 9 | 0.7292 | 0.0002 | 0.0003 |
+
+**Table S16. Matched comparison of the historical NCBI-derived and GTDB r226 simulation panels.**
+GTDB simulations used up to 50 representative genomes per canonical species, balanced across GTDB
+letter-suffixed species groups, and the recommended 14-enzyme marker space. Pairing is by identical
+species/strategy/strain-count/replicate/depth design label, not by identical truth genomes. CIs are
+percentile bootstrap intervals for paired mean differences (10,000 resamples, seed 42).
+
+| Metric | Matched runs | GTDB mean | Historical mean | Mean difference | 95% CI |
+|---|--:|--:|--:|--:|--:|
+| Precision | 1,900 | 0.9596 | 0.9584 | +0.0011 | −0.0100 to 0.0127 |
+| Recall | 1,900 | 0.9479 | 0.8503 | +0.0976 | 0.0873 to 0.1081 |
+| F1 | 1,900 | 0.9401 | 0.8874 | +0.0526 | 0.0424 to 0.0630 |
+
+**Table S17. WMS saliva profiling with a complete-genome GTDB r226 selected79 panel.**
+All 32 WMS libraries were profiled with 14-enzyme GTDB species databases. PERMANOVA and LOO
+metrics match Table S14; the native GTDB rows are repeated for the controlled modality contrast.
+
+| Data/reference | Level | Libraries | Features | R² | p value | LOO accuracy |
+|---|---|--:|--:|--:|--:|--:|
+| Native BcgI / GTDB selected79 | Species | 32 | 76 | 0.7818 | 0.0002 | 0.9688 |
+| Native BcgI / GTDB selected79 | Strain/cluster | 32 | 293 | 0.7675 | 0.0002 | 1.0000 |
+| WMS recommended / GTDB selected79 full genomes | Species | 32 | 123 | 0.0699 | 0.8636 | 0.0000 |
+| WMS recommended / GTDB selected79 full genomes | Strain/cluster | 32 | 589 | 0.0483 | 0.9996 | 0.0000 |

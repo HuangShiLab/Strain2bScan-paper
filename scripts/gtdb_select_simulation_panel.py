@@ -184,7 +184,7 @@ def main() -> int:
         writer = csv.DictWriter(handle, delimiter="\t", fieldnames=[
             "canonical_species", "genome_dir_species_stem", "gtdb_species",
             "accession", "fasta_path", "genome_link", "selection_rank",
-            "candidate_rank_within_gtdb_species"])
+            "candidate_rank_within_gtdb_species"], lineterminator="\n")
         writer.writeheader()
         writer.writerows(selection_rows)
 
@@ -192,7 +192,8 @@ def main() -> int:
     with counts_path.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, delimiter="\t", fieldnames=[
             "canonical_species", "genome_dir_species_stem",
-            "n_gtdb_species_groups", "n_candidates_all", "n_selected"])
+            "n_gtdb_species_groups", "n_candidates_all", "n_selected"],
+            lineterminator="\n")
         writer.writeheader()
         writer.writerows(count_rows)
 
