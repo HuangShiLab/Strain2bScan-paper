@@ -1,0 +1,7 @@
+repository	/lustre1/g/aos_shihuang/Strain2bScan	commit	0dec9dc14873da8c834ba663cadc7114414b5b7d
+
+binary	/lustre1/g/aos_shihuang/Strain2bScan/target/release/strain2bscan	sha256	8b3e515dd64e9869717fd6e36b2f4197e4adf8f7fcb3dc1fb948997dc1eb5295
+enzyme	recommended	cluster_similarity	0.95
+gtdb_public_panel_correction	Gardnerella vaginalis maps to GTDB r226 Bifidobacterium vaginale; 50 genomes across 9 GTDB groups added on 2026-11-29
+PROVENANCE_RECORD	GTDB_r226_reference_path_list	/lustre1/g/aos_shihuang/databases/GTDB/GTDBr226/GTDBr226_reference_genome_path_list.txt
+GTDB_r226_reference_path_list	/lustre1/g/aos_shihuang/databases/GTDB/GTDBr226/GTDBr226_reference_genome_path_list.txt	unique_paths=732309

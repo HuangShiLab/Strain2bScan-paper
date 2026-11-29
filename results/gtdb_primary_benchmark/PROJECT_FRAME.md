@@ -4,6 +4,11 @@
 
 - Reference source: GTDB release **r226**, as installed at
   `/lustre1/g/aos_shihuang/databases/GTDB/GTDBr226`.
+- Canonical genome inventory: GTDB r226 accession/path list at
+  `/lustre1/g/aos_shihuang/databases/GTDB/GTDBr226/GTDBr226_reference_genome_path_list.txt`
+  (732,309 unique genome FASTA paths). All 750 simulation-panel, 880
+  public-panel, and 2,272 selected79 full-panel links were verified against
+  this inventory with zero missing paths.
 - GTDB synonym handling: NCBI `Gardnerella vaginalis` is represented by GTDB
   r226 `Bifidobacterium vaginale` and its letter-suffixed species groups. The
   public-cohort panel records the NCBI-facing name `Gardnerella_vaginalis` but
