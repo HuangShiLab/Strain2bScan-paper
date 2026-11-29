@@ -232,7 +232,7 @@ def main() -> int:
         writer.writerows(sorted(skipped.items()))
 
     run_rows = []
-    for truth_path in sorted(outdir.glob("*/*/truth/*.truth.tsv")):
+    for truth_path in sorted(outdir.glob("*/truth/*.truth.tsv")):
         sample = truth_path.stem.removesuffix(".truth")
         species = truth_path.parts[-3]
         reads_dir = truth_path.parents[1] / "reads"
