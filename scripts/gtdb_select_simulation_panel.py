@@ -36,8 +36,9 @@ def canonical_species(label: str, targets: set[str]) -> str | None:
     name = label[3:]
     # GTDB r226 merges NCBI Gardnerella into Bifidobacterium and uses
     # Bifidobacterium vaginale (plus letter suffixes) for G. vaginalis genomes.
-    if name == "Bifidobacterium vaginale" or re.fullmatch(
-            r"Bifidobacterium vaginale_[A-Z]", name):
+    is_vaginale = name == "Bifidobacterium vaginale" or re.fullmatch(
+        r"Bifidobacterium vaginale_[A-Z]", name)
+    if is_vaginale and "Gardnerella vaginalis" in targets:
         return "Gardnerella vaginalis"
     if name in targets:
         return name

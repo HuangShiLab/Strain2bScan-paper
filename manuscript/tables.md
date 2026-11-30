@@ -220,7 +220,7 @@ StrainPhlAn-compatible metric; any-cluster sharing is the coexistence-aware seco
 | Different subject, same timepoint | 112 | 0.574 | 0.216 | 0.578 |
 | Different subject, different timepoints | 336 | 0.566 | 0.218 | 0.567 |
 
-**Table S6. Rhesus macaque GI analysis set and monkey MAG panel.** The primary cohort contains 128 GI
+**Table S6. Rhesus macaque GI analysis set and legacy monkey MAG panel.** The cohort contains 128 GI
 samples (66 luminal and 62 mucosal); 20 body-control libraries were retained only as contamination
 controls. The monkey-specific panel used 315 selected study MAGs across 18 species and 303 0.95
 strain-cluster units. Counts use the same BcgI gates listed in Methods.
@@ -245,7 +245,7 @@ strain-cluster units. Counts use the same BcgI gates listed in Methods.
 | Body controls with ≥1 call | 2/20 (10.0%) |
 | Total body-control calls | 3 |
 
-**Table S7. Matched mucosal/luminal strain clusters after Bonferroni correction.** Samples were matched
+**Table S7. Matched mucosal/luminal strain clusters in the legacy MAG-only panel.** Samples were matched
 within monkey, GI region and position; absent cluster calls were treated as zero within-species abundance.
 Only clusters with Bonferroni q < 0.05 are shown.
 
@@ -265,7 +265,7 @@ Only clusters with Bonferroni q < 0.05 are shown.
 | *Treponema_D_succinifaciens* | C12 | 50 | 4 | 21 | 2.1 × 10⁻⁴ | 3.3 × 10⁻² |
 | *Treponema_D_berlinense* | C10 | 50 | 4 | 17 | 2.9 × 10⁻⁴ | 4.5 × 10⁻² |
 
-**Table S8. Representative LI strain-cluster associations with bile acids.** LI strain composition was residualized against monkey identity and LI position and associated with bile-acid class composition using Spearman correlation and Benjamini–Hochberg FDR. These are sample-level ecological associations, not gene-to-cluster assignments.
+**Table S8. Representative LI strain-cluster associations with bile acids in the legacy MAG-only panel.** LI strain composition was residualized against monkey identity and LI position and associated with bile-acid class composition using Spearman correlation and Benjamini–Hochberg FDR. Cluster labels are not mapped to the hybrid primary panel. These are sample-level ecological associations, not gene-to-cluster assignments.
 
 | Strain cluster | Feature | rho | p | BH q |
 |---|---|--:|--:|--:|
@@ -276,7 +276,7 @@ Only clusters with Bonferroni q < 0.05 are shown.
 | *UBA4372_sp900543815* C3 | Conjugated/high-mass bile acids | −0.895 | 8.1 × 10⁻⁹ | 2.7 × 10⁻⁷ |
 | *UBA636_sp900546285* C11 | Dihydroxy bile acids | 0.648 | 8.2 × 10⁻⁴ | 2.5 × 10⁻³ |
 
-**Table S9. Representative LI strain-cluster associations with microbial pathways.** LI strain composition was residualized against monkey identity and LI position and associated with HUMAnN pathway composition using Spearman correlation and Benjamini–Hochberg FDR. These are sample-level ecological associations, not gene-to-cluster assignments.
+**Table S9. Representative LI strain-cluster associations with microbial pathways in the legacy MAG-only panel.** LI strain composition was residualized against monkey identity and LI position and associated with HUMAnN pathway composition using Spearman correlation and Benjamini–Hochberg FDR. Cluster labels are not mapped to the hybrid primary panel. These are sample-level ecological associations, not gene-to-cluster assignments.
 
 | Strain cluster | Feature | rho | p | BH q |
 |---|---|--:|--:|--:|
@@ -289,7 +289,7 @@ Only clusters with Bonferroni q < 0.05 are shown.
 | *Treponema_D_succinifaciens* C2 | N-acetylglucosamine/mannosamine/neuraminate degradation | 0.965 | 1.8 × 10⁻¹⁵ | 2.1 × 10⁻¹³ |
 | *Succinivibrio_sp000431835* C4 | N-acetylglucosamine/mannosamine/neuraminate degradation | 0.789 | 2.0 × 10⁻⁶ | 1.2 × 10⁻⁵ |
 
-**Table S10. Strain-sharing groups in the 128-sample rhesus macaque GI spatial cohort.** Rates are pairwise
+**Table S10. Strain-sharing groups in the 128-sample rhesus macaque GI spatial cohort using the legacy MAG-only panel.** Rates are pairwise
 and restricted to GI samples. Pooled rates divide shared species-pairs by all analyzable species-pairs.
 
 | Comparison | Analyzable pairs | Mean any-cluster rate | Mean dominant-cluster rate | Pooled any-cluster rate |
@@ -301,7 +301,7 @@ and restricted to GI samples. Pooled rates divide shared species-pairs by all an
 | Between monkeys, between regions, same compartment | 1,321 | 0.336 | 0.100 | 0.457 |
 | Between compartments | 2,222 | 0.382 | 0.102 | 0.546 |
 
-**Table S11. Old/young rhesus strain sharing at corresponding GI sites.** Corresponding-site pairs matched
+**Table S11. Old/young rhesus strain sharing at corresponding GI sites using the legacy MAG-only panel.** Corresponding-site pairs matched
 GI region and compartment across O/Y monkey IDs. Region codes are retained from cohort metadata; rates use
 only pairs with at least one species detected in both samples.
 
@@ -473,3 +473,14 @@ and one *B. longum* isolate read set.
 |---|---|--:|--:|--:|--:|
 | All public cohorts | Default | 22 | 11 | 54 | 4/6 |
 | All public cohorts | Low biomass | 22 | 14 | 311 | 5/6 |
+
+**Table S19. Species-first GTDB r226 real-sample panels and hybrid rhesus recovery.**
+The saliva panel was selected from Fast2bRAD-M abundances (≥0.01% in ≥50% samples)
+and capped at 20 GTDB genomes per species group. The rhesus hybrid panel combined
+the 18 study-MAG species with GTDB r226 representatives and reclustered all genomes
+at 0.95 BcgI-Jaccard.
+
+| Dataset | Candidate species | GTDB-matched species | Genomes | Final DBs/clusters | Positive libraries |
+|---|--:|--:|--:|--:|--:|
+| Saliva32 Method1 cap20 | 374 | 310 | 4,138 | 301 species DBs; 895 called strain features | 32/32 |
+| Rhesus monkey hybrid | 18 | 12 direct GTDB matches plus all 18 MAG species | 479 before clustering | 18 species DBs; 150 clusters | 72/128 GI libraries |

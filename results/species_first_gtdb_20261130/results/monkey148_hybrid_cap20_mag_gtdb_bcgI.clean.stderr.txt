@@ -1,0 +1,319 @@
+[batch 1/148] sample O1_E_1cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O1_E_1cm_L_MG_1/O1_E_1cm_L_MG_1.fq.gz
+[batch 1/148] sample O1_E_1cm_L_MG_1: 227528 distinct markers, 0 strain call(s)
+[batch 2/148] sample O1_E_5cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O1_E_5cm_L_MG_1/O1_E_5cm_L_MG_1.fq.gz
+[batch 2/148] sample O1_E_5cm_L_MG_1: 243875 distinct markers, 0 strain call(s)
+[batch 3/148] sample O1_K_1_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O1_K_1_L_MG_1/O1_K_1_L_MG_1.fq.gz
+[batch 3/148] sample O1_K_1_L_MG_1: 232181 distinct markers, 0 strain call(s)
+[batch 4/148] sample O1_LI_1cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O1_LI_1cm_L_MG_1/O1_LI_1cm_L_MG_1.fq.gz
+[batch 4/148] sample O1_LI_1cm_L_MG_1: 497667 distinct markers, 36 strain call(s)
+[batch 5/148] sample O1_LI_1cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O1_LI_1cm_M_MG_1/O1_LI_1cm_M_MG_1.fq.gz
+[batch 5/148] sample O1_LI_1cm_M_MG_1: 227931 distinct markers, 1 strain call(s)
+[batch 6/148] sample O1_LI_10cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O1_LI_10cm_L_MG_1/O1_LI_10cm_L_MG_1.fq.gz
+[batch 6/148] sample O1_LI_10cm_L_MG_1: 519265 distinct markers, 40 strain call(s)
+[batch 7/148] sample O1_LI_10cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O1_LI_10cm_M_MG_1/O1_LI_10cm_M_MG_1.fq.gz
+[batch 7/148] sample O1_LI_10cm_M_MG_1: 452182 distinct markers, 19 strain call(s)
+[batch 8/148] sample O1_LI_19cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O1_LI_19cm_L_MG_1/O1_LI_19cm_L_MG_1.fq.gz
+[batch 8/148] sample O1_LI_19cm_L_MG_1: 552971 distinct markers, 41 strain call(s)
+[batch 9/148] sample O1_LI_19cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O1_LI_19cm_M_MG_1/O1_LI_19cm_M_MG_1.fq.gz
+[batch 9/148] sample O1_LI_19cm_M_MG_1: 447095 distinct markers, 16 strain call(s)
+[batch 10/148] sample O1_LI_28cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O1_LI_28cm_L_MG_1/O1_LI_28cm_L_MG_1.fq.gz
+[batch 10/148] sample O1_LI_28cm_L_MG_1: 574544 distinct markers, 40 strain call(s)
+[batch 11/148] sample O1_LI_28cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O1_LI_28cm_M_MG_1/O1_LI_28cm_M_MG_1.fq.gz
+[batch 11/148] sample O1_LI_28cm_M_MG_1: 636433 distinct markers, 22 strain call(s)
+[batch 12/148] sample O1_LI_37cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O1_LI_37cm_L_MG_1/O1_LI_37cm_L_MG_1.fq.gz
+[batch 12/148] sample O1_LI_37cm_L_MG_1: 557820 distinct markers, 39 strain call(s)
+[batch 13/148] sample O1_LI_37cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O1_LI_37cm_M_MG_1/O1_LI_37cm_M_MG_1.fq.gz
+[batch 13/148] sample O1_LI_37cm_M_MG_1: 203255 distinct markers, 1 strain call(s)
+[batch 14/148] sample O1_LI_46cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O1_LI_46cm_L_MG_1/O1_LI_46cm_L_MG_1.fq.gz
+[batch 14/148] sample O1_LI_46cm_L_MG_1: 580237 distinct markers, 41 strain call(s)
+[batch 15/148] sample O1_LI_46cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O1_LI_46cm_M_MG_1/O1_LI_46cm_M_MG_1.fq.gz
+[batch 15/148] sample O1_LI_46cm_M_MG_1: 244018 distinct markers, 1 strain call(s)
+[batch 16/148] sample O1_LI_55cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O1_LI_55cm_L_MG_1/O1_LI_55cm_L_MG_1.fq.gz
+[batch 16/148] sample O1_LI_55cm_L_MG_1: 544042 distinct markers, 44 strain call(s)
+[batch 17/148] sample O1_LI_55cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O1_LI_55cm_M_MG_1/O1_LI_55cm_M_MG_1.fq.gz
+[batch 17/148] sample O1_LI_55cm_M_MG_1: 227723 distinct markers, 2 strain call(s)
+[batch 18/148] sample O1_S_1_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O1_S_1_L_MG_1/O1_S_1_L_MG_1.fq.gz
+[batch 18/148] sample O1_S_1_L_MG_1: 70414 distinct markers, 0 strain call(s)
+[batch 19/148] sample O1_S_1_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O1_S_1_M_MG_1/O1_S_1_M_MG_1.fq.gz
+[batch 19/148] sample O1_S_1_M_MG_1: 209993 distinct markers, 0 strain call(s)
+[batch 20/148] sample O1_S_3_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O1_S_3_L_MG_1/O1_S_3_L_MG_1.fq.gz
+[batch 20/148] sample O1_S_3_L_MG_1: 37527 distinct markers, 0 strain call(s)
+[batch 21/148] sample O1_S_6_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O1_S_6_M_MG_1/O1_S_6_M_MG_1.fq.gz
+[batch 21/148] sample O1_S_6_M_MG_1: 214032 distinct markers, 0 strain call(s)
+[batch 22/148] sample O1_SI_1cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O1_SI_1cm_L_MG_1/O1_SI_1cm_L_MG_1.fq.gz
+[batch 22/148] sample O1_SI_1cm_L_MG_1: 255554 distinct markers, 0 strain call(s)
+[batch 23/148] sample O1_SI_1cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O1_SI_1cm_M_MG_1/O1_SI_1cm_M_MG_1.fq.gz
+[batch 23/148] sample O1_SI_1cm_M_MG_1: 217756 distinct markers, 1 strain call(s)
+[batch 24/148] sample O1_SI_41cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O1_SI_41cm_L_MG_1/O1_SI_41cm_L_MG_1.fq.gz
+[batch 24/148] sample O1_SI_41cm_L_MG_1: 188349 distinct markers, 1 strain call(s)
+[batch 25/148] sample O1_SI_41cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O1_SI_41cm_M_MG_1/O1_SI_41cm_M_MG_1.fq.gz
+[batch 25/148] sample O1_SI_41cm_M_MG_1: 184901 distinct markers, 0 strain call(s)
+[batch 26/148] sample O1_SI_81cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O1_SI_81cm_L_MG_1/O1_SI_81cm_L_MG_1.fq.gz
+[batch 26/148] sample O1_SI_81cm_L_MG_1: 202654 distinct markers, 1 strain call(s)
+[batch 27/148] sample O1_SI_81cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O1_SI_81cm_M_MG_1/O1_SI_81cm_M_MG_1.fq.gz
+[batch 27/148] sample O1_SI_81cm_M_MG_1: 201576 distinct markers, 0 strain call(s)
+[batch 28/148] sample O1_SI_121cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O1_SI_121cm_M_MG_1/O1_SI_121cm_M_MG_1.fq.gz
+[batch 28/148] sample O1_SI_121cm_M_MG_1: 207801 distinct markers, 0 strain call(s)
+[batch 29/148] sample O1_SI_161cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O1_SI_161cm_L_MG_1/O1_SI_161cm_L_MG_1.fq.gz
+[batch 29/148] sample O1_SI_161cm_L_MG_1: 187359 distinct markers, 0 strain call(s)
+[batch 30/148] sample O1_SI_161cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O1_SI_161cm_M_MG_1/O1_SI_161cm_M_MG_1.fq.gz
+[batch 30/148] sample O1_SI_161cm_M_MG_1: 205264 distinct markers, 0 strain call(s)
+[batch 31/148] sample O1_SI_201cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O1_SI_201cm_L_MG_1/O1_SI_201cm_L_MG_1.fq.gz
+[batch 31/148] sample O1_SI_201cm_L_MG_1: 206196 distinct markers, 2 strain call(s)
+[batch 32/148] sample O1_SI_201cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O1_SI_201cm_M_MG_1/O1_SI_201cm_M_MG_1.fq.gz
+[batch 32/148] sample O1_SI_201cm_M_MG_1: 172018 distinct markers, 1 strain call(s)
+[batch 33/148] sample O2_E_1cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O2_E_1cm_L_MG_1/O2_E_1cm_L_MG_1.fq.gz
+[batch 33/148] sample O2_E_1cm_L_MG_1: 276659 distinct markers, 0 strain call(s)
+[batch 34/148] sample O2_E_5cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O2_E_5cm_L_MG_1/O2_E_5cm_L_MG_1.fq.gz
+[batch 34/148] sample O2_E_5cm_L_MG_1: 258890 distinct markers, 1 strain call(s)
+[batch 35/148] sample O2_K_1_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O2_K_1_L_MG_1/O2_K_1_L_MG_1.fq.gz
+[batch 35/148] sample O2_K_1_L_MG_1: 231186 distinct markers, 0 strain call(s)
+[batch 36/148] sample O2_LI_1cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O2_LI_1cm_L_MG_1/O2_LI_1cm_L_MG_1.fq.gz
+[batch 36/148] sample O2_LI_1cm_L_MG_1: 739984 distinct markers, 68 strain call(s)
+[batch 37/148] sample O2_LI_1cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O2_LI_1cm_M_MG_1/O2_LI_1cm_M_MG_1.fq.gz
+[batch 37/148] sample O2_LI_1cm_M_MG_1: 504650 distinct markers, 23 strain call(s)
+[batch 38/148] sample O2_LI_10cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O2_LI_10cm_L_MG_1/O2_LI_10cm_L_MG_1.fq.gz
+[batch 38/148] sample O2_LI_10cm_L_MG_1: 685554 distinct markers, 57 strain call(s)
+[batch 39/148] sample O2_LI_10cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O2_LI_10cm_M_MG_1/O2_LI_10cm_M_MG_1.fq.gz
+[batch 39/148] sample O2_LI_10cm_M_MG_1: 252642 distinct markers, 3 strain call(s)
+[batch 40/148] sample O2_LI_19cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O2_LI_19cm_L_MG_1/O2_LI_19cm_L_MG_1.fq.gz
+[batch 40/148] sample O2_LI_19cm_L_MG_1: 651598 distinct markers, 59 strain call(s)
+[batch 41/148] sample O2_LI_19cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O2_LI_19cm_M_MG_1/O2_LI_19cm_M_MG_1.fq.gz
+[batch 41/148] sample O2_LI_19cm_M_MG_1: 303960 distinct markers, 3 strain call(s)
+[batch 42/148] sample O2_LI_28cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O2_LI_28cm_L_MG_1/O2_LI_28cm_L_MG_1.fq.gz
+[batch 42/148] sample O2_LI_28cm_L_MG_1: 689241 distinct markers, 68 strain call(s)
+[batch 43/148] sample O2_LI_28cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O2_LI_28cm_M_MG_1/O2_LI_28cm_M_MG_1.fq.gz
+[batch 43/148] sample O2_LI_28cm_M_MG_1: 170893 distinct markers, 3 strain call(s)
+[batch 44/148] sample O2_LI_37cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O2_LI_37cm_L_MG_1/O2_LI_37cm_L_MG_1.fq.gz
+[batch 44/148] sample O2_LI_37cm_L_MG_1: 752839 distinct markers, 65 strain call(s)
+[batch 45/148] sample O2_LI_37cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O2_LI_37cm_M_MG_1/O2_LI_37cm_M_MG_1.fq.gz
+[batch 45/148] sample O2_LI_37cm_M_MG_1: 514494 distinct markers, 27 strain call(s)
+[batch 46/148] sample O2_LI_46cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O2_LI_46cm_L_MG_1/O2_LI_46cm_L_MG_1.fq.gz
+[batch 46/148] sample O2_LI_46cm_L_MG_1: 723752 distinct markers, 67 strain call(s)
+[batch 47/148] sample O2_LI_46cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O2_LI_46cm_M_MG_1/O2_LI_46cm_M_MG_1.fq.gz
+[batch 47/148] sample O2_LI_46cm_M_MG_1: 243233 distinct markers, 2 strain call(s)
+[batch 48/148] sample O2_LI_55cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O2_LI_55cm_L_MG_1/O2_LI_55cm_L_MG_1.fq.gz
+[batch 48/148] sample O2_LI_55cm_L_MG_1: 781118 distinct markers, 59 strain call(s)
+[batch 49/148] sample O2_LI_55cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O2_LI_55cm_M_MG_1/O2_LI_55cm_M_MG_1.fq.gz
+[batch 49/148] sample O2_LI_55cm_M_MG_1: 313825 distinct markers, 3 strain call(s)
+[batch 50/148] sample O2_S_1_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O2_S_1_L_MG_1/O2_S_1_L_MG_1.fq.gz
+[batch 50/148] sample O2_S_1_L_MG_1: 83426 distinct markers, 0 strain call(s)
+[batch 51/148] sample O2_S_1_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O2_S_1_M_MG_1/O2_S_1_M_MG_1.fq.gz
+[batch 51/148] sample O2_S_1_M_MG_1: 218086 distinct markers, 0 strain call(s)
+[batch 52/148] sample O2_S_3_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O2_S_3_L_MG_1/O2_S_3_L_MG_1.fq.gz
+[batch 52/148] sample O2_S_3_L_MG_1: 82848 distinct markers, 0 strain call(s)
+[batch 53/148] sample O2_S_6_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O2_S_6_M_MG_1/O2_S_6_M_MG_1.fq.gz
+[batch 53/148] sample O2_S_6_M_MG_1: 198532 distinct markers, 0 strain call(s)
+[batch 54/148] sample O2_SI_1cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O2_SI_1cm_M_MG_1/O2_SI_1cm_M_MG_1.fq.gz
+[batch 54/148] sample O2_SI_1cm_M_MG_1: 208592 distinct markers, 1 strain call(s)
+[batch 55/148] sample O2_SI_25cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O2_SI_25cm_M_MG_1/O2_SI_25cm_M_MG_1.fq.gz
+[batch 55/148] sample O2_SI_25cm_M_MG_1: 181391 distinct markers, 0 strain call(s)
+[batch 56/148] sample O2_SI_49cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O2_SI_49cm_L_MG_1/O2_SI_49cm_L_MG_1.fq.gz
+[batch 56/148] sample O2_SI_49cm_L_MG_1: 271067 distinct markers, 0 strain call(s)
+[batch 57/148] sample O2_SI_49cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O2_SI_49cm_M_MG_1/O2_SI_49cm_M_MG_1.fq.gz
+[batch 57/148] sample O2_SI_49cm_M_MG_1: 187984 distinct markers, 0 strain call(s)
+[batch 58/148] sample O2_SI_73cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O2_SI_73cm_M_MG_1/O2_SI_73cm_M_MG_1.fq.gz
+[batch 58/148] sample O2_SI_73cm_M_MG_1: 197477 distinct markers, 1 strain call(s)
+[batch 59/148] sample O2_SI_97cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O2_SI_97cm_M_MG_1/O2_SI_97cm_M_MG_1.fq.gz
+[batch 59/148] sample O2_SI_97cm_M_MG_1: 179733 distinct markers, 0 strain call(s)
+[batch 60/148] sample O2_SI_121cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O2_SI_121cm_L_MG_1/O2_SI_121cm_L_MG_1.fq.gz
+[batch 60/148] sample O2_SI_121cm_L_MG_1: 269847 distinct markers, 0 strain call(s)
+[batch 61/148] sample O2_SI_121cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O2_SI_121cm_M_MG_1/O2_SI_121cm_M_MG_1.fq.gz
+[batch 61/148] sample O2_SI_121cm_M_MG_1: 191885 distinct markers, 0 strain call(s)
+[batch 62/148] sample O2_SI_145cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/O2_SI_145cm_L_MG_1/O2_SI_145cm_L_MG_1.fq.gz
+[batch 62/148] sample O2_SI_145cm_L_MG_1: 375625 distinct markers, 4 strain call(s)
+[batch 63/148] sample O2_SI_145cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O2_SI_145cm_M_MG_1/O2_SI_145cm_M_MG_1.fq.gz
+[batch 63/148] sample O2_SI_145cm_M_MG_1: 261386 distinct markers, 3 strain call(s)
+[batch 64/148] sample Y1_E_1cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y1_E_1cm_L_MG_1/Y1_E_1cm_L_MG_1.fq.gz
+[batch 64/148] sample Y1_E_1cm_L_MG_1: 245057 distinct markers, 0 strain call(s)
+[batch 65/148] sample Y1_E_5cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y1_E_5cm_L_MG_1/Y1_E_5cm_L_MG_1.fq.gz
+[batch 65/148] sample Y1_E_5cm_L_MG_1: 256284 distinct markers, 0 strain call(s)
+[batch 66/148] sample Y1_K_1_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y1_K_1_L_MG_1/Y1_K_1_L_MG_1.fq.gz
+[batch 66/148] sample Y1_K_1_L_MG_1: 74393 distinct markers, 0 strain call(s)
+[batch 67/148] sample Y1_LI_1cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y1_LI_1cm_L_MG_1/Y1_LI_1cm_L_MG_1.fq.gz
+[batch 67/148] sample Y1_LI_1cm_L_MG_1: 583076 distinct markers, 37 strain call(s)
+[batch 68/148] sample Y1_LI_1cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y1_LI_1cm_M_MG_1/Y1_LI_1cm_M_MG_1.fq.gz
+[batch 68/148] sample Y1_LI_1cm_M_MG_1: 260380 distinct markers, 5 strain call(s)
+[batch 69/148] sample Y1_LI_10cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y1_LI_10cm_L_MG_1/Y1_LI_10cm_L_MG_1.fq.gz
+[batch 69/148] sample Y1_LI_10cm_L_MG_1: 694020 distinct markers, 48 strain call(s)
+[batch 70/148] sample Y1_LI_10cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y1_LI_10cm_M_MG_1/Y1_LI_10cm_M_MG_1.fq.gz
+[batch 70/148] sample Y1_LI_10cm_M_MG_1: 189252 distinct markers, 1 strain call(s)
+[batch 71/148] sample Y1_LI_19cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y1_LI_19cm_L_MG_1/Y1_LI_19cm_L_MG_1.fq.gz
+[batch 71/148] sample Y1_LI_19cm_L_MG_1: 680102 distinct markers, 45 strain call(s)
+[batch 72/148] sample Y1_LI_19cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y1_LI_19cm_M_MG_1/Y1_LI_19cm_M_MG_1.fq.gz
+[batch 72/148] sample Y1_LI_19cm_M_MG_1: 213777 distinct markers, 3 strain call(s)
+[batch 73/148] sample Y1_LI_28cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y1_LI_28cm_L_MG_1/Y1_LI_28cm_L_MG_1.fq.gz
+[batch 73/148] sample Y1_LI_28cm_L_MG_1: 645694 distinct markers, 46 strain call(s)
+[batch 74/148] sample Y1_LI_28cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y1_LI_28cm_M_MG_1/Y1_LI_28cm_M_MG_1.fq.gz
+[batch 74/148] sample Y1_LI_28cm_M_MG_1: 275594 distinct markers, 5 strain call(s)
+[batch 75/148] sample Y1_LI_37cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y1_LI_37cm_L_MG_1/Y1_LI_37cm_L_MG_1.fq.gz
+[batch 75/148] sample Y1_LI_37cm_L_MG_1: 642273 distinct markers, 42 strain call(s)
+[batch 76/148] sample Y1_LI_37cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y1_LI_37cm_M_MG_1/Y1_LI_37cm_M_MG_1.fq.gz
+[batch 76/148] sample Y1_LI_37cm_M_MG_1: 345902 distinct markers, 8 strain call(s)
+[batch 77/148] sample Y1_LI_46cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y1_LI_46cm_L_MG_1/Y1_LI_46cm_L_MG_1.fq.gz
+[batch 77/148] sample Y1_LI_46cm_L_MG_1: 674326 distinct markers, 45 strain call(s)
+[batch 78/148] sample Y1_LI_46cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y1_LI_46cm_M_MG_1/Y1_LI_46cm_M_MG_1.fq.gz
+[batch 78/148] sample Y1_LI_46cm_M_MG_1: 361183 distinct markers, 9 strain call(s)
+[batch 79/148] sample Y1_LI_55cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y1_LI_55cm_L_MG_1/Y1_LI_55cm_L_MG_1.fq.gz
+[batch 79/148] sample Y1_LI_55cm_L_MG_1: 753820 distinct markers, 53 strain call(s)
+[batch 80/148] sample Y1_LI_55cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y1_LI_55cm_M_MG_1/Y1_LI_55cm_M_MG_1.fq.gz
+[batch 80/148] sample Y1_LI_55cm_M_MG_1: 219469 distinct markers, 2 strain call(s)
+[batch 81/148] sample Y1_S_1_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y1_S_1_L_MG_1/Y1_S_1_L_MG_1.fq.gz
+[batch 81/148] sample Y1_S_1_L_MG_1: 277102 distinct markers, 0 strain call(s)
+[batch 82/148] sample Y1_S_1_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y1_S_1_M_MG_1/Y1_S_1_M_MG_1.fq.gz
+[batch 82/148] sample Y1_S_1_M_MG_1: 200677 distinct markers, 0 strain call(s)
+[batch 83/148] sample Y1_S_3_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y1_S_3_L_MG_1/Y1_S_3_L_MG_1.fq.gz
+[batch 83/148] sample Y1_S_3_L_MG_1: 130896 distinct markers, 0 strain call(s)
+[batch 84/148] sample Y1_S_6_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y1_S_6_M_MG_1/Y1_S_6_M_MG_1.fq.gz
+[batch 84/148] sample Y1_S_6_M_MG_1: 209737 distinct markers, 0 strain call(s)
+[batch 85/148] sample Y1_SI_1cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y1_SI_1cm_M_MG_1/Y1_SI_1cm_M_MG_1.fq.gz
+[batch 85/148] sample Y1_SI_1cm_M_MG_1: 210905 distinct markers, 0 strain call(s)
+[batch 86/148] sample Y1_SI_29cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y1_SI_29cm_L_MG_1/Y1_SI_29cm_L_MG_1.fq.gz
+[batch 86/148] sample Y1_SI_29cm_L_MG_1: 201278 distinct markers, 0 strain call(s)
+[batch 87/148] sample Y1_SI_29cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y1_SI_29cm_M_MG_1/Y1_SI_29cm_M_MG_1.fq.gz
+[batch 87/148] sample Y1_SI_29cm_M_MG_1: 196076 distinct markers, 0 strain call(s)
+[batch 88/148] sample Y1_SI_57cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y1_SI_57cm_M_MG_1/Y1_SI_57cm_M_MG_1.fq.gz
+[batch 88/148] sample Y1_SI_57cm_M_MG_1: 183503 distinct markers, 0 strain call(s)
+[batch 89/148] sample Y1_SI_85cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y1_SI_85cm_L_MG_1/Y1_SI_85cm_L_MG_1.fq.gz
+[batch 89/148] sample Y1_SI_85cm_L_MG_1: 177060 distinct markers, 0 strain call(s)
+[batch 90/148] sample Y1_SI_85cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y1_SI_85cm_M_MG_1/Y1_SI_85cm_M_MG_1.fq.gz
+[batch 90/148] sample Y1_SI_85cm_M_MG_1: 186229 distinct markers, 0 strain call(s)
+[batch 91/148] sample Y1_SI_113cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y1_SI_113cm_L_MG_1/Y1_SI_113cm_L_MG_1.fq.gz
+[batch 91/148] sample Y1_SI_113cm_L_MG_1: 176325 distinct markers, 0 strain call(s)
+[batch 92/148] sample Y1_SI_113cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y1_SI_113cm_M_MG_1/Y1_SI_113cm_M_MG_1.fq.gz
+[batch 92/148] sample Y1_SI_113cm_M_MG_1: 196312 distinct markers, 0 strain call(s)
+[batch 93/148] sample Y1_SI_137cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y1_SI_137cm_L_MG_1/Y1_SI_137cm_L_MG_1.fq.gz
+[batch 93/148] sample Y1_SI_137cm_L_MG_1: 560808 distinct markers, 26 strain call(s)
+[batch 94/148] sample Y1_SI_137cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y1_SI_137cm_M_MG_1/Y1_SI_137cm_M_MG_1.fq.gz
+[batch 94/148] sample Y1_SI_137cm_M_MG_1: 222399 distinct markers, 0 strain call(s)
+[batch 95/148] sample Y2_E_1cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y2_E_1cm_L_MG_1/Y2_E_1cm_L_MG_1.fq.gz
+[batch 95/148] sample Y2_E_1cm_L_MG_1: 328964 distinct markers, 1 strain call(s)
+[batch 96/148] sample Y2_E_5cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y2_E_5cm_L_MG_1/Y2_E_5cm_L_MG_1.fq.gz
+[batch 96/148] sample Y2_E_5cm_L_MG_1: 239915 distinct markers, 0 strain call(s)
+[batch 97/148] sample Y2_K_1_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y2_K_1_L_MG_1/Y2_K_1_L_MG_1.fq.gz
+[batch 97/148] sample Y2_K_1_L_MG_1: 226924 distinct markers, 0 strain call(s)
+[batch 98/148] sample Y2_LI_1cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y2_LI_1cm_L_MG_1/Y2_LI_1cm_L_MG_1.fq.gz
+[batch 98/148] sample Y2_LI_1cm_L_MG_1: 717735 distinct markers, 50 strain call(s)
+[batch 99/148] sample Y2_LI_1cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y2_LI_1cm_M_MG_1/Y2_LI_1cm_M_MG_1.fq.gz
+[batch 99/148] sample Y2_LI_1cm_M_MG_1: 353793 distinct markers, 4 strain call(s)
+[batch 100/148] sample Y2_LI_10cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y2_LI_10cm_L_MG_1/Y2_LI_10cm_L_MG_1.fq.gz
+[batch 100/148] sample Y2_LI_10cm_L_MG_1: 745666 distinct markers, 57 strain call(s)
+[batch 101/148] sample Y2_LI_10cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y2_LI_10cm_M_MG_1/Y2_LI_10cm_M_MG_1.fq.gz
+[batch 101/148] sample Y2_LI_10cm_M_MG_1: 320604 distinct markers, 3 strain call(s)
+[batch 102/148] sample Y2_LI_19cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y2_LI_19cm_L_MG_1/Y2_LI_19cm_L_MG_1.fq.gz
+[batch 102/148] sample Y2_LI_19cm_L_MG_1: 741969 distinct markers, 54 strain call(s)
+[batch 103/148] sample Y2_LI_19cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y2_LI_19cm_M_MG_1/Y2_LI_19cm_M_MG_1.fq.gz
+[batch 103/148] sample Y2_LI_19cm_M_MG_1: 985423 distinct markers, 55 strain call(s)
+[batch 104/148] sample Y2_LI_28cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y2_LI_28cm_L_MG_1/Y2_LI_28cm_L_MG_1.fq.gz
+[batch 104/148] sample Y2_LI_28cm_L_MG_1: 926949 distinct markers, 66 strain call(s)
+[batch 105/148] sample Y2_LI_28cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y2_LI_28cm_M_MG_1/Y2_LI_28cm_M_MG_1.fq.gz
+[batch 105/148] sample Y2_LI_28cm_M_MG_1: 540299 distinct markers, 20 strain call(s)
+[batch 106/148] sample Y2_LI_37cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y2_LI_37cm_L_MG_1/Y2_LI_37cm_L_MG_1.fq.gz
+[batch 106/148] sample Y2_LI_37cm_L_MG_1: 851972 distinct markers, 62 strain call(s)
+[batch 107/148] sample Y2_LI_37cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y2_LI_37cm_M_MG_1/Y2_LI_37cm_M_MG_1.fq.gz
+[batch 107/148] sample Y2_LI_37cm_M_MG_1: 363853 distinct markers, 8 strain call(s)
+[batch 108/148] sample Y2_LI_46cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y2_LI_46cm_L_MG_1/Y2_LI_46cm_L_MG_1.fq.gz
+[batch 108/148] sample Y2_LI_46cm_L_MG_1: 867725 distinct markers, 62 strain call(s)
+[batch 109/148] sample Y2_LI_46cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y2_LI_46cm_M_MG_1/Y2_LI_46cm_M_MG_1.fq.gz
+[batch 109/148] sample Y2_LI_46cm_M_MG_1: 304348 distinct markers, 6 strain call(s)
+[batch 110/148] sample Y2_LI_55cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y2_LI_55cm_L_MG_1/Y2_LI_55cm_L_MG_1.fq.gz
+[batch 110/148] sample Y2_LI_55cm_L_MG_1: 882495 distinct markers, 61 strain call(s)
+[batch 111/148] sample Y2_LI_55cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y2_LI_55cm_M_MG_1/Y2_LI_55cm_M_MG_1.fq.gz
+[batch 111/148] sample Y2_LI_55cm_M_MG_1: 581759 distinct markers, 29 strain call(s)
+[batch 112/148] sample Y2_S_1_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y2_S_1_L_MG_1/Y2_S_1_L_MG_1.fq.gz
+[batch 112/148] sample Y2_S_1_L_MG_1: 69017 distinct markers, 0 strain call(s)
+[batch 113/148] sample Y2_S_1_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y2_S_1_M_MG_1/Y2_S_1_M_MG_1.fq.gz
+[batch 113/148] sample Y2_S_1_M_MG_1: 199066 distinct markers, 0 strain call(s)
+[batch 114/148] sample Y2_S_3_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y2_S_3_L_MG_1/Y2_S_3_L_MG_1.fq.gz
+[batch 114/148] sample Y2_S_3_L_MG_1: 104990 distinct markers, 0 strain call(s)
+[batch 115/148] sample Y2_S_6_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y2_S_6_M_MG_1/Y2_S_6_M_MG_1.fq.gz
+[batch 115/148] sample Y2_S_6_M_MG_1: 216407 distinct markers, 0 strain call(s)
+[batch 116/148] sample Y2_SI_1cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y2_SI_1cm_L_MG_1/Y2_SI_1cm_L_MG_1.fq.gz
+[batch 116/148] sample Y2_SI_1cm_L_MG_1: 222236 distinct markers, 2 strain call(s)
+[batch 117/148] sample Y2_SI_1cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y2_SI_1cm_M_MG_1/Y2_SI_1cm_M_MG_1.fq.gz
+[batch 117/148] sample Y2_SI_1cm_M_MG_1: 182683 distinct markers, 0 strain call(s)
+[batch 118/148] sample Y2_SI_29cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y2_SI_29cm_L_MG_1/Y2_SI_29cm_L_MG_1.fq.gz
+[batch 118/148] sample Y2_SI_29cm_L_MG_1: 228524 distinct markers, 0 strain call(s)
+[batch 119/148] sample Y2_SI_29cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y2_SI_29cm_M_MG_1/Y2_SI_29cm_M_MG_1.fq.gz
+[batch 119/148] sample Y2_SI_29cm_M_MG_1: 177108 distinct markers, 0 strain call(s)
+[batch 120/148] sample Y2_SI_57cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y2_SI_57cm_L_MG_1/Y2_SI_57cm_L_MG_1.fq.gz
+[batch 120/148] sample Y2_SI_57cm_L_MG_1: 272158 distinct markers, 1 strain call(s)
+[batch 121/148] sample Y2_SI_57cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y2_SI_57cm_M_MG_1/Y2_SI_57cm_M_MG_1.fq.gz
+[batch 121/148] sample Y2_SI_57cm_M_MG_1: 210786 distinct markers, 1 strain call(s)
+[batch 122/148] sample Y2_SI_85cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y2_SI_85cm_M_MG_1/Y2_SI_85cm_M_MG_1.fq.gz
+[batch 122/148] sample Y2_SI_85cm_M_MG_1: 194981 distinct markers, 0 strain call(s)
+[batch 123/148] sample Y2_SI_113cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y2_SI_113cm_L_MG_1/Y2_SI_113cm_L_MG_1.fq.gz
+[batch 123/148] sample Y2_SI_113cm_L_MG_1: 269111 distinct markers, 0 strain call(s)
+[batch 124/148] sample Y2_SI_113cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y2_SI_113cm_M_MG_1/Y2_SI_113cm_M_MG_1.fq.gz
+[batch 124/148] sample Y2_SI_113cm_M_MG_1: 198839 distinct markers, 0 strain call(s)
+[batch 125/148] sample Y2_SI_141cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y2_SI_141cm_L_MG_1/Y2_SI_141cm_L_MG_1.fq.gz
+[batch 125/148] sample Y2_SI_141cm_L_MG_1: 276046 distinct markers, 0 strain call(s)
+[batch 126/148] sample Y2_SI_141cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y2_SI_141cm_M_MG_1/Y2_SI_141cm_M_MG_1.fq.gz
+[batch 126/148] sample Y2_SI_141cm_M_MG_1: 194600 distinct markers, 0 strain call(s)
+[batch 127/148] sample Y2_SI_169cm_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/content/DZQD2025110503-b1/Clean_data/Y2_SI_169cm_L_MG_1/Y2_SI_169cm_L_MG_1.fq.gz
+[batch 127/148] sample Y2_SI_169cm_L_MG_1: 263491 distinct markers, 1 strain call(s)
+[batch 128/148] sample Y2_SI_169cm_M_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y2_SI_169cm_M_MG_1/Y2_SI_169cm_M_MG_1.fq.gz
+[batch 128/148] sample Y2_SI_169cm_M_MG_1: 184949 distinct markers, 0 strain call(s)
+[batch 129/148] sample O1_B_LA_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O1_B_LA_L_MG_1/O1_B_LA_L_MG_1.fq.gz
+[batch 129/148] sample O1_B_LA_L_MG_1: 146181 distinct markers, 0 strain call(s)
+[batch 130/148] sample O1_B_LL_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O1_B_LL_L_MG_1/O1_B_LL_L_MG_1.fq.gz
+[batch 130/148] sample O1_B_LL_L_MG_1: 131685 distinct markers, 0 strain call(s)
+[batch 131/148] sample O1_B_N_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O1_B_N_L_MG_1/O1_B_N_L_MG_1.fq.gz
+[batch 131/148] sample O1_B_N_L_MG_1: 140463 distinct markers, 0 strain call(s)
+[batch 132/148] sample O1_B_RA_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O1_B_RA_L_MG_1/O1_B_RA_L_MG_1.fq.gz
+[batch 132/148] sample O1_B_RA_L_MG_1: 137024 distinct markers, 0 strain call(s)
+[batch 133/148] sample O1_B_RL_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O1_B_RL_L_MG_1/O1_B_RL_L_MG_1.fq.gz
+[batch 133/148] sample O1_B_RL_L_MG_1: 146519 distinct markers, 0 strain call(s)
+[batch 134/148] sample O2_B_LA_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O2_B_LA_L_MG_1/O2_B_LA_L_MG_1.fq.gz
+[batch 134/148] sample O2_B_LA_L_MG_1: 158113 distinct markers, 0 strain call(s)
+[batch 135/148] sample O2_B_LL_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O2_B_LL_L_MG_1/O2_B_LL_L_MG_1.fq.gz
+[batch 135/148] sample O2_B_LL_L_MG_1: 172759 distinct markers, 0 strain call(s)
+[batch 136/148] sample O2_B_N_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O2_B_N_L_MG_1/O2_B_N_L_MG_1.fq.gz
+[batch 136/148] sample O2_B_N_L_MG_1: 186836 distinct markers, 0 strain call(s)
+[batch 137/148] sample O2_B_RA_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O2_B_RA_L_MG_1/O2_B_RA_L_MG_1.fq.gz
+[batch 137/148] sample O2_B_RA_L_MG_1: 165341 distinct markers, 0 strain call(s)
+[batch 138/148] sample O2_B_RL_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/O2_B_RL_L_MG_1/O2_B_RL_L_MG_1.fq.gz
+[batch 138/148] sample O2_B_RL_L_MG_1: 188994 distinct markers, 0 strain call(s)
+[batch 139/148] sample Y1_B_LA_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y1_B_LA_L_MG_1/Y1_B_LA_L_MG_1.fq.gz
+[batch 139/148] sample Y1_B_LA_L_MG_1: 169796 distinct markers, 0 strain call(s)
+[batch 140/148] sample Y1_B_LL_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y1_B_LL_L_MG_1/Y1_B_LL_L_MG_1.fq.gz
+[batch 140/148] sample Y1_B_LL_L_MG_1: 153171 distinct markers, 0 strain call(s)
+[batch 141/148] sample Y1_B_N_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y1_B_N_L_MG_1/Y1_B_N_L_MG_1.fq.gz
+[batch 141/148] sample Y1_B_N_L_MG_1: 123765 distinct markers, 0 strain call(s)
+[batch 142/148] sample Y1_B_RA_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y1_B_RA_L_MG_1/Y1_B_RA_L_MG_1.fq.gz
+[batch 142/148] sample Y1_B_RA_L_MG_1: 162909 distinct markers, 0 strain call(s)
+[batch 143/148] sample Y1_B_RL_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y1_B_RL_L_MG_1/Y1_B_RL_L_MG_1.fq.gz
+[batch 143/148] sample Y1_B_RL_L_MG_1: 135374 distinct markers, 0 strain call(s)
+[batch 144/148] sample Y2_B_LA_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y2_B_LA_L_MG_1/Y2_B_LA_L_MG_1.fq.gz
+[batch 144/148] sample Y2_B_LA_L_MG_1: 130614 distinct markers, 0 strain call(s)
+[batch 145/148] sample Y2_B_LL_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y2_B_LL_L_MG_1/Y2_B_LL_L_MG_1.fq.gz
+[batch 145/148] sample Y2_B_LL_L_MG_1: 389814 distinct markers, 1 strain call(s)
+[batch 146/148] sample Y2_B_N_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y2_B_N_L_MG_1/Y2_B_N_L_MG_1.fq.gz
+[batch 146/148] sample Y2_B_N_L_MG_1: 358518 distinct markers, 1 strain call(s)
+[batch 147/148] sample Y2_B_RA_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y2_B_RA_L_MG_1/Y2_B_RA_L_MG_1.fq.gz
+[batch 147/148] sample Y2_B_RA_L_MG_1: 133523 distinct markers, 0 strain call(s)
+[batch 148/148] sample Y2_B_RL_L_MG_1: /lustre1/g/aos_shihuang/data/monkey/2bRAD/mucosa/Cleandata/Y2_B_RL_L_MG_1/Y2_B_RL_L_MG_1.fq.gz
+[batch 148/148] sample Y2_B_RL_L_MG_1: 164308 distinct markers, 0 strain call(s)
+	Command being timed: "/lustre1/g/aos_shihuang/Strain2bScan/target/release/strain2bscan batch --dbs /lustre1/g/aos_shihuang/projects/strain2bscan_species_first_gtdb_20261130/gtdb_species_panels/monkey_hybrid_cap20_mag_gtdb_dbs --manifest /lustre1/g/aos_shihuang/projects/strain2bscan_species_first_gtdb_20261130/results/monkey148_manifest.csv --enzyme BcgI --min-species-markers 50 --min-species-detect 5 --min-support 8 --min-coverage 0.1 --min-consistency 0.5 --out /lustre1/g/aos_shihuang/projects/strain2bscan_species_first_gtdb_20261130/results/monkey148_hybrid_cap20_mag_gtdb_bcgI.clean.tsv"
+	User time (seconds): 951.78
+	System time (seconds): 102.62
+	Percent of CPU this job got: 159%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:02.73
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 99184
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 351
+	Minor (reclaiming a frame) page faults: 140761
+	Voluntary context switches: 4441797
+	Involuntary context switches: 14078
+	Swaps: 0
+	File system inputs: 22258408
+	File system outputs: 1432
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,10 @@
+{
+  "species_R2": 0.7736294138671725,
+  "species_p": 0.0002,
+  "strain_R2": 0.7210741046606074,
+  "strain_p": 0.0002,
+  "species_LOO": 0.96875,
+  "strain_LOO": 0.96875,
+  "features_species": 186,
+  "features_strain": 895
+}

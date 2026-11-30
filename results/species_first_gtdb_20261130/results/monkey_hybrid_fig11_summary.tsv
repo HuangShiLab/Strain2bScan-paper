@@ -1,0 +1,8 @@
+metric	value
+libraries	128
+positive_libraries	72
+clusters	150
+species_with_calls	18
+paired_mucosal_luminal_pairs	31
+median_paired_jaccard	0.05263157894736842
+LI_enriched_q_lt_0.05	114

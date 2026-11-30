@@ -406,6 +406,19 @@ genomes per canonical species (880 genomes total). Each species was clustered wi
 sensitivity gates (minimum support 2, minimum coverage 0.01, two detected species markers), and
 isolate compatibility was scored at the expected-species level.
 
+### Species-first real-sample panels
+
+For primary real-sample GTDB analyses, species lists were defined before strain-panel construction
+from Fast2bRAD-M species abundances. A species entered the panel if its abundance reached 0.01% in at
+least 50% of samples and GTDB r226 supplied at least two genomes. GTDB letter-suffixed species groups
+were retained as separate species-level groups, and genomes were capped at 20 per group with balanced
+selection across groups. Native BcgI saliva analyses used this rule; the resulting saliva panel
+contained 4,138 genomes across 301 multi-genome species DBs. The monkey hybrid panel used the 18
+prevalent species from the original study-MAG panel and combined 315 study MAGs with 164 GTDB r226
+representatives (up to 20 GTDB genomes per species). All hybrid genomes were clustered together with
+BcgI at 0.95 Jaccard, collapsing redundant GTDB and MAG genomes into 150 final strain clusters.
+Profiling used the same BcgI species and strain gates as the corresponding native analyses.
+
 ### Simulation pool and comparator workflows
 
 A fixed 15-species pool containing 15–50 complete or near-complete NCBI genomes per species was used for

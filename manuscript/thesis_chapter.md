@@ -159,7 +159,7 @@ Native BcgI 2bRAD-M profiling of four ATCC DNA mocks recovered strain-cluster co
 
 ##### Real saliva contains individual-specific strain signatures (Fig 4)
 
-Thirty-two native BcgI 2bRAD-M saliva libraries from eight subjects and four within-day timepoints were profiled against a 19-species oral panel. Species- and strain-level Bray–Curtis profiles gave similar community-level subject associations (PERMANOVA R² = 0.755 and 0.757), but strain features identified the subject in every leave-one-timepoint-out test (100% versus 78.1% for species; Fig 4). Within-subject Bray–Curtis distance was 0.327 versus 0.696 between subjects. At the species level, 15 species had at least ten detectable samples; strain profiles explained 43–85% of subject-level variation, with the largest R² for *Rothia mucilaginosa* (0.852), indicating that much of the individual signal was species- and strain-resolved. Pairwise sharing gave the same conclusion: dominant-cluster sharing was 0.538 within subjects across timepoints versus 0.217 between subjects (difference +0.320; pair-level bootstrap 95% CI 0.264–0.375), and any-cluster sharing was 0.801 versus 0.568 (Supplementary Table S5).
+Thirty-two native BcgI 2bRAD-M saliva libraries from eight subjects and four within-day timepoints were profiled with the species-first GTDB r226 Method1 panel. Species- and strain-level Bray–Curtis profiles both recovered strong host structure (PERMANOVA R² = 0.774 and 0.721; p = 2.0 × 10⁻⁴), and leave-one-timepoint-out nearest-neighbour classification reached 96.9% for both feature spaces (Fig 4). The primary strain matrix contained 895 features. Of 110 species with at least ten present samples and at least two clusters, 72 had significant host-associated strain profiles after BH correction; R² ranged from 0.212 to 1.000, and strong examples included *Aggregatibacter aphrophilus* (R² = 0.907), *Streptococcus cristatus* (0.907), *Rothia mucilaginosa* (0.995) and *Gemella haemolysans* (0.979). Thus, species-guided GTDB references preserved the within-day, individual-specific saliva strain signature while expanding strain resolution beyond the narrow oral panel.
 
 A reference-scope sensitivity comparison asked whether this signal depended on the narrow oral panel. Expanding to 157 GTDB species databases matched to a saliva prevalence-selected 79-species list increased species features from 18 to 76 and strain features from 125 to 293. Host R² rose to 0.782 for species profiles and 0.768 for strain profiles, and the expanded reference recovered a strongly host-specific *Prevotella intermedia* profile (R² = 0.920) plus additional Rothia and Prevotella lineages (Supplementary Tables S14–S15). A HOMD-derived panel gave perfect leave-one-timepoint-out host classification but lower overall R², indicating that broad references can add host-specific calls as well as sparse features. Thus, reference scope, not only marker density, controls strain-level host discrimination.
 
@@ -209,15 +209,11 @@ Public WGS cohorts showed application boundaries set by panel scope and sample t
 
 A GTDB r226 rerun expanded the public-cohort panel to 18 target species (880 representative genomes; NCBI *Gardnerella vaginalis* represented by GTDB *Bifidobacterium vaginale*). At default shotgun gates, 11 of 22 libraries produced 54 strain-cluster calls; low-biomass gates increased this to 311 calls in 14 libraries, including six of seven PRJNA1517970 libraries, but no Gardnerella call (Supplementary Table S18). Species-level self-calls rose from 4/6 to 5/6 isolates, with *Bifidobacterium longum* remaining undetected. Default and low-biomass batches required 229 s and 180 s for 22 libraries, with 370 MiB peak RSS. Thus, broad GTDB references improved low-biomass detection and infant isolate compatibility but did not eliminate niche-coverage limits.
 
-##### Strain2bScan resolves compartment- and host-specific strain structure in the rhesus macaque gut (Fig 11, Supplementary Tables S6–S11)
+##### Strain2bScan resolves compartment- and host-specific strain structure in the rhesus macaque gut (Fig 11)
 
-To test Strain2bScan in a host-associated, spatially structured community, we profiled a published rhesus macaque GI cohort [23]. The analysis set comprised 128 native BcgI 2bRAD-M libraries from four monkeys (two old, O1–O2; two young, Y1–Y2) sampled across five GI regions and two compartments (66 luminal and 62 mucosal samples; Fig 11A). A cohort-specific panel built from 315 MAGs assembled in the original study covered 18 prevalent gut species. Within-species clustering at 0.95 Jaccard similarity yielded 303 strain-cluster units (Supplementary Table S6). Within this panel, Strain2bScan recovered at least one strain call in 113/128 GI samples (88.3%): 56/66 luminal and 57/62 mucosal. Native 2bRAD-M libraries therefore supported strain-cluster profiling of mucosal tissue as well as luminal contents.
+To test Strain2bScan in a host-associated, spatially structured community, we profiled a published rhesus macaque GI cohort [23] with a hybrid GTDB r226 plus study-MAG panel. The analysis set comprised 128 native BcgI 2bRAD-M libraries from four monkeys (two old, O1–O2; two young, Y1–Y2) sampled across five GI regions and two compartments (66 luminal and 62 mucosal samples; Fig 11A). The primary panel covered 18 prevalent species and combined 315 study MAGs with 164 GTDB r226 representatives; 0.95 BcgI-Jaccard clustering retained 150 strain-cluster units after collapsing redundant GTDB and MAG genomes. Strain2bScan recovered at least one strain call in 72/128 GI samples (56.3%): 38/66 luminal and 34/62 mucosal samples (Fig 11B,I).
 
-Strain-cluster composition differed along the GI axis. Across 50 matched mucosal–luminal sites, 13 clusters differed after Bonferroni correction, and all were enriched in luminal samples (Fig 11D; Supplementary Table S7). Six belonged to *Treponema_D* and four to *Cryptobacteroides*; the strongest difference was *Treponema_D_succinifaciens* C25 (27 luminal versus 15 mucosal positive samples; q = 9.6 × 10⁻⁴). For the 51 luminal samples with calls in both modalities, shotgun yielded more calls per sample than native 2bRAD (median 123 versus 84) and species profiles were more concordant than exact cluster profiles (median Jaccard 0.889 versus 0.605; Fig 11E), consistent with the intended role of 2bRAD markers as a reduced, depth-efficient view rather than exhaustive shotgun discovery.
-
-Large-intestinal strain composition tracked the luminal metabolic state using targeted bile-acid profiles and shotgun functional profiles from the original study. In matched LI samples, strain composition was associated with bile-acid composition after residualizing monkey identity and LI position (Fig 11F; Supplementary Table S8). Among 219 clusters and four BA classes (876 tests), 410 associations passed BH FDR < 0.05; 409 were negative and one positive. This directionality is consistent with LI luminal strain composition tracking a lower conjugated/high-mass BA state. In a separate functional family (Fig 11G; Supplementary Table S9), 1,233 of 3,066 cluster–pathway associations passed BH FDR < 0.05 (1,019 positive and 214 negative), with cluster-specific signals for butyrate, propionate and N-acetyl-sugar pathways. Panels F and G show BH-significant examples selected by absolute Spearman ρ to illustrate different precursor classes and pathway programs; complete tests are in Supplementary Tables S8 and S9. These are sample-level ecological associations, not gene-to-cluster assignments.
-
-Pairwise sharing showed host and compartment structure: within-monkey between-position dominant-cluster sharing was 0.379 versus 0.159 between monkeys at same-age same-region/compartment sites (difference +0.220; 95% CI 0.176–0.262; Fig 11H; Supplementary Table S10). Between old and young monkeys, LI luminal any-cluster sharing was 0.870 but LI mucosal dominant-cluster sharing was 0.071 (Fig 11I; Supplementary Table S11). These patterns support compartment- and host-specific retention of 0.95 marker-cluster profiles but do not establish SNV/popANI-level transmission.
+The hybrid-panel calls preserved GI spatial structure. In luminal libraries, 114 of 150 strain clusters were significantly enriched in LI relative to other regions after BH correction (Fig 11C,E); the strongest representatives included *UBA4372 sp900543815* C5, *Cryptobacteroides sp000433355* C26 and *WG-1 sp900539665* C18. Among 31 matched mucosal–luminal site pairs, however, exact cluster-set Jaccard was low (median 0.053; Fig 11D), consistent with compartment-specific strain populations rather than simple matched transfer. Pairwise profiles likewise showed strongest within-monkey dominant-cluster sharing (0.45), followed by within-compartment between-monkey sharing (0.20), same-age same-site sharing (0.17), old/young corresponding-site sharing (0.22) and between-region sharing (0.17; Fig 11G). Old/young corresponding-site sharing was detectable in SI and LI but absent in the sparse E and K comparisons (Fig 11H). These patterns support compartment- and host-specific retention of 0.95 marker-cluster profiles but do not establish SNV/popANI-level strain identity or transmission.
 
 #### Comparator scope
 
@@ -799,6 +795,19 @@ genomes per canonical species (880 genomes total). Each species was clustered wi
 sensitivity gates (minimum support 2, minimum coverage 0.01, two detected species markers), and
 isolate compatibility was scored at the expected-species level.
 
+#### Species-first real-sample panels
+
+For primary real-sample GTDB analyses, species lists were defined before strain-panel construction
+from Fast2bRAD-M species abundances. A species entered the panel if its abundance reached 0.01% in at
+least 50% of samples and GTDB r226 supplied at least two genomes. GTDB letter-suffixed species groups
+were retained as separate species-level groups, and genomes were capped at 20 per group with balanced
+selection across groups. Native BcgI saliva analyses used this rule; the resulting saliva panel
+contained 4,138 genomes across 301 multi-genome species DBs. The monkey hybrid panel used the 18
+prevalent species from the original study-MAG panel and combined 315 study MAGs with 164 GTDB r226
+representatives (up to 20 GTDB genomes per species). All hybrid genomes were clustered together with
+BcgI at 0.95 Jaccard, collapsing redundant GTDB and MAG genomes into 150 final strain clusters.
+Profiling used the same BcgI species and strain gates as the corresponding native analyses.
+
 #### Simulation pool and comparator workflows
 
 A fixed 15-species pool containing 15–50 complete or near-complete NCBI genomes per species was used for
@@ -1139,7 +1148,7 @@ calls on the benchmark samples.
 
 **Figure 3. Native BcgI 2bRAD-M across four ATCC DNA mocks.** MSA-1002, MSA-1003, MSA-1005 and MSA-1007 were profiled against a 28-species, 164-genome containment tree. At 90, 95 and 99% human DNA, F1 was 0.976–1.0 and Bray–Curtis similarity 0.745–0.756. A 0.1-ng input retained F1 0.952; 0.01 ng approached the marker-depth noise floor and 0.001 ng was below the detection floor. Species-level colour keys correspond to the ATCC strain identifiers listed in Supplementary Table S12.
 
-**Figure 4. Real saliva contains individual-specific strain signatures.** **(A,B)** Bray–Curtis PCoA of species-level and strain-level profiles coloured by subject. **(C)** Per-species strain-level subject R² for the 15 species with at least ten samples; the dashed line marks whole-community strain signal. **(D)** Within- versus between-subject Bray–Curtis distance. **(E)** Leave-one-timepoint-out subject classification. **(F,G)** Dominant-cluster and any-shared-cluster rates for pairwise saliva comparisons; denominators were species with calls in both samples. Thirty-two native BcgI 2bRAD-M libraries from eight subjects sampled four times in one day were profiled against a 19-species oral panel.
+**Figure 4. Real saliva contains individual-specific strain signatures with the species-first GTDB panel.** **(A,B)** Bray–Curtis PCoA of species-level and strain-level profiles coloured by subject. **(C)** Per-species strain-level subject R² for the 15 species with at least ten samples; the dashed line marks whole-community strain signal. **(D)** Within- versus between-subject Bray–Curtis distance. **(E)** Leave-one-timepoint-out subject classification. **(F,G)** Dominant-cluster and any-shared-cluster rates for pairwise saliva comparisons; denominators were species with calls in both samples. Thirty-two native BcgI 2bRAD-M libraries from eight subjects sampled four times in one day were profiled against a 19-species oral panel.
 
 **Figure 5. Accuracy across the complete 2,025-sample single-species simulation pool.** **(A)** Per-species mean accuracy. **(B)** Accuracy across per-strain depth. **(C)** Accuracy by different-cluster versus same-cluster design. Strain2bScan was evaluated on all 2,025 ART error-modelled shotgun simulations from 15 species, followed by in-silico 2bRAD digestion. Median precision, recall and F1 were 1.000; mean precision, recall and F1 were 0.890, 0.846 and 0.862. Mean F1 increased from 0.786 at 0.5× to 0.888 at 10×.
 
@@ -1153,7 +1162,7 @@ calls on the benchmark samples.
 
 **Figure 10. Full-depth paired saliva WMS reanalysis.** **(A)** Shared, WMS-only and native-2bRAD-only strain-cluster calls for all 32 gate-matched WMS/native pairs. **(B)** Within-modality partition of detected sample fraction: WMS-only calls represented 80.1% of WMS calls but only 14.8% of WMS-detected sample fraction; native-only calls represented 63.8% of native calls but 26.6% of native-detected sample fraction. **(C,D)** Full-depth WMS time-course reanalysis shows subject-specific structure but lower strain-level community resolution than native 2bRAD.
 
-**Figure 11. Strain2bScan resolves compartment- and host-specific strain structure in the rhesus macaque gut.** **(A)** Distribution of 128 GI libraries across four rhesus macaques and five GI regions. **(B)** Species prevalence in GI, luminal, mucosal and body-control libraries. **(C)** Ten representative LI-enriched clusters; the open red circle marks peak LI prevalence. **(D)** Thirteen matched mucosal/luminal strain clusters that remained significant after Bonferroni correction. **(E)** Paired luminal shotgun and native 2bRAD strain-call counts; colour gives strain-call Jaccard (median strain-call Jaccard 0.605; species Jaccard 0.889). **(F,G)** Representative Spearman associations between LI strain-cluster composition and bile-acid classes (F) or HUMAnN pathways (G); BH-significant examples were selected by absolute ρ, and complete BA and pathway tests are in Supplementary Tables S8 and S9. **(H)** Mean dominant-cluster sharing for prespecified rhesus GI comparisons. **(I)** Old/young corresponding-site sharing by GI region and compartment. Exact label sharing describes 0.95 marker-cluster resolution, not SNV/popANI-validated strain identity or transmission.
+**Figure 11. Strain2bScan resolves compartment- and host-specific strain structure with a hybrid GTDB+MAG rhesus panel.** **(A)** Distribution of 128 GI libraries across four rhesus macaques and five GI regions. **(B)** Hybrid-panel species-call prevalence in luminal and mucosal libraries. **(C)** Representative LI-enriched strain clusters. **(D)** Paired mucosal–luminal strain-cluster Jaccard across matched sites. **(E)** LI-enriched clusters that remained significant after BH correction. **(F)** Regional prevalence of the same representative clusters. **(G)** Mean dominant-cluster sharing for prespecified rhesus GI comparisons. **(H)** Old/young corresponding-site sharing by GI region and compartment. **(I)** Number of libraries with strain calls by monkey. Exact label sharing describes 0.95 marker-cluster resolution, not SNV/popANI-validated strain identity or transmission.
 
 ### Supplementary figures
 
@@ -1391,7 +1400,7 @@ StrainPhlAn-compatible metric; any-cluster sharing is the coexistence-aware seco
 | Different subject, same timepoint | 112 | 0.574 | 0.216 | 0.578 |
 | Different subject, different timepoints | 336 | 0.566 | 0.218 | 0.567 |
 
-**Table S6. Rhesus macaque GI analysis set and monkey MAG panel.** The primary cohort contains 128 GI
+**Table S6. Rhesus macaque GI analysis set and legacy monkey MAG panel.** The cohort contains 128 GI
 samples (66 luminal and 62 mucosal); 20 body-control libraries were retained only as contamination
 controls. The monkey-specific panel used 315 selected study MAGs across 18 species and 303 0.95
 strain-cluster units. Counts use the same BcgI gates listed in Methods.
@@ -1416,7 +1425,7 @@ strain-cluster units. Counts use the same BcgI gates listed in Methods.
 | Body controls with ≥1 call | 2/20 (10.0%) |
 | Total body-control calls | 3 |
 
-**Table S7. Matched mucosal/luminal strain clusters after Bonferroni correction.** Samples were matched
+**Table S7. Matched mucosal/luminal strain clusters in the legacy MAG-only panel.** Samples were matched
 within monkey, GI region and position; absent cluster calls were treated as zero within-species abundance.
 Only clusters with Bonferroni q < 0.05 are shown.
 
@@ -1436,7 +1445,7 @@ Only clusters with Bonferroni q < 0.05 are shown.
 | *Treponema_D_succinifaciens* | C12 | 50 | 4 | 21 | 2.1 × 10⁻⁴ | 3.3 × 10⁻² |
 | *Treponema_D_berlinense* | C10 | 50 | 4 | 17 | 2.9 × 10⁻⁴ | 4.5 × 10⁻² |
 
-**Table S8. Representative LI strain-cluster associations with bile acids.** LI strain composition was residualized against monkey identity and LI position and associated with bile-acid class composition using Spearman correlation and Benjamini–Hochberg FDR. These are sample-level ecological associations, not gene-to-cluster assignments.
+**Table S8. Representative LI strain-cluster associations with bile acids in the legacy MAG-only panel.** LI strain composition was residualized against monkey identity and LI position and associated with bile-acid class composition using Spearman correlation and Benjamini–Hochberg FDR. Cluster labels are not mapped to the hybrid primary panel. These are sample-level ecological associations, not gene-to-cluster assignments.
 
 | Strain cluster | Feature | rho | p | BH q |
 |---|---|--:|--:|--:|
@@ -1447,7 +1456,7 @@ Only clusters with Bonferroni q < 0.05 are shown.
 | *UBA4372_sp900543815* C3 | Conjugated/high-mass bile acids | −0.895 | 8.1 × 10⁻⁹ | 2.7 × 10⁻⁷ |
 | *UBA636_sp900546285* C11 | Dihydroxy bile acids | 0.648 | 8.2 × 10⁻⁴ | 2.5 × 10⁻³ |
 
-**Table S9. Representative LI strain-cluster associations with microbial pathways.** LI strain composition was residualized against monkey identity and LI position and associated with HUMAnN pathway composition using Spearman correlation and Benjamini–Hochberg FDR. These are sample-level ecological associations, not gene-to-cluster assignments.
+**Table S9. Representative LI strain-cluster associations with microbial pathways in the legacy MAG-only panel.** LI strain composition was residualized against monkey identity and LI position and associated with HUMAnN pathway composition using Spearman correlation and Benjamini–Hochberg FDR. Cluster labels are not mapped to the hybrid primary panel. These are sample-level ecological associations, not gene-to-cluster assignments.
 
 | Strain cluster | Feature | rho | p | BH q |
 |---|---|--:|--:|--:|
@@ -1460,7 +1469,7 @@ Only clusters with Bonferroni q < 0.05 are shown.
 | *Treponema_D_succinifaciens* C2 | N-acetylglucosamine/mannosamine/neuraminate degradation | 0.965 | 1.8 × 10⁻¹⁵ | 2.1 × 10⁻¹³ |
 | *Succinivibrio_sp000431835* C4 | N-acetylglucosamine/mannosamine/neuraminate degradation | 0.789 | 2.0 × 10⁻⁶ | 1.2 × 10⁻⁵ |
 
-**Table S10. Strain-sharing groups in the 128-sample rhesus macaque GI spatial cohort.** Rates are pairwise
+**Table S10. Strain-sharing groups in the 128-sample rhesus macaque GI spatial cohort using the legacy MAG-only panel.** Rates are pairwise
 and restricted to GI samples. Pooled rates divide shared species-pairs by all analyzable species-pairs.
 
 | Comparison | Analyzable pairs | Mean any-cluster rate | Mean dominant-cluster rate | Pooled any-cluster rate |
@@ -1472,7 +1481,7 @@ and restricted to GI samples. Pooled rates divide shared species-pairs by all an
 | Between monkeys, between regions, same compartment | 1,321 | 0.336 | 0.100 | 0.457 |
 | Between compartments | 2,222 | 0.382 | 0.102 | 0.546 |
 
-**Table S11. Old/young rhesus strain sharing at corresponding GI sites.** Corresponding-site pairs matched
+**Table S11. Old/young rhesus strain sharing at corresponding GI sites using the legacy MAG-only panel.** Corresponding-site pairs matched
 GI region and compartment across O/Y monkey IDs. Region codes are retained from cohort metadata; rates use
 only pairs with at least one species detected in both samples.
 
@@ -1644,6 +1653,17 @@ and one *B. longum* isolate read set.
 |---|---|--:|--:|--:|--:|
 | All public cohorts | Default | 22 | 11 | 54 | 4/6 |
 | All public cohorts | Low biomass | 22 | 14 | 311 | 5/6 |
+
+**Table S19. Species-first GTDB r226 real-sample panels and hybrid rhesus recovery.**
+The saliva panel was selected from Fast2bRAD-M abundances (≥0.01% in ≥50% samples)
+and capped at 20 GTDB genomes per species group. The rhesus hybrid panel combined
+the 18 study-MAG species with GTDB r226 representatives and reclustered all genomes
+at 0.95 BcgI-Jaccard.
+
+| Dataset | Candidate species | GTDB-matched species | Genomes | Final DBs/clusters | Positive libraries |
+|---|--:|--:|--:|--:|--:|
+| Saliva32 Method1 cap20 | 374 | 310 | 4,138 | 301 species DBs; 895 called strain features | 32/32 |
+| Rhesus monkey hybrid | 18 | 12 direct GTDB matches plus all 18 MAG species | 479 before clustering | 18 species DBs; 150 clusters | 72/128 GI libraries |
 
 ## 7. References
 
