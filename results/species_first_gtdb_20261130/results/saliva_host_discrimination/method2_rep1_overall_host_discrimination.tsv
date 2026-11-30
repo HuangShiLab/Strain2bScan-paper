@@ -1,0 +1,3 @@
+panel	level	n_samples	n_features	R2	pseudo_F	p_value	LOO_accuracy
+method2_rep1	species	32	192	0.721493484601524	8.881989506299213	0.0002	0.90625
+method2_rep1	strain	32	192	0.721493484601524	8.881989506299213	0.0002	0.90625

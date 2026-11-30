@@ -1,0 +1,23 @@
+	Command being timed: "/lustre1/g/aos_shihuang/Strain2bScan/target/release/strain2bscan batch --dbs /lustre1/g/aos_shihuang/projects/strain2bscan_species_first_gtdb_20261130/gtdb_species_panels/method1_primary_cap20_dbs --manifest /lustre1/g/aos_shihuang/projects/strain2bscan_species_first_gtdb_20261130/results/monkey148_manifest.csv --enzyme BcgI --min-species-markers 50 --min-species-detect 5 --min-support 8 --min-coverage 0.1 --min-consistency 0.5 --out /lustre1/g/aos_shihuang/projects/strain2bscan_species_first_gtdb_20261130/results/monkey148_method1_cap20_bcgI.tsv"
+	User time (seconds): 1168.26
+	System time (seconds): 74.54
+	Percent of CPU this job got: 141%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:39.63
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 305912
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 211273
+	Voluntary context switches: 4439602
+	Involuntary context switches: 264999
+	Swaps: 0
+	File system inputs: 32534424
+	File system outputs: 1176
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

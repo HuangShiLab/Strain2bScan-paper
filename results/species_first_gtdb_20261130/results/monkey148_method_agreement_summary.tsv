@@ -1,0 +1,2 @@
+dataset	n_samples	median_species_jaccard	mean_species_jaccard	median_method2_precision_vs_method1	median_method2_recall_vs_method1
+monkey148	148	0.2338665195808053	0.47561037584816274	1.0	0.5707236842105263

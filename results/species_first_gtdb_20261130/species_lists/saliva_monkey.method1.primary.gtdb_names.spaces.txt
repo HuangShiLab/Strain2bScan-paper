@@ -1,0 +1,530 @@
+51-20 sp900542055
+Abiotrophia defectiva
+Abiotrophia sp001815865
+Actinomyces dentalis
+Actinomyces graevenitzii
+Actinomyces johnsonii
+Actinomyces massiliensis
+Actinomyces naeslundii
+Actinomyces oris
+Actinomyces oris A
+Actinomyces oris C
+Agathobacter rectalis
+Agathobacter sp900543445
+Agathobaculum butyriciproducens
+Aggregatibacter aphrophilus
+Aggregatibacter kilianii
+Aggregatibacter segnis
+Aggregatibacter segnis A
+Aggregatibacter sp000466335
+Allisonella pneumosintes
+Alloprevotella rava
+Alloprevotella tannerae
+Anaeroglobus geminatus
+Anaeroglobus micronuciformis
+Anaerovibrio sp900548165
+Arachnia propionica
+Arachnia sp013333735
+Arachnia sp013333945
+Bergeyella A cardium
+Blautia A obeum
+Blautia A sp003471165
+Brachyspira aalborgi
+Brachyspira catarrhinii
+Bruticola sp004554425
+Bulleidia extructa
+Bulleidia moorei
+CAG-110 sp000434635
+CAG-110 sp900540635
+CAG-110 sp900546075
+CAG-110 sp900553805
+CAG-110 sp900752285
+CAG-170 sp000432135
+CAG-170 sp000436735
+CAG-170 sp002404795
+CAG-170 sp003516765
+CAG-170 sp900545925
+CAG-170 sp900548625
+CAG-170 sp900549635
+CAG-170 sp900553545
+CAG-170 sp900751035
+CAG-177 sp000431775
+CAG-194 sp000432915
+CAG-245 sp000434195
+CAG-353 sp900066885
+CAG-411 sp000437275
+CAG-488 sp000434915
+CAG-791 sp000431495
+CAG-83 sp000435555
+CAG-83 sp000435975
+CAG-83 sp001916855
+CAG-83 sp900313295
+CAG-83 sp900545495
+CAG-83 sp900552725
+CAG-83 sp900556015
+CAG-873 sp001701165
+CAG-95 sp000436115
+CAG-95 sp000438155
+CAG-95 sp900553305
+Campylobacter A concisus C
+Campylobacter A concisus F
+Campylobacter A concisus I
+Campylobacter A concisus T
+Campylobacter A rectus
+Campylobacter A showae
+Campylobacter A showae A
+Campylobacter A showae B
+Campylobacter A showae D
+Campylobacter A showae E
+Campylobacter A sp014253065
+Campylobacter B gracilis
+Campylobacter B sp900539505
+Capnocytophaga endodontalis
+Capnocytophaga gingivalis
+Capnocytophaga granulosa
+Capnocytophaga leadbetteri
+Capnocytophaga ochracea
+Capnocytophaga sp000318275
+Capnocytophaga sp000466425
+Capnocytophaga sputigena
+Cardiobacterium hominis
+Cardiobacterium valvarum
+Catonella morbi
+Centipeda felix
+Centipeda noxia
+Centipeda sp001683335
+Corynebacterium durum
+Corynebacterium matruchotii
+Cutibacterium acnes
+Desulfobulbus oralis
+Dialister invisus
+Dorea A longicatena
+Duodenibacillus sp900544255
+Duodenibacillus sp900544335
+Dysosmobacter sp001916835
+Dysosmobacter sp004553545
+Eikenella corrodens
+Eikenella corrodens B
+Eikenella exigua
+Eikenella halliae
+ER4 sp000765235
+ER4 sp003522105
+ER4 sp900317525
+ER4 sp900768135
+Eubacterium A nodatum
+Eubacterium B infirmum
+Eubacterium B sulci
+Eubacterium M brachy
+Eubacterium N saphenum
+Eubacterium R sp900539325
+Evtepia sp004556345
+F0040 sp000318095
+F0040 sp003639005
+F0040 sp900095835
+F0058 sp000163695
+F0422 sp001553345
+F0422 sp003992015
+F0422 sp003992055
+F23-B02 sp900556535
+Faecalibacterium prausnitzii C
+Faecalibacterium prausnitzii I
+Filifactor alocis
+Firm-11 sp004556545
+Flexilinea sp001717545
+Fretibacterium fastidiosum
+Fusicatenibacter saccharivorans
+Fusobacterium animalis
+Fusobacterium nucleatum J
+Fusobacterium periodonticum D
+Fusobacterium polymorphum
+Fusobacterium pseudoperiodonticum
+Fusobacterium vincentii
+Gemella haemolysans
+Gemella haemolysans A
+Gemella haemolysans B
+Gemella morbillorum
+Gemella sanguinis
+Gemella sp002871655
+Gemella sp900766305
+Gemmiger qucibialis
+Gemmiger sp004555405
+Gemmiger sp900539695
+Gemmiger sp900540775
+Gemmiger sp900554145
+GN02-872 sp003260325
+GN02-873 sp003260345
+GN02-873 sp013332525
+Granulicatella adiacens
+Granulicatella elegans
+Granulicatella sp001058355
+Granulicatella sp001071995
+Granulicatella sp900551535
+Haemophilus A parahaemolyticus
+Haemophilus A paraphrohaemolyticus
+Haemophilus A sputorum
+Haemophilus D parainfluenzae
+Haemophilus D parainfluenzae A
+Haemophilus D parainfluenzae J
+Haemophilus D parainfluenzae K
+Haemophilus D parainfluenzae L
+Haemophilus D parainfluenzae M
+Haemophilus D parainfluenzae N
+Haemophilus D sp001679485
+Haemophilus D sp001815355
+Haemophilus D sp900755445
+Haemophilus D sp900756155
+Haemophilus D sp900756875
+Haemophilus D sp900764435
+Haemophilus haemolyticus
+Haemophilus haemolyticus I
+Haemophilus sp001276515
+Haemophilus sp002998595
+Helicobacter B macacae
+Holdemanella biformis
+Holdemanella sp002299315
+HOT-345 sp003260355
+HOT-345 sp013333295
+HOT-345 sp013333605
+JABCPE02 sp013333255
+JABCPE02 sp013333875
+Johnsonella ignava
+Johnsonella sp900766185
+Kingella A denitrificans
+Kingella B oralis
+Lachnoanaerobaculum gingivalis
+Lachnoanaerobaculum sp000209465
+Lachnoanaerobaculum sp000287675
+Lachnoanaerobaculum sp000296385
+Lachnospira eligens A
+Lancefieldella rimae
+Lancefieldella sp000564995
+Lautropia dentalis
+Lautropia mirabilis
+Leptotrichia A sp000469505
+Leptotrichia A sp001274535
+Leptotrichia buccalis
+Leptotrichia hofstadii
+Leptotrichia hongkongensis
+Leptotrichia massiliensis
+Leptotrichia sp002240055
+Leptotrichia trevisanii
+Leptotrichia wadei
+Leptotrichia wadei A
+Ligilactobacillus animalis
+Mogibacterium diversum
+Mogibacterium timidum
+MX-02 sp006954405
+Negativibacillus sp900547015
+Neisseria bacilliformis
+Neisseria bergeri
+Neisseria cerebrosa
+Neisseria cinerea
+Neisseria elongata
+Neisseria flavescens
+Neisseria flavescens A
+Neisseria flavescens B
+Neisseria flavescens C
+Neisseria gonorrhoeae
+Neisseria lactamica
+Neisseria lactamica B
+Neisseria macacae
+Neisseria meningitidis
+Neisseria mucosa
+Neisseria mucosa A
+Neisseria perflava
+Neisseria polysaccharea
+Neisseria sicca
+Neisseria sicca A
+Neisseria sicca B
+Neisseria sicca C
+Neisseria sicca D
+Neisseria sicca E
+Neisseria sp000090875
+Neisseria sp000186165
+Neisseria sp000227275
+Neisseria sp000952795
+Neisseria sp001809325
+Neisseria sp001815675
+Neisseria sp002237445
+Neisseria subflava
+Neisseria subflava A
+Neisseria subflava B
+Neisseria subflava C
+Oribacterium asaccharolyticum
+Oribacterium parvum
+Oribacterium sinus
+Oribacterium sp000160135
+Oribacterium sp004554245
+Ottowia sp001262075
+Parabacteroides sp900549585
+Parvimonas micra
+Pauljensenia hongkongensis
+Pauljensenia odontolytica A
+Pauljensenia odontolytica B
+Pauljensenia sp000278725
+Pauljensenia sp001838165
+Pauljensenia sp902373545
+PeH17 sp000435055
+Peptidiphaga gingivicola
+Peptidiphaga sp000466165
+Peptoanaerobacter stomatis
+Peptoanaerobacter yurii
+Peptostreptococcus sp900759325
+Peptostreptococcus stomatis
+Phascolarctobacterium A succinatutens
+Phascolarctobacterium A succinatutens A
+Phil1 sp001940855
+Phocaeicola abscessus
+Phocaeicola sp000434735
+Porphyromonas catoniae
+Porphyromonas endodontalis
+Porphyromonas gingivalis
+Porphyromonas pasteri
+Porphyromonas sp000467855
+Porphyromonas sp003640335
+Prevotella aurantiaca
+Prevotella baroniae
+Prevotella bivia
+Prevotella buccae
+Prevotella conceptionensis
+Prevotella copri
+Prevotella copri A
+Prevotella denticola
+Prevotella enoeca
+Prevotella fusca
+Prevotella histicola
+Prevotella hominis
+Prevotella intermedia
+Prevotella jejuni
+Prevotella koreensis
+Prevotella loescheii
+Prevotella maculosa
+Prevotella marshii
+Prevotellamassilia sp900540885
+Prevotella melaninogenica
+Prevotella melaninogenica A
+Prevotella micans
+Prevotella multiformis
+Prevotella nanceiensis
+Prevotella nigrescens
+Prevotella oralis
+Prevotella oris
+Prevotella oulorum
+Prevotella pallens
+Prevotella pectinovora
+Prevotella pleuritidis
+Prevotella saccharolytica
+Prevotella salivae
+Prevotella scopos
+Prevotella seregens
+Prevotella shahii
+Prevotella sp000163055
+Prevotella sp000257925
+Prevotella sp000434975
+Prevotella sp000436035
+Prevotella sp000436915
+Prevotella sp000467895
+Prevotella sp002251385
+Prevotella sp002299635
+Prevotella sp003043925
+Prevotella sp013333285
+Prevotella sp013333935
+Prevotella sp900290275
+Prevotella sp900313215
+Prevotella sp900543975
+Prevotella sp900544495
+Prevotella sp900546535
+Prevotella sp900546575
+Prevotella sp900548195
+Prevotella sp900548535
+Prevotella sp900548745
+Prevotella sp900551275
+Prevotella sp900551985
+Prevotella sp900552675
+Prevotella sp900553155
+Prevotella sp900555035
+Prevotella sp900556795
+Prevotella sp900557035
+Prevotella sp900557255
+Prevotella sp900557405
+Prevotella sp900765465
+Prevotella sp900767615
+Prevotella sp900770515
+Prevotella stercorea
+Prevotella veroralis
+Pseudoleptotrichia goodfellowii
+QAMX01 sp004555605
+RC9 sp000431015
+RC9 sp000432515
+RC9 sp000432655
+RC9 sp000433355
+RC9 sp000434935
+RC9 sp000435075
+RC9 sp900316045
+RC9 sp900541925
+RC9 sp900544195
+RC9 sp900545245
+RC9 sp900546445
+RC9 sp900546925
+RF16 sp002440265
+RF16 sp900556095
+Rothia aeria
+Rothia dentocariosa
+Rothia mucilaginosa
+Rothia mucilaginosa A
+Rothia mucilaginosa B
+Rothia sp001808955
+RUG572 sp900547945
+Ruminococcus E sp900314705
+Ruminococcus sp002438605
+Saccharimonas sp010202265
+Saccharimonas sp013333625
+Saccharimonas sp013333675
+Saccharimonas sp013333795
+Saccharimonas sp013333845
+SDRW01 sp007845485
+Selenomonas sputigena
+SFFH01 sp900542395
+SFMI01 sp004556155
+Shuttleworthia satelles
+Simonsiella muelleri
+Slackia exigua
+Sodaliphilus sp004557565
+Streptococcus chosunense
+Streptococcus constellatus
+Streptococcus cristatus
+Streptococcus cristatus B
+Streptococcus cristatus C
+Streptococcus cristatus G
+Streptococcus dentisani
+Streptococcus gordonii
+Streptococcus gwangjuense
+Streptococcus halitosis
+Streptococcus infantis
+Streptococcus infantis E
+Streptococcus infantis F
+Streptococcus infantis G
+Streptococcus infantis H
+Streptococcus infantis I
+Streptococcus intermedius
+Streptococcus koreensis
+Streptococcus mitis
+Streptococcus mitis AC
+Streptococcus mitis AH
+Streptococcus mitis AK
+Streptococcus mitis AP
+Streptococcus mitis AQ
+Streptococcus mitis AT
+Streptococcus mitis AW
+Streptococcus mitis BA
+Streptococcus mitis BB
+Streptococcus mitis BC
+Streptococcus mitis BE
+Streptococcus mitis BG
+Streptococcus mitis BN
+Streptococcus mitis BP
+Streptococcus mitis BQ
+Streptococcus mitis L
+Streptococcus mitis N
+Streptococcus mitis O
+Streptococcus mitis P
+Streptococcus mitis Q
+Streptococcus mitis W
+Streptococcus oralis
+Streptococcus oralis BC
+Streptococcus oralis BD
+Streptococcus oralis F
+Streptococcus oralis K
+Streptococcus oralis S
+Streptococcus oralis T
+Streptococcus oralis Y
+Streptococcus oralis Z
+Streptococcus parasanguinis
+Streptococcus parasanguinis B
+Streptococcus pneumoniae
+Streptococcus pneumoniae D
+Streptococcus pseudopneumoniae
+Streptococcus pseudopneumoniae A
+Streptococcus pseudopneumoniae C
+Streptococcus pseudopneumoniae D
+Streptococcus pseudopneumoniae E
+Streptococcus pseudopneumoniae J
+Streptococcus pseudopneumoniae L
+Streptococcus pseudopneumoniae M
+Streptococcus pseudopneumoniae N
+Streptococcus pseudopneumoniae O
+Streptococcus rubneri
+Streptococcus salivarius
+Streptococcus sanguinis
+Streptococcus sanguinis A
+Streptococcus sanguinis E
+Streptococcus sanguinis F
+Streptococcus sanguinis G
+Streptococcus sanguinis H
+Streptococcus sanguinis I
+Streptococcus sinensis
+Streptococcus sp000187745
+Streptococcus sp000220065
+Streptococcus sp000235485
+Streptococcus sp001553685
+Streptococcus sp001587175
+Streptococcus sp001811505
+Streptococcus sp001814775
+Streptococcus sp012843315
+Streptococcus sp902460355
+Streptococcus timonensis
+Streptococcus vestibularis
+Succinivibrio sp000431835
+Tannerella forsythia
+Tannerella sp002890585
+Tannerella sp003033925
+TM7x sp900556355
+Treponema B denticola
+Treponema B denticola A
+Treponema C lecithinolyticum
+Treponema C maltophilum
+Treponema D berlinense
+Treponema D buccale
+Treponema D socranskii
+Treponema D sp014334325
+Treponema D sp900541945
+Treponema D succinifaciens
+Treponema medium
+Treponema sp000775995
+Treponema sp010365865
+Treponema vincentii
+UBA10281 sp900767815
+UBA1067 sp900320855
+UBA1103 sp004138455
+UBA1103 sp013333515
+UBA11524 sp000437595
+UBA1232 sp900544815
+UBA1417 sp003531055
+UBA1724 sp900548225
+UBA1777 sp003150355
+UBA1777 sp900549485
+UBA3388 sp900545215
+UBA4248 sp004554395
+UBA4372 sp900543815
+UBA5920 sp002406055
+UBA636 sp900546285
+UBA644 sp900547165
+UBA738 sp003522945
+UBA9732 sp001940825
+UMGS1338 sp900550805
+UMGS1668 sp900553955
+UMGS1668 sp900768105
+UMGS1696 sp900753285
+UMGS1907 sp900555945
+UMGS973 sp900547295
+Veillonella atypica
+Veillonella dispar A
+Veillonella infantium
+Veillonella parvula A
+Veillonella rogosae
+Veillonella sp003463825
+Veillonella sp900552445
+Veillonella sp900757715
+Veillonella tobetsuensis
+W11650 sp002999035
+WG-1 sp900539665

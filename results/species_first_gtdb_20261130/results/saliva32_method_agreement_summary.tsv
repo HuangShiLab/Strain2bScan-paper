@@ -1,0 +1,2 @@
+dataset	n_samples	median_species_jaccard	mean_species_jaccard	median_method2_precision_vs_method1	median_method2_recall_vs_method1
+saliva32	32	0.4769957983193277	0.4636840689373371	0.5826954620010936	0.7119918699186991

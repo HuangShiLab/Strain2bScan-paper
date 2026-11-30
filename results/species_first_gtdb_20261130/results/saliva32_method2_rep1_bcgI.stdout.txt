@@ -1,0 +1,2 @@
+cross-species filter: 381042/444036 markers usable for quantification (14.2% shared with another species in the panel, excluded)
+predictions (32 samples) -> /lustre1/g/aos_shihuang/projects/strain2bscan_species_first_gtdb_20261130/results/saliva32_method2_rep1_bcgI.tsv

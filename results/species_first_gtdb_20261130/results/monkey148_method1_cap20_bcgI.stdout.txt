@@ -1,0 +1,2 @@
+cross-species filter: 1174220/1498445 markers usable for quantification (21.6% shared with another species in the panel, excluded)
+predictions (148 samples) -> /lustre1/g/aos_shihuang/projects/strain2bscan_species_first_gtdb_20261130/results/monkey148_method1_cap20_bcgI.tsv
