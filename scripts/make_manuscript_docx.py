@@ -7,13 +7,18 @@ with `python3 -m pip install python-docx` for fully styled output.
 """
 from __future__ import annotations
 from pathlib import Path
+from datetime import datetime
 import re
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "manuscript/full_manuscript.md"
-OUT = ROOT / "manuscript/Strain2bScan_manuscript_2026-11-11-Shuwen-revised.docx"
+OUT = ROOT / (
+    "manuscript/Strain2bScan_manuscript_"
+    + datetime.now().astimezone().strftime("%Y-%m-%d_%H%M")
+    + ".docx"
+)
 TITLE = "Strain2bScan: strain-level 2bRAD-marker profiling of microbiomes"
 
 
