@@ -61,32 +61,8 @@ What it buys is **density**. An enzyme panel offers 1, 2, 4 or at most 16 discre
 sketch scale is continuous. This matters because the Cluster Search Tree's internal nodes are
 defined by intersection over a subtree minus the union of everything outside it, and are squeezed
 from both sides as a panel grows: a marker absent from any one member of the subtree is lost from
-the intersection, and the union to subtract only grows. On a 28-genome panel, where every cluster
-comfortably clears the support floor on its own markers, the internal nodes do not:
-
-| marker source | markers per cluster (median) | internal-node group-specific markers (median) | tree usable? |
-|---|---|---|---|
-| BcgI (1 enzyme) | 650 | 2 | no |
-| `recommended` (14) | 11,711 | 32 | marginal |
-| `all` (16; the ceiling) | 16,008 | 45 | marginal |
-| sketch *S* = 100 | 18,991 | 40 | marginal |
-| sketch *S* = 30 | 63,554 | 134 | yes |
-| sketch *S* = 10 | 189,986 | 372 | yes |
-
-Two things follow. At matched density the two sources are equivalent (16,008 markers → 45 versus
-18,991 → 40), which is the expected result if the tree mathematics is a property of the metric
-rather than of restriction enzymes. However, the enzyme path has a ceiling; `all` is all sixteen
-enzymes and there is nothing above it; and that ceiling sits below the density at which the tree
-becomes descendable. The sketch has no ceiling, and reaches it at *S* = 30 for ~3.5× the database
-size (76 MB versus 22 MB for `all`, on 28 genomes). This is the mechanism behind the tree being
-inert on dense same-species panels, reported in Results.
-
-The sketch was verified to behave as FracMinHash [14] requires. Marker count tracks 1 / *S* to within
-sampling noise across three decades of scale (ratios 0.995–1.008 relative to the unsketched set,
-on *E. coli* K-12), and the FNV-1a hash produces no collisions on the 989,962 distinct canonical
-31-mers of a 1 Mb window, against 0.027 expected for a uniform 64-bit hash. The apparent
-shortfall against genome length (4,523,995 markers from 4,641,622 windows) is entirely the
-single-copy filter removing the 30,274 multi-copy 31-mers, matching an independent count exactly.
+the intersection, and the union to subtract only grows. The density-control measurements and
+hash-implementation checks are reported in Results and Supplementary Table S22.
 
 ## Reference database construction
 
@@ -163,7 +139,7 @@ is observable, giving ~8 expected observations.
 &nbsp;&nbsp;&nbsp;&nbsp; coverage<sub>*j*</sub> / (1 − e<sup>−depth<sub>*j*</sub></sup>) &lt; 0.5 &nbsp;(`--min-consistency`)
 
 Under Poisson sampling a genuinely present cluster at depth λ must show breadth 1 − e<sup>−λ</sup>,
-so this ratio is ≈ 1 for a real cluster at any depth. It is ≈ *f* for a **shadow**. a cluster
+so this ratio is ≈ 1 for a real cluster at any depth. It is ≈ *f* for a **shadow**, a cluster
 called because the strain in the sample happens to carry a fraction *f* of its distinguishing loci,
 so those markers appear at the sample strain's full depth across only *f* of the panel. No coverage
 floor can separate the two, because a shadow and a genuinely rare strain have the same breadth and
@@ -408,7 +384,7 @@ gradients (60 samples). Truth tables recorded genome accession and 0.95-cluster 
 Table S7 enumerates the single-species design.
 
 A GTDB r226 simulation sensitivity rerun selected up to 50 representative genomes per canonical species,
-balancing across GTDB letter-suffixed species groups; the 15-species panel contained 750 genomes. Reads
+balancing across GTDB letter-suffixed species groups; the rerun targeted the 15 historical simulation species and the executed GTDB panel contained 750 representative genomes (LEDGER record G02); the panel-generation snapshot was later overwritten by the 18-species/880-genome public-cohort snapshot, so the per-genome manifest is not independently released. Reads
 were regenerated with ART using the same 2/3/5-strain, 0.5–10× and five-replicate design and profiled in
 the recommended 14-enzyme space (the primary NCBI-pool enzyme ladder included all 16 enzymes; the GTDB rerun used the recommended 14-enzyme subset). The 1,900 runs matched by species, strategy, strain count, replicate and
 depth to the historical simulation were compared with paired bootstrap differences (10,000 resamples,

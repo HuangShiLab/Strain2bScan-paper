@@ -231,13 +231,13 @@ def main():
     ax.set_ylabel("Accuracy")
 
     ax = axes[1, 2]
-    ax.boxplot(groups.values(), tick_labels=["Same", "Different\nsame TP", "Different\ndiff TP"], patch_artist=True,
+    ax.boxplot(groups.values(), tick_labels=["Same", "Diff.\nsame TP", "Diff.\ndiff TP"], patch_artist=True,
                boxprops=dict(facecolor="#c6dbef"))
     ax.set_title("G Dominant-cluster sharing")
     ax.set_ylabel("Sharing rate")
 
     ax = axes[1, 3]
-    ax.boxplot(any_groups.values(), tick_labels=["Same", "Different\nsame TP", "Different\ndiff TP"], patch_artist=True,
+    ax.boxplot(any_groups.values(), tick_labels=["Same", "Diff.\nsame TP", "Diff.\ndiff TP"], patch_artist=True,
                boxprops=dict(facecolor="#fdd0a2"))
     ax.set_title("H Any-shared-cluster sharing")
     ax.set_ylabel("Sharing rate")

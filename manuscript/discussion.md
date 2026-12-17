@@ -30,7 +30,7 @@ clusters under matched-position Bonferroni correction (Supplementary Tables S15 
 labels are not mapped into the hybrid cluster space and are reported separately. In shotgun/HUMAnN/bile-acid subsets, strain composition was associated with bile-acid classes,
 butyrate and propionate programs and N-acetyl-sugar degradation. These are cohort-level ecological
 associations rather than assignments of individual pathway genes to strains, but they show that
-reduced-representation strain calls can support spatial and metabolic hypotheses in real animal cohorts.
+reduced-representation strain calls can support spatial and metabolic hypotheses in real animal cohorts (Supplementary Tables S16 and S17).
 Dominant-cluster sharing followed the same ecological logic: it was higher within monkeys between GI
 positions than between monkeys, and old/young sharing was higher for LI luminal than LI mucosal calls
 (Fig 11). This cluster-sharing summary is a population-resolution ecological measure rather than

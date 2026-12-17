@@ -79,7 +79,7 @@ full = "\n\n".join([
     "benchmark used commit 6ae760c2f3bd2f39efc0e6aa06c53a84366cb16e (tag benchmark-v0.1.1-6ae760c); the ATCC mock "
     "benchmark used commit f26f234b817ba7772a3f1df59ce720751e9b45b9 (tag benchmark-v0.1.0-f26f234). Derived tables, "
     "benchmark configurations, checksums and assembly scripts are available at https://github.com/HuangShiLab/Strain2bScan-paper "
-    "(tag `results-simplified-2026-12-17`; this statement is refreshed after the final figure and table commit). Public human metagenome reads used in the exploratory "
+    "(tag `results-simplified-2026-12-17`). Public human metagenome reads used in the exploratory "
     "analyses are from PRJNA1131785, PRJNA288562, PRJNA1517970, PRJNA1191223 and PRJNA1191225. "
     "Commercial ATCC mock standards are identified by their catalogue names in the manuscript. The rhesus macaque "
     "cohort sequence data are from NGDC BioProject PRJCA052625 and the study resources reported by Hou et al. [12]. "

@@ -504,3 +504,15 @@ only pairs with at least one species detected in both samples.
 | 3× | 405 | 0.890 | 0.880 | 0.883 |
 | 5× | 405 | 0.891 | 0.885 | 0.886 |
 | 10× | 405 | 0.893 | 0.886 | 0.888 |
+
+
+**Table S22. Marker density and unified-tree usability for restriction versus FracMinHash sources on a 28-genome panel.** Values are medians; "usable" denotes tree traversal under the Cluster Search Tree support floor.
+
+| Marker source | Markers per cluster (median) | Internal-node group-specific markers (median) | Tree usable |
+|---|--:|--:|---|
+| BcgI (1 enzyme) | 650 | 2 | No |
+| Recommended (14 enzymes) | 11,711 | 32 | Marginal |
+| All (16 enzymes; ceiling) | 16,008 | 45 | Marginal |
+| Sketch scale 100 | 18,991 | 40 | Marginal |
+| Sketch scale 30 | 63,554 | 134 | Yes |
+| Sketch scale 10 | 189,986 | 372 | Yes |
