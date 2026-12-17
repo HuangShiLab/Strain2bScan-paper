@@ -49,8 +49,8 @@ the test. Both points are measured.
   completeness ≥ 97 %, contamination ≤ 5 %, assembly level Complete Genome/Chromosome), giving 14–50
   genomes/species. 16S genes extracted with barrnap 0.9 (HMMER `nhmmer`).
 - *Raw data (local):* reference genomes are public; accession + QC manifest in
-  `figure_raw_data/Fig02_16S_panel/genome_accessions_qc.tsv` (= `data/genome_qc_16s_panel.tsv`);
-  per-pair distances in `results/pairdist/*.tsv`. No reads (assemblies only).
+  `figure_raw_data/Fig02_16S_panel/genome_accessions_qc.tsv` (= `genome_qc_16s_panel.tsv`);
+  per-pair distances in `pairdist/*.tsv`. No reads (assemblies only).
 **2. Key issue & conclusion.** Does the reduced 2bRAD tag set, unlike the 16S gene, carry genome-wide
 strain-level signal? Conclusion: **yes**. 2bRAD between-strain distances track whole-genome distance in
 every species (median Spearman **0.94**), whereas 16S does not (median **0.36**), several 16S intervals
@@ -78,7 +78,7 @@ overlapping zero. 16S resolves species, 2bRAD tags resolve strains.
 - *Production/collection:* 14 resolvable species of the simulation pool were re-profiled while varying the
   type-IIB enzyme set from 1 (BcgI) to 2/4/8/14 enzymes. Each species was sampled with 2/3/5 co-present
   strains at log-normal depth ≥1×; metrics are medians over species/replicates.
-- *Raw data (local):* `results/enzyme_sweep_multi.tsv`; regenerated from `scripts/run_enzyme_sweep_multi.py`
+- *Raw data (local):* `enzyme_sweep_multi.tsv`; regenerated from `run_enzyme_sweep_multi.py`
   + pinned accessions; not stored as reads.
 **2. Key issue & conclusion.** How many enzymes are needed across a broad species panel, and can
 single-enzyme BcgI operation support native 2bRAD-M libraries? Conclusion: precision and recall increase across the ladder, reaching
@@ -111,7 +111,7 @@ resolution). Single-enzyme BcgI operation supports native BcgI 2bRAD-M libraries
   binary Strain2bScan defaults (`--min-support 8`, `--min-coverage 0.1`, `--min-abundance 0`, `--min-consistency 0.5`). MSA-1002 was additionally run across a host-DNA ladder
   (90/95/99 %) and a low-biomass DNA-input ladder (1 → 0.001 ng); SRA PRJNA1131785.
 - *Raw data (local):* **available**. `figure_raw_data/Fig06_mock_hostcontam/reads/` with `manifest.tsv`;
-  table `data/fig6_fig12_metrics.tsv`; scorer `scripts/score_all.py`.
+  table `fig6_fig12_metrics.tsv`; scorer `score_all.py`.
 **2. Key issue & conclusion.** Does native BcgI 2bRAD-M resolve and quantify individual strains on
 real DNA mocks, and how robust is it to host contamination and low input? Conclusion: **yes**. Strain2bScan
 At 1e-4, F1 is 0.952 at 0.1 ng and 0.625 at 0.01 ng (precision 0.909 and 0.833; recall 1.0 and 0.5); F1 is
@@ -142,7 +142,7 @@ single-threshold precision but is recovered by abundance-threshold AUPR.
   PERMANOVA (subject/timepoint) and leave-one-timepoint-out 1-NN classification. This classifier is a small within-subject result, not independent strain-identity validation.
 - *Raw data (local):* **available**. `figure_raw_data/Fig07_saliva_2bRAD/reads/` (32 R1 FASTQ) with
   `manifest.tsv` decoding `S<time>-<subject>` (prefix = time of day, suffix = subject 1–14). Tables
-  `results/saliva_permanova.tsv`, `saliva_perspecies_subject.tsv`, `saliva_temporal_ml.tsv`,
+  `saliva_permanova.tsv`, `saliva_perspecies_subject.tsv`, `saliva_temporal_ml.tsv`,
   `saliva_strain_long.tsv`.
   Cross-species community matrices use `sample_fraction` (18 observed species, 125 strain-cluster features); panel C shows the 13 species present in at least 12 samples.
 **2. Key issue & conclusion.** Does strain-level 2bRAD profiling distinguish individuals better than
@@ -159,7 +159,7 @@ strain signature resolved in ~1 s/sample.
 - **(E)** Leave-one-timepoint-out host-ID accuracy, strain (100 %) vs species (78.1 %) vs chance (12.5 %).
 - **(F,G)** Pairwise dominant-cluster and any-shared-cluster rates. Within-subject between-timepoint
   dominant-cluster sharing was 0.538 versus 0.217 between subjects; any-cluster sharing was 0.801 versus
-  0.568. Source tables: `results/strain_sharing_20261105/saliva_*_strain_sharing*.tsv`.
+  0.568. Source tables: `strain_sharing_20261105/saliva_*_strain_sharing*.tsv`.
 
 ---
 
@@ -175,10 +175,10 @@ strain signature resolved in ~1 s/sample.
 - *Production/collection:* complete full-depth paired shotgun WMS and native BcgI 2bRAD libraries for all
   32 saliva samples (8 subjects × 4 timepoints; SRA PRJNA1131785). Both modalities used the same
   19-species oral panel and matched gates.
-- *Source tables:* `results/wms32_rebuild/per_sample_summary.tsv`,
-  `results/wms32_rebuild/per_sample_shared_native_median.tsv`,
-  `results/wms32_rebuild/shared_native_abundance_summary.tsv` and
-  `results/wms32_rebuild/call_class_abundance_summary.tsv`.
+- *Source tables:* `wms32_rebuild/per_sample_summary.tsv`,
+  `wms32_rebuild/per_sample_shared_native_median.tsv`,
+  `wms32_rebuild/shared_native_abundance_summary.tsv` and
+  `wms32_rebuild/call_class_abundance_summary.tsv`.
 **2. Key issue & conclusion.** On high-host saliva, does native BcgI 2bRAD-M recover the strains shotgun finds
 *and* the low-abundance strains shotgun cannot? Full-depth WMS produced 2,487 calls (median 79/sample)
 versus 1,368 native calls (median 35.5/sample); 495 calls were shared. Thus, 19.9% of WMS calls and 36.2%
@@ -207,7 +207,7 @@ independent accuracy validation.
 **1. Data source.**
 - *Data type:* in-silico shotgun simulation followed by Strain2bScan 2bRAD digestion.
 - *Production/collection:* all 2,025 single-species samples from the 15-species pool. Reads were ART PE250; each sample contained 2/3/5 co-present strains at 0.5/1/3/5/10× per-strain depth. Ten species had diff/same designs (150 samples each), three lacked one five-strain same-cluster cell (125 each), *M. tuberculosis* used same-cluster samples (75), and *P. copri* used diff-cluster samples (75).
-- *Source:* `figure_raw_data/sim_headtohead/strain2bscan_single_native_persample.tsv`; aggregates in `results/sim2025_summary/`.
+- *Source:* `figure_raw_data/sim_headtohead/strain2bscan_single_native_persample.tsv`; aggregates in `sim2025_summary/`.
 
 **2. Key issue & conclusion.** Does the Strain2bScan marker framework remain accurate across the full simulation design? Median precision, recall and F1 were 1.000; mean precision/recall/F1 were 0.954/0.852/0.887, and mean F1 increased from 0.744 at 0.5× to 0.963 at 10×.
 
@@ -233,7 +233,7 @@ independent accuracy validation.
 - *Scoring:* Strain2bScan and StrainScan in their own 0.95-cluster spaces; StrainGST in its own
   0.90-reference space. Accuracy is therefore not pooled across tools.
 - *Raw data (local):* `figure_raw_data/sim_headtohead/*_persample.tsv`; reproducible rerun aggregates
-  `results/strainscan_rerun/*.tsv`; archived cost/timing `results/sim_headtohead_*.tsv`; tables
+  `strainscan_rerun/*.tsv`; archived cost/timing `sim_headtohead_*.tsv`; tables
   `manuscript/tables.md`.
 **2. Key issue & conclusion.** On a common, controlled benchmark, does Strain2bScan match StrainScan's
 accuracy at far lower cost across many species and depths? Conclusion: accuracy was broadly comparable.
@@ -263,7 +263,7 @@ sample for Strain2bScan, StrainScan and StrainGST.
 **1. Data source.**
 - *Data type:* mixed measured benchmarks and one projected StrainScan cost curve.
 - *Production/collection:* real *C. acnes* per-sample and thread-scaling runs; simulated 55-species communities for species/sample gradients; archived MinHash scaling; and measured Strain2bScan community cost versus projected StrainScan cost (55 measured single-species runs multiplied by samples).
-- *Raw data:* `results/headtohead_performance.tsv`, `results/parallel_and_build_scaling.tsv`, `results/multispecies_*.tsv`, `results/community_throughput.tsv`.
+- *Raw data:* `headtohead_performance.tsv`, `parallel_and_build_scaling.tsv`, `multispecies_*.tsv`, `community_throughput.tsv`.
 **2. Key issue & conclusion.** Does one digest-once pass retain low cost as samples and species grow? Conclusion: per-sample cost was lower and approximately flat in species count, while projected per-species querying rose steeply. The projected advantage was 121-146×; StrainScan was not actually run across all 55 databases for every sample.
 **3. Results by subfigure.**
 - **(A)** Per-sample wall time and peak memory versus StrainScan.
@@ -288,7 +288,7 @@ including high host contamination
   0.95-similarity cluster space against the mock ground truth. Host-contamination ladder 0/90/95/99 %
   human DNA for MSA-1002.
 - *Raw data (local):* `figure_raw_data/Fig06_mock_hostcontam/reads/` WMS subsets; table
-  `data/fig6_fig12_metrics.tsv`; scorer `scripts/score_all.py`; doc `docs/mock_hostcontam.md`.
+  `fig6_fig12_metrics.tsv`; scorer `score_all.py`; doc `docs/mock_hostcontam.md`.
 **2. Key issue & conclusion.** On conventional shotgun input, does Strain2bScan match StrainScan/inStrain
 accuracy while preserving detection *and* quantification under host contamination? Conclusion:
 At the primary 1e-4 threshold, **Strain2bScan is the only tested tool that preserves both** (F1 = 1.0, Bray–Curtis dissimilarity 0.302, similarity
@@ -314,7 +314,7 @@ At the primary 1e-4 threshold, **Strain2bScan is the only tested tool that prese
 ## Figure S2; ATCC MSA-1002 DNA-input titration (native BcgI 2bRAD-M)
 **1. Data source.** Real native BcgI 2bRAD-M of the ATCC MSA-1002 mock across a DNA-input titration
 (0.001–100 ng); reads from **Figshare article 12272360** (2B-RAD-M unique-tags DB). Raw data: Figshare
-(accession above); table `results/mock_msa1002_titration.tsv`.
+(accession above); table `mock_msa1002_titration.tsv`.
 **2. Key issue & conclusion.** Low-biomass limit of native BcgI 2bRAD-M. Conclusion: precision 1.0 with full
 species recall down to **0.1 ng** input in the separate 62-species titration panel (19/20 at 0.01 ng under that panel-specific gate).
 **3. Results.** Species precision (1.0 throughout) and recall vs DNA input (log), annotated with read count
@@ -328,7 +328,7 @@ and detections per level.
 
 ## Figure S4; Layer-1 gate calibration on the 55-species panel
 **1. Data source.** Simulation (55-species community, normal and low ~0.62× depth). Raw data: regenerated
-from scripts; tables `results/gate_calibration_*.tsv`.
+from scripts; tables `gate_calibration_*.tsv`.
 **2. Key issue & conclusion.** Choosing the species-gate floor. Conclusion: the default floor gives species
 precision 1.0 at both depths with leakage held in the middle tier; the breadth term is scale insurance.
 **3. Results.** Species precision/recall vs marker floor at normal and low depth.
@@ -396,11 +396,11 @@ StrainScan does not** (>3.3 h, >25 GB).
   reference genomes are degraded assemblies. Two clustering modes compared.
 - *Production/collection:* per species, a fixed multi-strain sample (2/3/5-strain uneven community at 5×,
   5 reps) is profiled while the truth strains' reference genomes are degraded across a completeness ladder
-  **100/95/90/80/70/50 %** (contamination 0→10 %, fragmentation 1→400 contigs; `scripts/degrade.py`); the
+  **100/95/90/80/70/50 %** (contamination 0→10 %, fragmentation 1→400 contigs; `degrade.py`); the
   DB is rebuilt at each level under **Jaccard** and under **`--containment`** and the same reads re-profiled.
 - *Raw data (local):* reads under `figure_raw_data/sim_single_species/`; genome pool by accession
-  (`sim_pool_manifest.tsv`); results `results/refqual_15species.tsv` (Jaccard) and
-  `results/refqual_15species_containment.tsv`.
+  (`sim_pool_manifest.tsv`); results `refqual_15species.tsv` (Jaccard) and
+  `refqual_15species_containment.tsv`.
 **2. Key issue & conclusion.** Does reference incompleteness break strain ID, and does the tool address it?
 Conclusion: under default **Jaccard**, precision and recall decline as references degrade (median precision
 1.0→0.84→0.71, recall 0.96→0.80→0.74 at 100→90→70 %) because incomplete genomes split from complete
@@ -447,5 +447,5 @@ LI-enriched and 13 matched mucosal/luminal clusters remained significant after B
   between-position sharing was 0.379 versus 0.159 between monkeys at same age/site.
 - **(H)** Old/young corresponding-site sharing by GI region and compartment; LI luminal any-cluster sharing
   was 0.870, whereas LI mucosal dominant-cluster sharing was 0.071. Source tables are in
-  `results/strain_sharing_20261105/`.
+  `strain_sharing_20261105/`.
 - *File:* `figures/numbered/Fig11_monkey_spatial_cohort.{png,pdf}`.

@@ -106,9 +106,9 @@ def draw_figure(rowlist, title, outbase, legend_species):
     all_true = set(g for r in rowlist for g, v in profiles.get(truth_key_of(r), {}).items() if v > 0)
     pal = build_palette(all_true)
 
-    fig = plt.figure(figsize=(16.0, 0.34 * len(rowlist) + 2.2))
+    fig = plt.figure(figsize=(16.0, 0.42 * len(rowlist) + 2.4))
     gs = fig.add_gridspec(1, 1 + len(METRICS), width_ratios=[7.2] + [1.0] * len(METRICS),
-                          wspace=0.28, left=0.24, right=0.86, top=0.94, bottom=0.06)
+                          wspace=0.28, left=0.40, right=0.86, top=0.94, bottom=0.06)
     axP = fig.add_subplot(gs[0, 0])
     axM = [fig.add_subplot(gs[0, 1 + j], sharey=axP) for j in range(len(METRICS))]
 
@@ -132,21 +132,21 @@ def draw_figure(rowlist, title, outbase, legend_species):
         # metric bars — but if the tool detected nothing (empty profile), P/R are undefined, not 0
         empty = (r["metrics"] is not None) and (sum(prof.values()) == 0)
         if empty:
-            axM[0].text(3.5, yy, "below detection limit — no strains resolved",
+            axM[0].text(3.5, yy, "below detection limit: no strains resolved",
                         va="center", ha="center", fontsize=6.8, style="italic", color=MUTED,
                         clip_on=False, zorder=20, transform=axM[0].get_yaxis_transform())
         elif r["metrics"]:
             for j, (mk, _) in enumerate(METRICS):
                 val = r["metrics"][mk]
                 axM[j].barh(yy, val, height=0.78, color=BARGREY, edgecolor="none")
-                axM[j].text(min(val, 0.98), yy, f"{val:.2f}", va="center",
+                axM[j].text(min(val, 0.90), yy, f"{val:.2f}", va="center",
                             ha="right" if val > 0.18 else "left",
-                            fontsize=5.6, color=INK, clip_on=True)
+                            fontsize=7.5, color=INK, clip_on=True)
 
     axP.set_xlim(0, 1); axP.set_ylim(-0.8, H)
     axP.set_xticks([0, .25, .5, .75, 1.0]); axP.set_xlabel("Relative abundance", fontsize=9, color=INK, labelpad=8)
     axP.xaxis.tick_bottom()
-    axP.set_yticks(ys); axP.set_yticklabels([r["cond"] for r in rowlist], fontsize=7.2, color=INK)
+    axP.set_yticks(ys); axP.set_yticklabels([r["cond"] for r in rowlist], fontsize=9.5, color=INK)
     axP.tick_params(axis="x", labelsize=7, colors=MUTED)
     for s in ("right", "left", "bottom"): axP.spines[s].set_visible(False)
     axP.spines["top"].set_color(MUTED)
@@ -154,7 +154,7 @@ def draw_figure(rowlist, title, outbase, legend_species):
     for j, (mk, mlabel) in enumerate(METRICS):
         ax = axM[j]; ax.set_xlim(0, 1)
         ax.set_facecolor("none")  # transparent so a spanning "below detection" label shows through
-        ax.set_title(mlabel, fontsize=6.6, color=INK, pad=10)
+        ax.set_title(mlabel, fontsize=10, color=INK, pad=10)
         ax.set_xticks([]); ax.tick_params(axis="y", left=False, labelleft=False)
         for s in ("top", "right", "left", "bottom"): ax.spines[s].set_visible(False)
         ax.axvline(0, color="#eeeeee", lw=0.8)
@@ -170,21 +170,22 @@ def draw_figure(rowlist, title, outbase, legend_species):
         return out
     for a, b in blocks("group"):
         yc = (ys[a] + ys[b]) / 2
-        axP.annotate(rowlist[a]["group"], xy=(-0.155, yc), xycoords=("axes fraction", "data"),
-                     ha="right", va="center", fontsize=7.0, color=INK)
+        group_label = rowlist[a]["group"].replace(" (", "\n(")
+        axP.annotate(group_label, xy=(-0.22, yc), xycoords=("axes fraction", "data"),
+                     ha="right", va="center", fontsize=11, color=INK)
         axP.plot([-0.085, -0.085], [ys[b] - 0.4, ys[a] + 0.4],
                  transform=axP.get_yaxis_transform(), color=GROUPLINE, lw=0.9, clip_on=False)
     for a, b in blocks("mock"):
         yc = (ys[a] + ys[b]) / 2
-        axP.annotate(rowlist[a]["mock"], xy=(-0.38, yc), xycoords=("axes fraction", "data"),
-                     ha="center", va="center", fontsize=11, fontweight="bold", color=INK, rotation=90)
+        axP.annotate(rowlist[a]["mock"], xy=(-0.40, yc), xycoords=("axes fraction", "data"),
+                     ha="center", va="center", fontsize=16, fontweight="bold", color=INK, rotation=90)
 
-    fig.suptitle(title, fontsize=11.5, fontweight="bold", color=INK, x=0.01, y=0.998, ha="left")
+    fig.suptitle(title, fontsize=13, fontweight="bold", color=INK, x=0.01, y=0.998, ha="left")
     handles = [Patch(facecolor=pal[s], label=s.replace("_", " ")) for s in
                sorted(pal, key=lambda x: x.replace("_", " ")) if s in legend_species]
     handles.append(Patch(facecolor=FPBLACK, label="False positive / decoy"))
     fig.legend(handles=handles, loc="center left", bbox_to_anchor=(0.92, 0.5),
-               fontsize=6.6, frameon=False, handlelength=1.0, labelspacing=0.35)
+               fontsize=10, frameon=False, handlelength=1.0, labelspacing=0.45, ncol=max(1, len(handles)//14))
     for ext in ("png", "pdf"):
         fig.savefig(f"{outbase}.{ext}", dpi=180, bbox_inches="tight")
     plt.close(fig)
@@ -273,7 +274,7 @@ def build_supp():
 if __name__ == "__main__":
     supp = build_supp()
     legend_sp = {species_of(g) for r in supp for g, v in profiles.get(r["_truthkey"], {}).items() if v > 0}
-    draw_figure(supp, "Figure S3 — Database-expansion cost: 20- vs 28-species tree",
+    draw_figure(supp, "Figure S3: Database-expansion cost: 20- vs 28-species tree",
                 f"{FIGDIR}/figS_tree_expansion", legend_sp)
     wms = build_wms()
     legend_sp = {species_of(g) for r in wms for g, v in profiles.get(r["_truthkey"], {}).items() if v > 0}

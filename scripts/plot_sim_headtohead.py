@@ -30,8 +30,8 @@ def ge_by_depth(depth):
 dd = [float(d) for d in DEPTHS if d in bd]
 def col(metric, tool): return [float(bd[d][f"{tool}_{metric}"]) for d in DEPTHS if d in bd]
 
-fig = plt.figure(figsize=(13.5, 8))
-gs = fig.add_gridspec(2, 3, hspace=0.40, wspace=0.30)
+fig = plt.figure(figsize=(14, 9), layout="constrained")
+gs = fig.add_gridspec(2, 3)
 
 def panel_tag(ax, tag):
     ax.text(-0.14, 1.06, tag, transform=ax.transAxes, fontsize=14, fontweight="bold", va="top")
@@ -47,8 +47,8 @@ for j, (metric, title) in enumerate(zip(["precision", "recall", "f1"], ["Precisi
     ax.plot(dd, isvals, "v:", color=ISN, lw=2, ms=7, label="inStrain (genome pool)")
     ax.set_xscale("log"); ax.set_xticks(dd); ax.set_xticklabels([str(x) for x in dd])
     ax.set_xlabel("per-strain sequencing depth (×)"); ax.set_ylabel(f"median {title.lower()}")
-    ax.set_title(f"Single-species {title.lower()}"); ax.set_ylim(-0.03, 1.06); ax.grid(alpha=0.3)
-    if j == 0: ax.legend(loc="lower right", frameon=True)
+    ax.set_title(f"Single-species {title.lower()}"); ax.set_ylim(-0.03, 1.18); ax.grid(alpha=0.3)
+    if j == 0: ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2, frameon=False)
     panel_tag(ax, "ABC"[j])
 
 # ---- D: build time per species (log, sorted) ----
@@ -88,7 +88,7 @@ axf.set_xlabel("community depth"); axf.set_ylabel("time / community sample (s, l
 axf.set_title("Multi-species profiling time"); axf.legend(fontsize=7.0, loc="upper left"); axf.grid(alpha=0.3, axis="y")
 for i, r in enumerate(mt):
     ratio = float(r["ss_total_wall_s"]) / float(r["s2b_wall_s"])
-    axf.annotate(f"{ratio:.0f}×", (i, float(r["ss_total_wall_s"])), ha="center", va="bottom", fontsize=8, color="#333")
+    axf.annotate(f"{ratio:.0f}×", (i, float(r["ss_total_wall_s"]) * 0.52), ha="center", va="center", fontsize=8, color="#333")
 panel_tag(axf, "F")
 
 os.makedirs("figures", exist_ok=True)

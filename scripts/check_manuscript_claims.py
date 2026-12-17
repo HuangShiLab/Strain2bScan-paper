@@ -79,8 +79,25 @@ if manifest_path.exists():
         elif hashlib.sha256(p.read_bytes()).hexdigest() != expected:
             fail(f"checksum mismatch in frozen mock artifact: {rel}")
 
-# 2. Figure manifest integrity.
+# Load manifest early for DOCX and integrity checks.
 fig_rows = load_tsv("figures/numbered/MANIFEST.tsv")
+
+# 1b. Latest DOCX must contain the 17 current numbered figures.
+docx_dir = ROOT / "manuscript"
+docx_files = sorted(docx_dir.glob("*.docx"))
+if len(docx_files) != 1:
+    fail(f"manuscript directory must contain exactly one DOCX; found {len(docx_files)}")
+else:
+    import zipfile
+    try:
+        with zipfile.ZipFile(docx_files[0]) as zf:
+            media = sorted(n for n in zf.namelist() if n.startswith("word/media/"))
+            if len(media) != len(fig_rows):
+                fail(f"latest DOCX embeds {len(media)} media files; expected {len(fig_rows)}")
+    except Exception as exc:
+        fail(f"cannot inspect latest DOCX: {exc}")
+
+# 2. Figure manifest integrity.
 for row in fig_rows:
     for ext in ("png", "pdf"):
         p = Path("figures/numbered") / row[ext]

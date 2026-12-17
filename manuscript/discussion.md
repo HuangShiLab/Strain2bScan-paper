@@ -26,7 +26,7 @@ representatives into 150 strain clusters, recovered strain calls in 72/128 GI sa
 and 34/62 mucosal), and 114 of the 150 clusters were LI-enriched after Benjamini–Hochberg correction
 (Fig 11; Supplementary Table S2). A complementary analysis with the legacy MAG-only panel recovered calls
 in 113/128 GI samples and 56/66 luminal samples, and identified 89 LI-enriched and 13 luminal-enriched
-clusters under matched-position Bonferroni correction (Supplementary Tables S13–S18); those legacy cluster
+clusters under matched-position Bonferroni correction (Supplementary Tables S15 and S19); those legacy cluster
 labels are not mapped into the hybrid cluster space and are reported separately. In shotgun/HUMAnN/bile-acid subsets, strain composition was associated with bile-acid classes,
 butyrate and propionate programs and N-acetyl-sugar degradation. These are cohort-level ecological
 associations rather than assignments of individual pathway genes to strains, but they show that
@@ -39,13 +39,13 @@ SNV/popANI-level transmission proof.
 In shotgun mode, the structural advantage is a change in search economics. A sample is digested once and the
 resulting tags index against all species, so adding species increases panel searches rather than sample
 k-mer counting. This design produced the 121–146× projected cohort-level advantage on the 55-species
-analysis and made the marginal cost of community profiling approximately flat in species count (Fig 8).
+analysis and made the marginal cost of community profiling approximately flat in species count.
 The head-to-head timing comparison is an end-to-end engineering comparison under a cross-platform setup
 (Strain2bScan native arm64; comparators in linux/amd64 containers under host emulation): it measures the
 combined effect of the sparse marker space, Rust implementation and compact data structures, and was not
 designed to apportion these contributions causally or to support like-for-like algorithmic attribution.
 Clean-mock precision depended on input composition and threshold semantics, so the scale claim should be
-read together with the accuracy and cluster-space conditions in Tables 1–3. The framework's strongest
+read together with the accuracy and cluster-space conditions in Tables 1 and 2. The framework's strongest
 current position is therefore scalable strain resolution across mixed cohorts, rather than uniform
 higher precision on every mock.
 
@@ -60,12 +60,12 @@ increase without sacrificing precision.
 Panel and reference quality control the transportability of all strain calls. A niche-appropriate,
 genome-rich oral panel recovered individual-specific structure that a generic pathogen panel did not, and
 body-site-complete pangenomes are needed before sparse vaginal or meconium marker evidence can support
-biological absence calls (Tables 5–8). The containment mode addresses incomplete genomes that have a more
+biological absence calls (Tables 5-8). The containment mode addresses incomplete genomes that have a more
 complete relative, but markers absent from every reference remain unavailable. Broader pangenome panels,
 completeness-aware gating and explicit absent-strain models are therefore the next tests for open-world
 surveillance rather than optional engineering refinements.
 
-The comparator scope is also explicit. StrainScan [1] and inStrain [9] were executed on the shotgun
+The comparator scope is also explicit. StrainScan [1] and inStrain [13] were executed on the shotgun
 benchmarks, whereas StrainGST [2] was analyzed in StrainGE's 0.90-reference space and reported separately
 because those calls cannot be pooled with 0.95-space Strain2bScan or StrainScan metrics (Tables 4 and 9). The
 other comparators likewise used their own call units, so cross-tool accuracy panels are descriptive rather

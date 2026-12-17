@@ -13,9 +13,9 @@ Strain2bScan matched StrainScan species-median precision and had higher failure-
 (+0.127; 95% CI 0.007–0.248), although multi-species F1 was lower. In 32 gate-matched saliva pairs,
 full-depth whole-metagenome shotgun (WMS) and native profiles shared 495 strain-cluster calls. In a published 128-sample rhesus
 macaque gastrointestinal (GI) cohort, a hybrid GTDB r226 plus study-MAG panel recovered strain calls in
-56.3% of GI samples (72/128), resolved 114 large-intestine-enriched strain clusters (Benjamini–Hochberg
-q < 0.05), and showed sample-level coupling to bile-acid classes and
-SCFA/glycan-associated pathways. Pairwise dominant-cluster sharing was higher within hosts than between
+56.3% of GI samples (72/128) and resolved 114 large-intestine-enriched strain clusters (Benjamini–Hochberg
+q < 0.05). Companion analyses in a legacy MAG-only cluster space showed sample-level coupling to bile-acid
+classes and SCFA/glycan-associated pathways. Pairwise dominant-cluster sharing was higher within hosts than between
 hosts. Strain2bScan used median 0.56 s and 0.059 GiB per sample versus 4.79 s and 0.811 GiB for StrainScan.
 Accuracy depended on reference completeness and niche-matched panel design. Strain2bScan therefore
 extends reduced-representation sequencing from species profiles to scalable strain-cluster resolution.

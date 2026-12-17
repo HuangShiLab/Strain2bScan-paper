@@ -28,12 +28,12 @@ MAIN = {
 }
 
 SUPP = {
-    "S2": ["mock_msa1002_titration"],
-    "S4": ["gate_calibration"],
-    "S3": ["figS_tree_expansion"],    # DB-expansion cost: 20- vs 28-species combined tree
-    "S6": ["figS_instrain_derep"],   # non-dereplicated vs dereplicated inStrain reference
-    "S5": ["species_expansion"],     # exploratory StrainScan-curated-database comparison
     "S1": ["containment_mechanism", "refqual_figure"], # reference-completeness / containment optimization
+    "S2": ["mock_msa1002_titration"],
+    "S3": ["figS_tree_expansion"],    # DB-expansion cost: 20- vs 28-species combined tree
+    "S4": ["gate_calibration"],
+    "S5": ["species_expansion"],      # exploratory StrainScan-curated-database comparison
+    "S6": ["figS_instrain_derep"],    # non-dereplicated vs dereplicated inStrain reference
 }
 
 # Human-readable output labels. By default the source stems are joined with '+';

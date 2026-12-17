@@ -33,6 +33,13 @@ libraries enable strain-level analysis of low-biomass, high-host microbiomes. In
 conventional shotgun metagenomes enables digest-once, cohort-scale analysis, in which the marginal cost of
 another species is a search against a compact panel rather than a second pass over sample k-mers.
 
+Recent work has expanded the strain-profiling toolkit in complementary directions. ChronoStrain [[8]]
+models strain trajectories across longitudinal samples, Strainify [[9]] estimates abundances from short
+reads at low coverage, ZipStrain [[10]] accelerates mapping-based population comparisons, and a 2026
+plant-microbiome benchmark [[11]] compares reference-based tools under co-present strain diversity. These
+approaches address important longitudinal, low-coverage and scalable settings, but none uses the sparse
+single-copy 2bRAD marker space as a digest-once substrate for native and shotgun inputs.
+
 Our contributions are fourfold. (i) We quantify the strain information content of 2bRAD tags relative to
 16S across 15 genome panels (Results, Part I; Fig 2). (ii) We implement strain-cluster resolution,
 species gating and depth–breadth quality control in a digest-once Rust framework, and benchmark detection,

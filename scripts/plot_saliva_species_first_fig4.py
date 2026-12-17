@@ -172,7 +172,7 @@ def main():
 
     plt.rcParams.update({"font.size": 15, "axes.titlesize": 15,
                          "axes.labelsize": 14.5, "legend.fontsize": 11})
-    fig, axes = plt.subplots(2, 4, figsize=(17.5, 8.75))
+    fig, axes = plt.subplots(2, 4, figsize=(18, 10), layout="constrained")
     ax = axes[0, 0]
     for label in np.unique(labels):
         ix = labels == label
@@ -180,7 +180,7 @@ def main():
                    color=subject_colors[label], label=f"Subject {label}")
     ax.set_title(f"A Species PCoA (R²={species_stats[0]:.3f})")
     ax.set_xlabel(f"PCo1 ({species_exp[0]*100:.0f}%)"); ax.set_ylabel(f"PCo2 ({species_exp[1]*100:.0f}%)")
-    ax.legend(ncol=2, frameon=False, loc="best")
+    ax.legend(ncol=4, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.20), fontsize=10)
 
     ax = axes[0, 1]
     for label in np.unique(labels):
@@ -217,7 +217,7 @@ def main():
     ax.boxplot([vals_within, vals_between], tick_labels=["Within subject", "Between subjects"],
                patch_artist=True)
     ax.tick_params(axis="x", labelsize=9.5)
-    ax.set_title("D1 Within vs between subject")
+    ax.set_title("E Within vs between subject")
     ax.set_ylabel("Strain-profile Bray–Curtis distance")
 
     ax = axes[1, 1]
@@ -227,24 +227,23 @@ def main():
     ax.text(-0.42, .132, "chance = 1/8", fontsize=13, va="bottom", color="black")
     for bar, acc in zip(bars, accuracies):
         ax.text(bar.get_x() + bar.get_width()/2, acc + .02, f"{acc*100:.1f}%", ha="center", fontweight="bold", fontsize=13)
-    ax.set_ylim(0, 1.08); ax.set_title("E Leave-one-timepoint-out")
+    ax.set_ylim(0, 1.08); ax.set_title("F Leave-one-timepoint-out")
     ax.set_ylabel("Accuracy")
 
     ax = axes[1, 2]
-    ax.boxplot(groups.values(), tick_labels=["Same\nsubject", "Diff subj\nsame TP", "Diff subj\ndiff TPs"], patch_artist=True,
+    ax.boxplot(groups.values(), tick_labels=["Same", "Different\nsame TP", "Different\ndiff TP"], patch_artist=True,
                boxprops=dict(facecolor="#c6dbef"))
-    ax.set_title("F Dominant-cluster sharing")
+    ax.set_title("G Dominant-cluster sharing")
     ax.set_ylabel("Sharing rate")
 
     ax = axes[1, 3]
-    ax.boxplot(any_groups.values(), tick_labels=["Same\nsubject", "Diff subj\nsame TP", "Diff subj\ndiff TPs"], patch_artist=True,
+    ax.boxplot(any_groups.values(), tick_labels=["Same", "Different\nsame TP", "Different\ndiff TP"], patch_artist=True,
                boxprops=dict(facecolor="#fdd0a2"))
-    ax.set_title("G Any-shared-cluster sharing")
+    ax.set_title("H Any-shared-cluster sharing")
     ax.set_ylabel("Sharing rate")
 
     fig.suptitle("Species-first GTDB r226 saliva strain profiles (8 subjects × 4 within-day timepoints)",
                  fontsize=17, fontweight="bold")
-    fig.tight_layout(rect=[0, 0, 1, 0.96])
     OUTDIR.mkdir(parents=True, exist_ok=True); NUMBERED.mkdir(parents=True, exist_ok=True)
     for out in (OUTDIR / "saliva_fig07_species_first.png", NUMBERED / "Fig04_real_saliva_timecourse.png"):
         fig.savefig(out, dpi=300)

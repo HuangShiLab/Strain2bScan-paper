@@ -42,7 +42,7 @@ def main():
          int(class_lookup[("native_2bRAD", "native_only")]["n_calls"])),
     ]
 
-    fig, axes = plt.subplots(2, 2, figsize=(14.0, 10.0), gridspec_kw={"width_ratios": [2.1, 1]})
+    fig, axes = plt.subplots(2, 2, figsize=(14.5, 10.2), layout="constrained", gridspec_kw={"width_ratios": [2.1, 1]})
     ax = axes[0,0]
     x = np.arange(len(pairs))
     ax.bar(x, shared, width=0.72, color="#2166AC", label="Shared")
@@ -74,11 +74,13 @@ def main():
         call_share = 100 * unique_calls[i] / tot if tot else 0
         ax.text(shared_pct[i] / 2, y[i], f"{shared_pct[i]:.1f}% of abundance\n{shared_calls[i]:,} calls ({100-call_share:.1f}% of calls)",
                 ha="center", va="center", color="white", fontsize=6.2)
-        ax.text(shared_pct[i] + unique_pct[i] / 2, y[i],
+        ax.text(shared_pct[i] + unique_pct[i] / 2, y[i] - 0.42,
                 f"{unique_pct[i]:.1f}% of abundance\n{unique_calls[i]:,} calls ({call_share:.1f}% of calls)",
-                ha="center", va="center", color="black", fontsize=5.6)
+                ha="center", va="center", color="black", fontsize=6.2,
+                bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor="0.7", alpha=0.95))
     ax.set_yticks(y)
     ax.set_yticklabels([row[0] for row in abundance_specs])
+    ax.set_ylim(-1.0, 1.6)
     ax.invert_yaxis()
     ax.set_xlim(0, 100)
     ax.set_xticks([0, 25, 50, 75, 100])
@@ -110,7 +112,7 @@ def main():
         for xv, v in zip(xx, vals):
             ax.text(xv, v+.015, f"{v:.2f}", ha="center", fontsize=7.2)
     ax.set_xticks(x); ax.set_xticklabels(labels_c, fontsize=8.0)
-    ax.set_ylim(0, 1.13); ax.set_ylabel("subject association / accuracy")
+    ax.set_ylim(0, 1.13); ax.set_ylabel("PERMANOVA R² / LOTO accuracy")
     ax.set_title("C  Subject structure in native and WMS profiles", loc="left", fontweight="bold")
     ax.legend(frameon=False, fontsize=8, ncol=2)
     ax.grid(axis="y", color="0.90", lw=.6); ax.set_axisbelow(True)
@@ -132,8 +134,7 @@ def main():
 
     fig.suptitle("Full-depth paired saliva 2bRAD-M versus shotgun WMS: 8 subjects × 4 timepoints",
                  x=0.012, ha="left", fontsize=16, fontweight="bold")
-    fig.tight_layout(rect=[0, 0.035, 1, 0.96])
-    fig.text(0.012, 0.006,
+    fig.text(0.012, 0.005,
              "Same 19-species oral panel and gates; differences in depth, representation and host content prevent an accuracy interpretation.",
              ha="left", fontsize=8.5, color="0.25")
     out = PAPER / "figures/source_panels/saliva_fig08"
