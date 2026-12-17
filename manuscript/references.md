@@ -35,16 +35,16 @@
 13. Olm MR, Crits-Christoph A, Bouma-Gregson K, Firek BA, Morowitz MJ, Banfield JF. **inStrain profiles
     population microdiversity from metagenomic data and sensitively detects shared microbial strains.**
     *Nature Biotechnology* 2021; 39(6):727–736. doi:10.1038/s41587-020-00797-0.
-14. Brown CT, Irber L. **sourmash: a library for MinHash sketching of DNA.** *Journal of Open Source
-   Software* 2016; 1(5):27. doi:10.21105/joss.00027.
-15. Ondov BD, Treangen TJ, Melsted P, *et al.* **Mash: fast genome and metagenome distance estimation using
+14. Ondov BD, Treangen TJ, Melsted P, *et al.* **Mash: fast genome and metagenome distance estimation using
    MinHash.** *Genome Biology* 2016; 17:132. doi:10.1186/s13059-016-0997-x.
-16. Minkin I, Medvedev P. **Scalable multiple whole-genome alignment and locally collinear block
+15. Minkin I, Medvedev P. **Scalable multiple whole-genome alignment and locally collinear block
     construction with SibeliaZ.** *Nature Communications* 2020; 11:6327.
     doi:10.1038/s41467-020-19777-8.
-17. Ondov BD, Starrett GJ, Sappington A, *et al.* **Mash Screen: high-throughput sequence containment
+16. Ondov BD, Starrett GJ, Sappington A, *et al.* **Mash Screen: high-throughput sequence containment
    estimation for genome discovery.** *Genome Biology* 2019; 20:232.
    doi:10.1186/s13059-019-1841-x.
+17. Brown CT, Irber L. **sourmash: a library for MinHash sketching of DNA.** *Journal of Open Source
+   Software* 2016; 1(5):27. doi:10.21105/joss.00027.
 18. Parks DH, Imelfort M, Skennerton CT, Hugenholtz P, Tyson GW. **CheckM: assessing the quality of
     microbial genomes recovered from isolates, single cells, and metagenomes.** *Genome Research*
     2015; 25(7):1043–1055. doi:10.1101/gr.186072.114.

@@ -4,7 +4,7 @@
 |---|---|---|---|---|
 | G00 | Lock project frame and persist execution ledger | none | done | `PROJECT_FRAME.md` committed locally; HPC copy synchronized |
 | G01 | Pin and rebuild current Strain2bScan release on HPC | G00 | done | HPC source `0dec9dc`; binary SHA256 `8b3e515dd64e9869717fd6e36b2f4197e4adf8f7fcb3dc1fb948997dc1eb5295`; all 3,902 selected FASTA links verified against `GTDBr226_reference_genome_path_list.txt` |
-| G02 | Map 15 simulation species to GTDB r226 genomes and select <=50 per canonical species | G01 | done | HPC `reference/gtdb_simulation_panel_manifest.tsv`; 750 genomes, 50/species, 0 broken links |
+| G02 | Map 15 simulation species to GTDB r226 genomes and select <=50 per canonical species | G01 | done | HPC `reference/gtdb_simulation_panel_manifest.tsv`; 750 genomes, 50/species, 0 broken links. Note: this path was later overwritten by the 18-species/880-genome public-cohort snapshot, so the original 15-species/750-genome manifest is not independently released. |
 | G03 | Build GTDB all-enzyme per-species cluster databases | G02 | done | HPC job 4528251 completed in 1:09; 15 cluster DBs plus member tables |
 | G04 | Generate deterministic GTDB single-species simulation reads | G03 | done | HPC job 4528449 generated 2,050 libraries; 40/450 `same_k5` configs impossible; manifest-glob repair and reconciliation under job 4528758 |
 | G05 | Generate deterministic GTDB multi-species simulation reads | G02 | doing | HPC job 4528953; previous run exposed a missing script entrypoint and generated no files |

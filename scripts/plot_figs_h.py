@@ -188,6 +188,90 @@ def draw_figure(rowlist, title, outbase, legend_species):
     plt.close(fig)
     print(f"wrote {outbase}.png/.pdf ({len(rowlist)} rows)")
 
+
+
+def draw_wms_grid(rowlist, title, outbase, legend_species):
+    """Compact 2x2 mock grid for Figure 9, designed for a 7-inch DOCX width."""
+    fig = plt.figure(figsize=(7.0, 8.5))
+    gs = fig.add_gridspec(2, 2, left=0.105, right=0.99, top=0.91, bottom=0.30,
+                          wspace=0.48, hspace=0.55)
+    metrics = [("f1_at_1e_4", "F1"), ("bc_sim", "BC")]
+    all_true = set(g for r in rowlist for g, v in profiles.get(truth_key_of(r), {}).items() if v > 0)
+    pal = build_palette(all_true)
+    mocks = sorted({r["mock"] for r in rowlist})
+    for cell, mock in enumerate(mocks):
+        sub = [r for r in rowlist if r["mock"] == mock]
+        ys, y = [], 0.0
+        prev_group = None
+        for r in sub:
+            if prev_group is not None and r["group"] != prev_group:
+                y += 1.4
+            ys.append(y); y += 1.0
+            prev_group = r["group"]
+        ys = [max(ys) - v for v in ys]
+        H = max(ys) + 1
+        spec = gs[cell // 2, cell % 2]
+        inner = spec.subgridspec(1, 3, width_ratios=[3.1, 0.9, 0.9], wspace=0.05)
+        axp = fig.add_subplot(inner[0, 0])
+        axm = [fig.add_subplot(inner[0, 1 + j], sharey=axp) for j in range(2)]
+        axp.set_title(mock, fontsize=9, fontweight="bold", color=INK, pad=8)
+        for r, yy in zip(sub, ys):
+            prof = profiles.get(r["pkey"], {})
+            tot = sum(prof.values()) or 1.0
+            tg = set(g for g, v in profiles.get(truth_key_of(r), {}).items() if v > 0)
+            tokens = {atcc_token(g) for g in tg if atcc_token(g)}
+            left = 0.0
+            for g in sorted(prof, key=sp_label):
+                if is_true_pred(g, tg, tokens):
+                    v = prof[g] / tot
+                    if v > 0:
+                        axp.barh(yy, v, left=left, height=0.75, color=pal[species_of(g)],
+                                 edgecolor="white", linewidth=0.35)
+                        left += v
+            fp = sum(v for g, v in prof.items() if not is_true_pred(g, tg, tokens)) / tot
+            if fp > 0:
+                axp.barh(yy, fp, left=left, height=0.75, color=FPBLACK,
+                         edgecolor="white", linewidth=0.35)
+            if r["metrics"]:
+                for j, (mk, _) in enumerate(metrics):
+                    axm[j].barh(yy, 1.0, height=0.75, color="#e9e9e9", edgecolor="none")
+                    axm[j].text(.5, yy, f"{r['metrics'][mk]:.2f}", ha="center", va="center",
+                                fontsize=7, color=INK)
+
+        prev_group = None
+        starts = []
+        for i, r in enumerate(sub):
+            if prev_group is None or r["group"] != prev_group:
+                starts.append(i)
+            prev_group = r["group"]
+        for a in starts:
+            axp.text(0.5, ys[a] + 0.82, sub[a]["group"], transform=axp.get_yaxis_transform(),
+                     ha="center", va="center", fontsize=7, color=INK)
+        axp.set_xlim(0, 1); axp.set_ylim(-0.7, H)
+        axp.set_yticks(ys); axp.set_yticklabels([r["cond"] for r in sub], fontsize=7, color=INK)
+        axp.tick_params(axis="x", labelsize=7, colors=MUTED)
+        axp.set_xlabel("Relative abundance", fontsize=7, color=INK, labelpad=6)
+        axp.xaxis.tick_bottom()
+        for j, (mk, mlabel) in enumerate(metrics):
+            ax = axm[j]; ax.set_xlim(0, 1); ax.set_ylim(-0.7, H)
+            ax.set_title(mlabel, fontsize=7, color=INK, pad=8)
+            ax.set_xticks([]); ax.tick_params(axis="y", left=False, labelleft=False)
+            for side in ("top", "right", "left", "bottom"): ax.spines[side].set_visible(False)
+
+    handles = [Patch(facecolor=pal[s], label=s.replace("_", " ")) for s in
+               sorted(pal, key=sp_label) if s in legend_species]
+    handles.append(Patch(facecolor=FPBLACK, label="False positive / decoy"))
+    fig.suptitle(title, fontsize=8, fontweight="bold", color=INK, x=0.01, y=0.975,
+                 ha="left", va="top")
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.27),
+               fontsize=7, frameon=False, handlelength=1.0, labelspacing=0.24,
+               ncol=3, columnspacing=0.8)
+    for ext in ("png", "pdf"):
+        fig.savefig(f"{outbase}.{ext}", dpi=300)
+    plt.close(fig)
+    print(f"wrote compact grid {outbase}.png/.pdf ({len(rowlist)} rows)")
+
+
 def truth_key_of(r):
     return truth_key(r["_sample"]) if "_sample" in r else r.get("_truthkey", r["pkey"])
 
@@ -275,8 +359,8 @@ if __name__ == "__main__":
                 f"{FIGDIR}/figS_tree_expansion", legend_sp)
     wms = build_wms()
     legend_sp = {species_of(g) for r in wms for g, v in profiles.get(r["_truthkey"], {}).items() if v > 0}
-    draw_figure(wms, "Shotgun mock multi-tool comparison (detection threshold 10⁻⁴)",
-                f"{FIGDIR}/fig11_wms_toolcompare", legend_sp)
+    draw_wms_grid(wms, "Shotgun mock multi-tool comparison (detection threshold 10⁻⁴)",
+                  f"{FIGDIR}/fig11_wms_toolcompare", legend_sp)
     brad = build_brad()
     legend_sp = {species_of(g) for r in brad for g, v in profiles.get(r["_truthkey"], {}).items() if v > 0}
     draw_figure(brad, "Native BcgI 2bRAD DNA mocks (detection threshold 10⁻⁴)",

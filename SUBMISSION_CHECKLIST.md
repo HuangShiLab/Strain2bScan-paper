@@ -9,8 +9,8 @@ Target journal: **Microbiome** (BMC; primary). Backup: **Nature Microbiology**, 
 - [x] Author contributions using the standard two-author CRediT-style template.
 - [x] Data and code availability with versioned repository tag (`results-simplified-2026-12-17`).
 - [x] Figures 1–11 and Supplementary Figures S1–S6, all cited in the main text.
-- [x] Tables 1–9 and Supplementary Tables S1–S19, all cited in citation order.
-- [x] References renumbered by first appearance; DOIs checked for Mash, sourmash and ART.
+- [x] Tables 1–9 and Supplementary Tables S1–S22, all cited in citation order.
+- [x] References renumbered by first appearance through the 2025–2026 literature; DOIs checked for Mash, sourmash and ART.
 - [x] Methods for current Strain2bScan, StrainScan, inStrain and StrainGST comparators.
 - [x] Gate-calibration and ported-layer results moved into Results; internal file paths removed.
 - [x] Benchmark hardware/environment paragraph (16-core arm64 Apple Silicon, 51 GB RAM; emulation caveat).
@@ -18,7 +18,7 @@ Target journal: **Microbiome** (BMC; primary). Backup: **Nature Microbiology**, 
 - [x] Failure-aware and database-resolution benchmark sensitivity.
 - [x] Frozen artifact checksums and manuscript claim checks (`check_manuscript_claims.py` passes).
 - [x] Fig 11H any-shared panel regenerated from correct data; Fig 10B/C denominators and labels fixed.
-- [x] Fig 04/Fig 11 re-rendered near print scale with larger effective fonts.
+- [x] Fig 03/Fig 09 rendered on 7-inch PDF canvases with >=7 pt effective fonts; Fig 04/Fig 11 re-rendered near print scale.
 - [x] Banned-vocabulary scan clean; em-dash usage within policy.
 - [x] Readable DOCX with embedded figures and tables.
 
