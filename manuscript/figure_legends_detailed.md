@@ -284,7 +284,7 @@ including high host contamination
 - *Data type:* **whole-metagenome shotgun (WMS)** of the same four ATCC mocks as Fig 6.
 - *Production/collection:* in-silico all-enzyme digestion of WMS reads against the 164-genome combined tree
   for Strain2bScan; StrainScan v1.0.14 with its per-species databases; inStrain 1.9.1 with a 98 %-ANI
-  dereplicated reference (the non-dereplicated control is shown in Fig S4). Each tool scored in its own
+  dereplicated reference (the non-dereplicated control is shown in Fig S6). Each tool scored in its own
   0.95-similarity cluster space against the mock ground truth. Host-contamination ladder 0/90/95/99 %
   human DNA for MSA-1002.
 - *Raw data (local):* `figure_raw_data/Fig06_mock_hostcontam/reads/` WMS subsets; table
@@ -311,7 +311,7 @@ At the primary 1e-4 threshold, **Strain2bScan is the only tested tool that prese
 
 
 
-## Figure S1; ATCC MSA-1002 DNA-input titration (native BcgI 2bRAD-M)
+## Figure S2; ATCC MSA-1002 DNA-input titration (native BcgI 2bRAD-M)
 **1. Data source.** Real native BcgI 2bRAD-M of the ATCC MSA-1002 mock across a DNA-input titration
 (0.001–100 ng); reads from **Figshare article 12272360** (2B-RAD-M unique-tags DB). Raw data: Figshare
 (accession above); table `results/mock_msa1002_titration.tsv`.
@@ -326,7 +326,7 @@ and detections per level.
 
 
 
-## Figure S2; Layer-1 gate calibration on the 55-species panel
+## Figure S4; Layer-1 gate calibration on the 55-species panel
 **1. Data source.** Simulation (55-species community, normal and low ~0.62× depth). Raw data: regenerated
 from scripts; tables `results/gate_calibration_*.tsv`.
 **2. Key issue & conclusion.** Choosing the species-gate floor. Conclusion: the default floor gives species
@@ -355,12 +355,12 @@ precision 1.0 at both depths with leakage held in the middle tier; the breadth t
 
 
 
-## Figure S4; inStrain requires a dereplicated reference (MSA-1002 shotgun)
+## Figure S6; inStrain requires a dereplicated reference (MSA-1002 shotgun)
 - *Data type:* whole-metagenome shotgun ATCC MSA-1002 host-contamination ladder.
 - *Comparison:* inStrain on the non-dereplicated 164-genome reference versus a 98%-ANI
   dereplicated reference.
 - *Result:* the non-dereplicated reference inflates false positives; dereplication restores
-  detection and precision. This is why Fig S4 uses the dereplicated inStrain reference.
+  detection and precision. This is why Fig S6 uses the dereplicated inStrain reference.
 - *File:* `figures/numbered/FigS4_instrain_derep.{png,pdf}`.
 
 ---
@@ -390,7 +390,7 @@ StrainScan does not** (>3.3 h, >25 GB).
 
 
 
-## Figure S6; Reference-completeness optimization with Jaccard and containment clustering (supplementary)
+## Figure S1; Reference-completeness optimization with Jaccard and containment clustering (supplementary)
 **1. Data source.**
 - *Data type:* simulation; ART PE250 reads from the 15-species pool (same dataset as Figs 7/3/9/8);
   reference genomes are degraded assemblies. Two clustering modes compared.

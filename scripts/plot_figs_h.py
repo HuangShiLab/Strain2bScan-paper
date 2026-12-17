@@ -22,8 +22,8 @@ FIGDIR = PAPER / "figures/source_panels"
 os.makedirs(FIGDIR, exist_ok=True)
 
 INK = "#222222"; MUTED = "#6b6b6b"; BARGREY = "#c9c9c9"; FPBLACK = "#1a1a1a"; GROUPLINE = "#888888"
-METRICS = [("aupr", "AUPR"), ("precision_at_1e_4", "P@1e-4"),
-           ("recall_at_1e_4", "R@1e-4"), ("f1_at_1e_4", "F1@1e-4"),
+METRICS = [("aupr", "AUPR"), ("precision_at_1e_4", "P@10⁻⁴"),
+           ("recall_at_1e_4", "R@10⁻⁴"), ("f1_at_1e_4", "F1@10⁻⁴"),
            ("bc_sim", "BC sim"), ("l2_sim", "L2 sim")]
 
 profiles = json.load(open(SP / "fig6_fig12_profiles.json"))
@@ -170,7 +170,7 @@ def draw_figure(rowlist, title, outbase, legend_species):
         return out
     for a, b in blocks("group"):
         yc = (ys[a] + ys[b]) / 2
-        axP.annotate(rowlist[a]["group"], xy=(-0.10, yc), xycoords=("axes fraction", "data"),
+        axP.annotate(rowlist[a]["group"], xy=(-0.155, yc), xycoords=("axes fraction", "data"),
                      ha="right", va="center", fontsize=7.0, color=INK)
         axP.plot([-0.085, -0.085], [ys[b] - 0.4, ys[a] + 0.4],
                  transform=axP.get_yaxis_transform(), color=GROUPLINE, lw=0.9, clip_on=False)
@@ -277,9 +277,9 @@ if __name__ == "__main__":
                 f"{FIGDIR}/figS_tree_expansion", legend_sp)
     wms = build_wms()
     legend_sp = {species_of(g) for r in wms for g, v in profiles.get(r["_truthkey"], {}).items() if v > 0}
-    draw_figure(wms, "Shotgun mock multi-tool comparison (detection threshold 1e-4)",
+    draw_figure(wms, "Shotgun mock multi-tool comparison (detection threshold 10⁻⁴)",
                 f"{FIGDIR}/fig11_wms_toolcompare", legend_sp)
     brad = build_brad()
     legend_sp = {species_of(g) for r in brad for g, v in profiles.get(r["_truthkey"], {}).items() if v > 0}
-    draw_figure(brad, "Native BcgI 2bRAD DNA mocks (detection threshold 1e-4)",
+    draw_figure(brad, "Native BcgI 2bRAD DNA mocks (detection threshold 10⁻⁴)",
                 f"{FIGDIR}/fig06_native_2brad_mocks", legend_sp)

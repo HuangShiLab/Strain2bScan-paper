@@ -397,8 +397,8 @@ for key, expected in mock_expected.items():
             fail(f"mock metric changed for {key}: {field}")
 sameenv = {r["depth"]: r for r in load_tsv("results/sim_headtohead_profile_sameenv.tsv")}
 sameenv_expected = {
-    "0.5": ("40", "1.000/0.600/0.708", "1.000/0.667/0.800", "37", "0.160 s / 21.1 MB", "5.300 s / 830.9 MB"),
-    "10": ("41", "1.000/1.000/1.000", "1.000/1.000/1.000", "38", "1.655 s / 160.7 MB", "6.915 s / 831.8 MB"),
+    "0.5": ("40", "1.000/0.600/0.708", "1.000/0.667/0.800", "37", "0.160 s / 21.1 MiB", "5.300 s / 830.9 MiB"),
+    "10": ("41", "1.000/1.000/1.000", "1.000/1.000/1.000", "38", "1.655 s / 160.7 MiB", "6.915 s / 831.8 MiB"),
 }
 table2 = (ROOT / "manuscript/tables.md").read_text()
 for depth, expected in sameenv_expected.items():

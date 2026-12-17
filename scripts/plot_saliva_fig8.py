@@ -70,18 +70,20 @@ def main():
     ax.barh(y, unique_pct, left=shared_pct, height=0.52, color="#F4A582",
             label="Modality-only calls")
     for i in range(len(abundance_specs)):
-        ax.text(shared_pct[i] / 2, y[i], f"{shared_pct[i]:.1f}%\n{shared_calls[i]:,} calls",
-                ha="center", va="center", color="white", fontsize=7.6)
+        tot = shared_calls[i] + unique_calls[i]
+        call_share = 100 * unique_calls[i] / tot if tot else 0
+        ax.text(shared_pct[i] / 2, y[i], f"{shared_pct[i]:.1f}% of abundance\n{shared_calls[i]:,} calls ({100-call_share:.1f}% of calls)",
+                ha="center", va="center", color="white", fontsize=6.2)
         ax.text(shared_pct[i] + unique_pct[i] / 2, y[i],
-                f"{unique_pct[i]:.1f}%\n{unique_calls[i]:,} calls",
-                ha="center", va="center", color="black", fontsize=6.7)
+                f"{unique_pct[i]:.1f}% of abundance\n{unique_calls[i]:,} calls ({call_share:.1f}% of calls)",
+                ha="center", va="center", color="black", fontsize=5.6)
     ax.set_yticks(y)
     ax.set_yticklabels([row[0] for row in abundance_specs])
     ax.invert_yaxis()
     ax.set_xlim(0, 100)
     ax.set_xticks([0, 25, 50, 75, 100])
     ax.set_xticklabels(["0", "25", "50", "75", "100%"])
-    ax.set_xlabel("Percent of modality-detected sample fraction")
+    ax.set_xlabel("Percent of modality-detected abundance")
     ax.set_title("B  Unique calls are abundance-poor",
                  loc="left", fontweight="bold")
     ax.legend(frameon=False, fontsize=7.6, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2)
@@ -91,15 +93,14 @@ def main():
     native_perm_all = list(csv.DictReader((PAPER / "results/saliva_permanova.tsv").open(), delimiter="\t"))
     native_perm = {(r["factor"], r["level"]): float(r["R2"]) for r in native_perm_all if r["factor"] == "subject"}
     native_loo = {(r["factor"], r["level"]): float(r["LOO_1NN_acc"]) for r in native_perm_all if r["factor"] == "subject"}
-    native_ml = {r["metric"]: float(r["strain"]) for r in
-                 csv.DictReader((PAPER / "results/saliva_temporal_ml.tsv").open(), delimiter="\t")}
+    native_loo = {(r["factor"], r["level"]): float(r["LOO_1NN_acc"]) for r in native_perm_all if r["factor"] == "subject"}
     wms_rows = list(csv.DictReader((PAPER / "results/wms32_rebuild/wms32_temporal_ml.tsv").open(), delimiter="\t"))
     wms_perm = {(r["factor"], r["level"]): float(r["R2"]) for r in wms_rows if r["factor"] == "subject"}
-    wms_ml = {(r["factor"], r["level"]): float(r["LOO_1NN_acc"]) for r in wms_rows if r["factor"] == "subject"}
+    wms_ml = {(r["factor"], r["level"]): float(r["LOO_1NN_acc"]) for r in wms_rows if r["factor"] == "subject"}  # used below as wms LOTO
     labels_c = ["Species R²", "Strain R²", "Species LOTO", "Strain LOTO"]
     native_vals = [native_perm[("subject", "species")], native_perm[("subject", "strain")],
-                   native_ml["leave_one_timepoint_out_subject_accuracy"],
-                   native_loo[("subject","species")]]
+                   native_loo[("subject", "species")],
+                   native_loo[("subject", "strain")]]
     wms_vals = [wms_perm[("subject", "species")], wms_perm[("subject", "strain")],
                 wms_ml[("subject", "species")], wms_ml[("subject", "strain")]]
     x = np.arange(len(labels_c)); width = 0.34

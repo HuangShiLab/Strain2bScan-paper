@@ -57,14 +57,18 @@ def permanova(distance: np.ndarray, labels: np.ndarray, permutations: int = 4999
 
     total, within = sums(labels)
     between = total - within
-    f_stat = (between / (a - 1)) / (within / (n - a))
+    between_df = a - 1
+    within_df = n - a
+    f_stat = ((between / between_df) / (within / within_df)
+              if within_df and within else np.inf)
     r2 = between / total
     greater = 1
     for _ in range(permutations):
         trial = rng.permutation(labels)
         trial_total, trial_within = sums(trial)
         trial_between = trial_total - trial_within
-        trial_f = (trial_between / (a - 1)) / (trial_within / (n - a))
+        trial_f = ((trial_between / between_df) / (trial_within / within_df)
+                   if within_df and trial_within else np.inf)
         greater += trial_f >= f_stat
     return r2, f_stat, greater / (permutations + 1)
 

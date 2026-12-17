@@ -36,8 +36,9 @@ def canonical_species(label: str, targets: set[str]) -> str | None:
     name = label[3:]
     # GTDB r226 merges NCBI Gardnerella into Bifidobacterium and uses
     # Bifidobacterium vaginale (plus letter suffixes) for G. vaginalis genomes.
-    if name == "Bifidobacterium vaginale" or re.fullmatch(
-            r"Bifidobacterium vaginale_[A-Z]", name):
+    is_vaginale = name == "Bifidobacterium vaginale" or re.fullmatch(
+        r"Bifidobacterium vaginale_[A-Z]", name)
+    if is_vaginale and "Gardnerella vaginalis" in targets:
         return "Gardnerella vaginalis"
     if name in targets:
         return name
@@ -118,7 +119,6 @@ def main() -> int:
                 row["fasta_path"], row["accession"]))
         candidate_total = sum(len(groups[group]) for group in group_order)
         selected: list[dict] = []
-        group_cycle = iter(range(10**9))
         # Round-robin over nonempty groups, taking each group's next-ranked
         # candidate. This avoids one abundant suffix occupying the full quota.
         while len(selected) < args.max_per_canonical_species:
@@ -132,8 +132,6 @@ def main() -> int:
                     progressed = True
             if not progressed:
                 break
-        del group_cycle
-
         stem = safe_stem(canonical)
         species_dir = outdir / "gtdb_simulation_genomes" / stem
         species_dir.mkdir(parents=True, exist_ok=True)

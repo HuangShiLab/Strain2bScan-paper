@@ -8,7 +8,7 @@ SOURCES = {
  "Fig01_overview": "figures/source_panels/overview.{png,pdf}",
  "Fig02_mash_2brad_vs_16s": "figures/source_panels/mash_2brad_vs_16s.{png,pdf}",
  "Fig03_native_2brad_mocks": "figures/source_panels/fig06_native_2brad_mocks.{png,pdf}",
- "Fig04_real_saliva_timecourse": "figures/source_panels/saliva_fig07.{png,pdf} (native saliva; panels A-G)",
+ "Fig04_real_saliva_timecourse": "figures/source_panels/saliva_fig07_species_first.{png,pdf} (species-first GTDB saliva; panels A-G)",
  "Fig05_sim2025_summary": "figures/source_panels/sim2025_summary.{png,pdf} (complete 2,025-sample simulation aggregate)",
  "Fig06_enzyme_ladder": "figures/source_panels/enzyme_sweep.{png,pdf}",
  "Fig07_sim_headtohead": "figures/source_panels/sim_headtohead.{png,pdf} (Strain2bScan/StrainScan/StrainGST/inStrain 225-sample simulation)",
@@ -16,12 +16,12 @@ SOURCES = {
  "Fig09_wms_toolcompare": "figures/source_panels/fig11_wms_toolcompare.{png,pdf}",
  "Fig10_paired_saliva_wms_reanalysis": "figures/source_panels/saliva_fig08.{png,pdf} (full-depth paired comparison)",
  "Fig11_monkey_spatial_cohort": "results/monkey_spatial_148/hpc_outputs/ + analysis scripts (generated figure)",
- "FigS1_mock_msa1002_titration": "figures/source_panels/mock_msa1002_titration.{png,pdf}",
- "FigS2_gate_calibration": "figures/source_panels/gate_calibration.{png,pdf}",
+ "FigS2_mock_msa1002_titration": "figures/source_panels/mock_msa1002_titration.{png,pdf}",
+ "FigS4_gate_calibration": "figures/source_panels/gate_calibration.{png,pdf}",
  "FigS3_tree_expansion": "figures/source_panels/figS_tree_expansion.{png,pdf}",
- "FigS4_instrain_derep": "figures/source_panels/figS_instrain_derep.{png,pdf}",
+ "FigS6_instrain_derep": "figures/source_panels/figS_instrain_derep.{png,pdf}",
  "FigS5_species_expansion_strainscan": "figures/source_panels/species_expansion.{png,pdf}",
- "FigS6_reference_quality_containment": "figures/source_panels/containment_mechanism.{png,pdf} + refqual_figure.{png,pdf} (combined)",
+ "FigS1_reference_quality_containment": "figures/source_panels/containment_mechanism.{png,pdf} + refqual_figure.{png,pdf} (combined)",
 }
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 rows=[]

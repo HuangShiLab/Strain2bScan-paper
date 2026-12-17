@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-INPUT = Path("results/species_first_gtdb_20261130/results/saliva32_method1_cap20_bcgI.tsv")
+INPUT = Path("results/species_first_gtdb_20261130/results/saliva32_method1_cap20_corrected_bcgI.tsv")
 OUTDIR = Path("figures/source_panels")
 NUMBERED = Path("figures/numbered")
 
@@ -78,14 +78,18 @@ def permanova(distance, labels, seed=42, permutations=4999):
 
     total, within = sums(labels)
     between = total - within
-    f = (between / (len(groups) - 1)) / (within / (n - len(groups)))
+    between_df = len(groups) - 1
+    within_df = n - len(groups)
+    f = ((between / between_df) / (within / within_df)
+         if within_df and within else np.inf)
     r2 = between / total
     greater = 1
     for _ in range(permutations):
         trial = rng.permutation(labels)
         trial_total, trial_within = sums(trial)
         trial_between = trial_total - trial_within
-        trial_f = (trial_between / (len(groups) - 1)) / (trial_within / (n - len(groups)))
+        trial_f = ((trial_between / between_df) / (trial_within / within_df)
+                   if within_df and trial_within else np.inf)
         greater += trial_f >= f
     return r2, f, greater / (permutations + 1)
 
@@ -100,7 +104,7 @@ def loo(distance, labels):
 
 
 def subject(sample): return sample.split("-")[1]
-def timepoint(sample): return sample.split("-")[1]
+def timepoint(sample): return sample.split("-")[0]
 
 
 def main():
@@ -147,11 +151,11 @@ def main():
     for i, a in enumerate(samples):
         for b in samples[i + 1:]:
             common = set(calls[a]) & set(calls[b])
-            dominant = [calls[a][sp].get(max(calls[a][sp], key=calls[a][sp].get)) and
-                        calls[a][sp] and calls[b][sp] and
-                        max(calls[a][sp], key=calls[a][sp].get) ==
-                        max(calls[b][sp], key=calls[b][sp].get)
-                        for sp in common]
+            dominant = [
+                max(calls[a][sp], key=calls[a][sp].get) ==
+                max(calls[b][sp], key=calls[b][sp].get)
+                for sp in common
+            ]
             union_inter = []
             for sp in common:
                 union = cluster_sets[a][sp] | cluster_sets[b][sp]
@@ -166,15 +170,15 @@ def main():
         sorted(set(labels), key=lambda x: int(x)),
         ["#1f77b4", "#d62728", "#2ca02c", "#9467bd", "#ff7f0e", "#8c564b", "#e377c2", "#17becf"])}
 
-    plt.rcParams.update({"font.size": 14, "axes.titlesize": 16,
-                         "axes.labelsize": 15, "legend.fontsize": 12})
-    fig, axes = plt.subplots(2, 4, figsize=(34, 16))
+    plt.rcParams.update({"font.size": 15, "axes.titlesize": 15,
+                         "axes.labelsize": 14.5, "legend.fontsize": 11})
+    fig, axes = plt.subplots(2, 4, figsize=(17.5, 8.75))
     ax = axes[0, 0]
     for label in np.unique(labels):
         ix = labels == label
         ax.scatter(species_coords[ix, 0], species_coords[ix, 1], s=95,
                    color=subject_colors[label], label=f"Subject {label}")
-    ax.set_title(f"A Species-level PCoA\nsubject R²={species_stats[0]:.3f}, p={species_stats[2]:.1e}")
+    ax.set_title(f"A Species PCoA (R²={species_stats[0]:.3f})")
     ax.set_xlabel(f"PCo1 ({species_exp[0]*100:.0f}%)"); ax.set_ylabel(f"PCo2 ({species_exp[1]*100:.0f}%)")
     ax.legend(ncol=2, frameon=False, loc="best")
 
@@ -183,21 +187,23 @@ def main():
         ix = labels == label
         ax.scatter(strain_coords[ix, 0], strain_coords[ix, 1], s=95,
                    color=subject_colors[label], label=f"Subject {label}")
-    ax.set_title(f"B Strain-level PCoA\nsubject R²={strain_stats[0]:.3f}, p={strain_stats[2]:.1e}")
+    ax.set_title(f"B Strain PCoA (R²={strain_stats[0]:.3f})")
     ax.set_xlabel(f"PCo1 ({strain_exp[0]*100:.0f}%)"); ax.set_ylabel(f"PCo2 ({strain_exp[1]*100:.0f}%)")
 
     ax = axes[0, 2]
     names = [x[0].replace("_", " ") for x in per_species][::-1]
     vals = [x[1] for x in per_species][::-1]
     ax.barh(names, vals, color="#2878b5")
+    ax.tick_params(axis="y", labelsize=11.5)
     ax.axvline(strain_stats[0], linestyle="--", color="black")
-    ax.set_title(f"C Per-species individual signal (dashed strain R² = {strain_stats[0]:.3f})")
+    ax.set_title("C Per-species strain signal\n(dashed: whole-community R²)")
     ax.set_xlabel("strain-level subject PERMANOVA R²")
 
     ax = axes[0, 3]
     ax.boxplot([species_d[np.triu_indices(len(samples), 1)], strain_d[np.triu_indices(len(samples), 1)]],
                tick_labels=["Species", "Strain"], patch_artist=True)
-    ax.set_title("D Bray–Curtis distance distributions")
+    ax.tick_params(axis="x", labelsize=13)
+    ax.set_title("D Bray–Curtis distances")
     ax.set_ylabel("Bray–Curtis distance")
 
     ax = axes[1, 0]
@@ -208,33 +214,36 @@ def main():
         for b in samples[i + 1:]:
             ib = samples.index(b)
             (vals_within if subject(a) == subject(b) else vals_between).append(strain_d[ia, ib])
-    ax.boxplot([vals_within, vals_between], tick_labels=["Within subject", "Between subjects"], patch_artist=True)
-    ax.set_title("D1 Within- vs between-subject distance")
+    ax.boxplot([vals_within, vals_between], tick_labels=["Within subject", "Between subjects"],
+               patch_artist=True)
+    ax.tick_params(axis="x", labelsize=9.5)
+    ax.set_title("D1 Within vs between subject")
     ax.set_ylabel("Strain-profile Bray–Curtis distance")
 
     ax = axes[1, 1]
     accuracies = [loo(species_d, labels), loo(strain_d, labels)]
     bars = ax.bar(["Species", "Strain"], accuracies, color=["#9467bd", "#2878b5"])
     ax.axhline(.125, linestyle=":", color="black")
+    ax.text(-0.42, .132, "chance = 1/8", fontsize=13, va="bottom", color="black")
     for bar, acc in zip(bars, accuracies):
-        ax.text(bar.get_x() + bar.get_width()/2, acc + .02, f"{acc*100:.1f}%", ha="center", fontweight="bold")
-    ax.set_ylim(0, 1.08); ax.set_title("E Leave-one-timepoint-out host classification")
+        ax.text(bar.get_x() + bar.get_width()/2, acc + .02, f"{acc*100:.1f}%", ha="center", fontweight="bold", fontsize=13)
+    ax.set_ylim(0, 1.08); ax.set_title("E Leave-one-timepoint-out")
     ax.set_ylabel("Accuracy")
 
     ax = axes[1, 2]
-    ax.boxplot(groups.values(), tick_labels=["Same\nsubject", "Diff subject\nsame TP", "Diff subject\ndiff TPs"], patch_artist=True,
+    ax.boxplot(groups.values(), tick_labels=["Same\nsubject", "Diff subj\nsame TP", "Diff subj\ndiff TPs"], patch_artist=True,
                boxprops=dict(facecolor="#c6dbef"))
     ax.set_title("F Dominant-cluster sharing")
     ax.set_ylabel("Sharing rate")
 
     ax = axes[1, 3]
-    ax.boxplot(any_groups.values(), tick_labels=["Same\nsubject", "Diff subject\nsame TP", "Diff subject\ndiff TPs"], patch_artist=True,
+    ax.boxplot(any_groups.values(), tick_labels=["Same\nsubject", "Diff subj\nsame TP", "Diff subj\ndiff TPs"], patch_artist=True,
                boxprops=dict(facecolor="#fdd0a2"))
     ax.set_title("G Any-shared-cluster sharing")
     ax.set_ylabel("Sharing rate")
 
     fig.suptitle("Species-first GTDB r226 saliva strain profiles (8 subjects × 4 within-day timepoints)",
-                 fontsize=22, fontweight="bold")
+                 fontsize=17, fontweight="bold")
     fig.tight_layout(rect=[0, 0, 1, 0.96])
     OUTDIR.mkdir(parents=True, exist_ok=True); NUMBERED.mkdir(parents=True, exist_ok=True)
     for out in (OUTDIR / "saliva_fig07_species_first.png", NUMBERED / "Fig04_real_saliva_timecourse.png"):

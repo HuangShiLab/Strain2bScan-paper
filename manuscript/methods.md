@@ -75,7 +75,7 @@ comfortably clears the support floor on its own markers, the internal nodes do n
 
 Two things follow. At matched density the two sources are equivalent (16,008 markers → 45 versus
 18,991 → 40), which is the expected result if the tree mathematics is a property of the metric
-rather than of restriction enzymes. But the enzyme path has a ceiling; `all` is all sixteen
+rather than of restriction enzymes. However, the enzyme path has a ceiling; `all` is all sixteen
 enzymes and there is nothing above it; and that ceiling sits below the density at which the tree
 becomes descendable. The sketch has no ceiling, and reaches it at *S* = 30 for ~3.5× the database
 size (76 MB versus 22 MB for `all`, on 28 genomes). This is the mechanism behind the tree being
@@ -95,16 +95,16 @@ hierarchical clustering at 0.95 marker-set similarity (0.05 distance), matching 
 `hclsMap_95`. Single-linkage at threshold τ is exactly the connected components of the graph
 whose edges join genome pairs with Jaccard ≥ τ, computed with union-find. For panels of ≤96
 genomes we use exact all-pairs Jaccard on the tag sets; above that we estimate Jaccard from
-bottom-*k* MinHash [9] sketches (*k* = 2000) of each genome's markers, which reduces the pairwise
+bottom-*k* MinHash [11] sketches (*k* = 2000) of each genome's markers, which reduces the pairwise
 cost from O(n²·m) to O(n²·k) with *k* ≪ *m* and yields partitions identical to exact on real
-data (Results), without the multiple whole-genome alignments used by tools such as SibeliaZ [11]. Clusters are the finest reliable resolution unit: strains within one cluster
+data (Results), without the multiple whole-genome alignments used by tools such as SibeliaZ [12]. Clusters are the finest reliable resolution unit: strains within one cluster
 are too similar to separate from short reads.
 
 **Containment clustering for uneven-completeness panels (`--containment`).** Jaccard penalises
 incompleteness: an incomplete genome's markers are approximately a *subset* of a complete relative's,
 so |A∩B|/|A∪B| falls below τ and the two spuriously split. The optional `--containment` mode instead
 links on **max-containment**, |A∩B| / min(|A|,|B|), which stays ≈ 1 when one marker set is contained in
-the other; the containment estimator used by Mash-screen [12] and sourmash [10] for uneven-completeness genomes.
+the other; the containment estimator used by Mash-screen [13] and sourmash [10] for uneven-completeness genomes.
 It is exact for small panels; for large panels the intersection is estimated from the MinHash-sketch
 Jaccard and the exact set sizes (|A∩B| = J·(|A|+|B|)/(1+J)), then divided by min(|A|,|B|). Because
 max-containment ≥ Jaccard it merges at least as much, so it is opt-in (for reference sets of mixed
@@ -125,7 +125,7 @@ still being reachable from that cluster's reads.
 
 **Assembly-quality filtering.** Variable reference completeness biases Jaccard clustering
 toward spurious splits: an incomplete genome's marker set is approximately a subset of its
-complete twin's, so their Jaccard falls below 1 and they fail to cluster. Because CheckM [13] is
+complete twin's, so their Jaccard falls below 1 and they fail to cluster. Because CheckM [14] is
 not run in-line, two dependency-free proxies computed from data already at hand are used;
 contig count (`--max-contigs`), and single-copy tag count relative to the conspecific median
 (`--min-tag-fraction`, a completeness proxy). Genomes far below the median are always flagged;
@@ -144,7 +144,7 @@ coverage<sub>*j*</sub> = *D*<sub>*j*</sub> / *N*<sub>*j*</sub>
 depends on the estimated depth: *t* = 2 at or above 3 reads/tag, *t* = 1 below it. At high depth a
 genuine marker is essentially never observed exactly once, so *c* = 1 is dominated by sequencing
 error and is filtered, as in StrainScan. At low depth the reverse holds; under Poisson(λ) the
-share of *detected* markers seen exactly once is λ/(e<sup>λ</sup> − 1), 78 % at λ = 0.5; so a fixed
+share of *detected* markers seen exactly once is λ/(e<sup>λ</sup> − 1), 78% at λ = 0.5; so a fixed
 *c* ≥ 2 rule discards most of the signal precisely where signal is scarce. Sequencing errors
 generate essentially random tags, which almost never coincide with one specific cluster's panel,
 so admitting singletons there costs little specificity while the support floor still requires many
@@ -155,7 +155,7 @@ independent hits on that one panel.
 (`--min-coverage`). The support floor follows from the arithmetic of the marker space rather than
 being chosen round: support tracks *N* · (1 − e<sup>−λ</sup>), and on 2bRAD both factors are small;
 a discriminating panel is a few dozen tags (median 53 across a 419-cluster *C. acnes* panel), and a
-strain at 5 % of a sample sequenced to ~5× per tag sits at λ ≈ 0.27, where only ~24 % of any panel
+strain at 5% of a sample sequenced to ~5× per tag sits at λ ≈ 0.27, where only ~24% of any panel
 is observable, giving ~8 expected observations.
 
 **Depth–breadth consistency.** A cluster is rejected when
@@ -173,7 +173,7 @@ synthetically, genuine clusters scored 0.949–1.018 across 0.3×–20× and sha
 0.200/0.300/0.495/0.691/0.897 at *f* = 0.2/0.3/0.5/0.7/0.9.
 
 **Abundance.** Each called cluster's depth is the **zero-inclusive** mean count over its whole
-discriminating panel, with the top 1 % of non-zero observations winsorized to the 99th percentile:
+discriminating panel, with the top 1% of non-zero observations winsorized to the 99th percentile:
 
 &nbsp;&nbsp;&nbsp;&nbsp; depth<sub>*j*</sub> = (1/*N*<sub>*j*</sub>) Σ<sub>*m* ∈ *U*<sub>*j*</sub></sub> min(*c*<sub>*m*</sub>, κ<sub>*j*</sub>)
 
@@ -231,9 +231,9 @@ subset observed in the sample at count ≥ 2. The gate is
 where λ<sub>*s*</sub> is the species' estimated per-tag depth, taken as the zero-inclusive mean
 count over its species-specific markers; a quantity that does not presuppose the species passed
 any gate, so the rule is not circular. Scaling by *r* is what keeps a fixed 200-marker bar from
-being **unreachable by construction** in a low-input or high-host sample: at 0.05× depth only ~5 %
+being **unreachable by construction** in a low-input or high-host sample: at 0.05× depth only ~5%
 of any panel is observable, so an unscaled floor files a genuinely present species as absent
-however clean the data is. The scaling is clamped at 25 % of the configured floor because an
+however clean the data are. The scaling is clamped at 25% of the configured floor because an
 unbounded version is self-cancelling; the observed count is itself proportional to *r*, so
 *present* ≥ *G*·*r* reduces to *total* ≥ *G* at every depth, leaving *d* as the only real
 threshold.
@@ -250,13 +250,8 @@ digest of the reads, so the gate needs no external abundance input; for open-wor
 species presence call can instead be taken from an upstream Fast2bRAD-M step whose species
 database is far broader than the strain panel.
 
-**Gate calibration.** On the 55-species panel across normal and low (median 0.62×) depth, the
-default floor gives species precision 1.0 at both depths, with leakage species correctly held in
-the middle tier; at this panel the breadth term only trades recall, so *f* = 0 is optimal and is
-the shipped default. The breadth term is scale insurance: when the floor is relaxed; or the panel
-grows large enough for a fixed floor to be outrun by leakage; a small *f* (≈0.02) restores
-precision to 1.0 at negligible recall cost, because it raises the bar in proportion to panel size,
-where large-panel leakage concentrates (Results; `docs/gate_calibration.md`).
+**Gate calibration.** Gate calibration on the 55-species panel across normal and low (median
+0.62×) depth, including the floor/breadth trade-off, is reported in Results (Fig S4).
 
 ## Cross-species restriction on quantification
 
@@ -268,8 +263,8 @@ oral communities; so this is a systematic abundance error rather than a rare acc
 
 Under `multi-profile`, detection and depth are therefore restricted to markers that are specific
 to their species **across the whole panel**, using the same species-degree index the Layer-1 gate
-is built from. On a two-congener mock the affected cluster's depth was overstated 3× (29.9×
-against a true 10×); with the restriction it is 10.2×. The proportion of markers excluded is
+is built from; the two-congener mock quantifying this effect is reported in Results. The
+proportion of markers excluded is
 reported per run, and `--no-cross-species-filter` disables it for comparison. Single-species
 `profile` carries no such information and cannot apply it; a database on its own knows nothing
 about the rest of the panel.
@@ -282,37 +277,18 @@ architectural choice can be tested rather than asserted. Neither is default, on 
 **Layer-1; Cluster Search Tree (`--layer1 cst`).** A strictly binary hierarchy is built above the
 clusters; each node stores the markers core to its subtree and absent from every genome outside it.
 The descent prunes a whole subtree on one test and, at a leaf, pools the markers of every ancestor
-whose sibling branch was never entered; which is what lets a leaf with too few markers of its own
+whose sibling branch was never entered, which lets a leaf with too few markers of its own
 be called at all. `--layer1` defaults to **`auto`**, which reads off the database whether a tree can
 help *here*: descend only if some cluster falls below the support floor (the only case pooling can
-change an outcome) **and** some internal node carries enough markers to pool. On a dense
-conspecific panel the second condition fails; of 542 internal nodes on 543 *C. acnes* genomes, 373
-carry zero group-specific markers, because clustering at τ has already merged anything similar
-enough for a clade to have a distinct core. Whether a tree helps is a property of the panel, not of
-the software, so the decision is made per database and printed with the counts behind it.
+change an outcome) **and** some internal node carries enough markers to pool. Whether a tree helps
+is a property of the panel, not of the software, so the decision is made per database and printed
+with the counts behind it; on the dense *C. acnes* panel this default disables the tree (Results).
 
 **Layer-2; joint non-negative ElasticNet (`--layer2 enet`).** A design matrix over the *shared*
 markers, which the unique-only estimator discards, fitted jointly across co-present clusters. It
 can in principle resolve a cluster whose tag set is contained in a relative's; one with no unique
-markers at all, invisible to the flat path. Measured on identical detections it is worse:
-Bray–Curtis 0.035 → 0.127 and mean absolute relative error 0.183 → 0.794. The cause is structural
-collinearity rather than tuning; each cluster carries ~33 100 markers of which only 29–115 are
-unique, so design columns are ~99.7 % identical and the shared rows constrain the *sum* of two
-near-identical clusters while saying almost nothing about the split. Penalising makes it
-monotonically worse (Bray–Curtis 0.127 / 0.145 / 0.223 / 0.330 / 0.360 at α = 0 / 0.001 / 0.01 /
-0.1 / 1.0).
-
-These are results about the marker space, not about the implementation: both mechanisms assume a
-dense k-mer set, and their preconditions do not hold on a ~1–2 % genomic subsample. The few unique
-markers carry the split directly; the many shared ones do not.
-
-The sketch marker source lets that claim be tested rather than argued, by sweeping density with
-the panel, the clustering and both layers held fixed. It holds for Layer-1: internal-node marker
-counts rise monotonically with density and the tree crosses from unusable to usable between
-sketch scales 100 and 30 (median 40 → 134 group-specific markers), a density the enzyme path
-cannot reach at all. The Layer-2 result was not re-measured at higher density and no claim is
-made about it here; the collinearity that defeats the ElasticNet is a property of how much of
-each cluster's marker set is *shared*, which denser sampling need not change.
+markers at all, invisible to the flat path. Its measured accuracy cost on identical detections,
+and the structural collinearity that causes it, are reported in Results.
 
 ## Implementation
 
@@ -341,7 +317,7 @@ which is what makes multi-GB samples tractable.
 
 ### Overview
 
-All simulated reads were generated with ART [14] using `art_illumina -p -l 250 -m 600 -s 150`; this
+All simulated reads were generated with ART [15] using `art_illumina -p -l 250 -m 600 -s 150`; this
 250 bp paired-end configuration includes the ART Illumina quality-error model and was used for every
 primary simulation. Reference panels were restricted to complete or near-complete genomes unless stated
 otherwise. Detection metrics use cluster-set precision, recall and F1 in each tool's own reference or
@@ -352,10 +328,10 @@ resident set size.
 ### 2bRAD versus 16S reference panels
 
 For the 15-species motivation analysis, ~50 genomes per species were obtained from NCBI through ENA and
-restricted to CheckM [13] completeness ≥ 97%, contamination ≤ 5% and assembly level Complete
+restricted to CheckM [14] completeness ≥ 97%, contamination ≤ 5% and assembly level Complete
 Genome/Chromosome. Whole-genome distance used bottom-3000 canonical 21-mer MinHash; 2bRAD distance used
-BcgI tags built by Strain2bScan; 16S distance used the longest barrnap [15] gene, HMMER [16] alignment
-and 21-mer Jaccard. Mash [9] distances were converted with
+BcgI tags built by Strain2bScan; 16S distance used the longest barrnap [16] gene, HMMER [17] alignment
+and 21-mer Jaccard. Mash [11] distances were converted with
 D(J) = −ln(2J/(1+J)), and per-species Spearman correlations against whole-genome distance used 95% CIs
 from 500 genome subsamples.
 
@@ -367,20 +343,20 @@ genomes per species (164 genomes), including the ATCC strain and up to five high
 decoys per species; genomes were clustered at 0.95 similarity with `--containment`. Native BcgI used the
 BcgI tree; shotgun used the all-enzyme tree. Strain2bScan used default gates (`--min-support 8`,
 `--min-coverage 0.1`, `--min-abundance 0`, `--min-consistency 0.5`). Shotgun StrainScan 1.0.14 [1] used
-per-species databases in a `linux/amd64` container. inStrain 1.9.1 [8] used Bowtie2 [18] alignments,
-sorted BAM files and skani [17]-dereplicated references at 98% ANI. Genome-level calls required breadth
+per-species databases in a `linux/amd64` container. inStrain 1.9.1 [9] used Bowtie2 [18] alignments,
+sorted BAM files and skani [19]-dereplicated references at 98% ANI. Genome-level calls required breadth
 ≥ 0.5 and reference popANI ≥ 0.99999; abundance was normalized and detection thresholded at 10⁻⁴.
-Supplementary Fig S4 shows the non-dereplicated control. Mock species-to-ATCC-strain mappings are in
-Supplementary Table S12.
+Supplementary Fig S6 shows the non-dereplicated control. Mock species-to-ATCC-strain mappings are in
+Supplementary Table S1.
 
 ### Real saliva time-course
 
 Native BcgI 2bRAD and paired whole-metagenome shotgun (WMS) saliva from PRJNA1131785 comprised eight subjects and four
-within-day timepoints. Libraries were profiled against a 19-species oral-commensal panel (up to 25
-genomes/species) with species gates of 20 panel-specific markers and two detected species markers and call
+within-day timepoints. Libraries were profiled against the original oral panel (19 oral-commensal
+species, up to 25 genomes/species; henceforth the original oral panel) with species gates of 20 panel-specific markers and two detected species markers and call
 gates of two supporting markers and 0.01 coverage. Strain- and species-level cross-species matrices used
 `sample_fraction`; within-species analyses used within-species relative abundance. Bray–Curtis
-dissimilarities were tested by PERMANOVA with 4,999 label permutations (seed 42) [19]. Host assignment used
+dissimilarities were tested by PERMANOVA with 4,999 label permutations (seed 42) [20]. Host assignment used
 leave-one-timepoint-out 1-nearest-neighbour classification, and subject-aware cluster bootstrap with
 20,000 resamples provided uncertainty. Full-depth paired comparisons used all 32 WMS/native pairs.
 
@@ -388,7 +364,8 @@ leave-one-timepoint-out 1-nearest-neighbour classification, and subject-aware cl
 
 To test whether saliva host discrimination depended on reference breadth, we rebuilt BcgI
 panels matched to 79 species selected from the saliva species table using abundance >= 0.01%
-and prevalence >= 0.8. GTDB r226
+and prevalence >= 0.8 (the selected79 list). The GTDB-derived build is the GTDB selected79 panel and
+the HOMD-derived build the HOMD selected79 panel (Supplementary Table S5). GTDB r226
 provided 3,072 matched genomes across 198 species; HOMD/HROM provided 255 matched species
 clusters. Each GTDB/HOMD species was clustered at 0.95 Jaccard with BcgI tags, and the 32
 native saliva libraries were reprofiled with the same species and strain gates as above.
@@ -412,7 +389,9 @@ For primary real-sample GTDB analyses, species lists were defined before strain-
 from Fast2bRAD-M species abundances. A species entered the panel if its abundance reached 0.01% in at
 least 50% of samples and GTDB r226 supplied at least two genomes. GTDB letter-suffixed species groups
 were retained as separate species-level groups, and genomes were capped at 20 per group with balanced
-selection across groups. Native BcgI saliva analyses used this rule; the resulting saliva panel
+selection across groups. This species-first construction with the 20-genomes-per-species cap is the
+primary real-sample panel (henceforth the Method1 cap20 panel); Supplementary Table S2 records its
+composition for each dataset. Native BcgI saliva analyses used this rule; the resulting saliva panel
 contained 4,138 genomes across 301 multi-genome species DBs. The monkey hybrid panel used the 18
 prevalent species from the original study-MAG panel and combined 315 study MAGs with 164 GTDB r226
 representatives (up to 20 GTDB genomes per species). All hybrid genomes were clustered together with
@@ -426,7 +405,7 @@ single-species and multi-species simulations. Single-species samples contained 2
 from the same or different 0.95 clusters at per-strain depths of 0.5, 1, 3, 5 and 10×, with five replicates
 per cell (2,025 samples). Multi-species samples mixed approximately 18 species across three community depth
 gradients (60 samples). Truth tables recorded genome accession and 0.95-cluster assignment. Supplementary
-Table S13 enumerates the single-species design.
+Table S7 enumerates the single-species design.
 
 A GTDB r226 simulation sensitivity rerun selected up to 50 representative genomes per canonical species,
 balancing across GTDB letter-suffixed species groups; the 15-species panel contained 750 genomes. Reads
@@ -450,7 +429,7 @@ for each panel. Each sample was k-merized once and searched against every releva
 used StrainGST score ≥ 0.02. Accuracy was mapped through StrainGE's 0.90-reference clusters. Wall time
 summed sample k-merization and all species searches; peak RSS was the maximum across those stages.
 
-inStrain 1.11.0 [8] aligned reads to full species genome pools with Bowtie2 and scored genomeCoverage
+inStrain 1.11.0 [9] aligned reads to full species genome pools with Bowtie2 and scored genomeCoverage
 detections at coverage ≥ 0.1 and breadth ≥ 0.05 after mapping references to truth 0.95 clusters. Profiling
 runtime used the same matched simulation set.
 
@@ -468,7 +447,12 @@ same-container comparisons report median wall time and peak RSS by depth for the
 StrainGST reports 225 samples as the sum of sample k-merization and species searches. inStrain reports 225
 quick-profile runs from sorted BAM files; Bowtie2 alignment was not included in this stage. Database-build cost
 was summarized across the 15 species panels. Multi-species throughput used 55 real species panels and the
-projection described in Results.
+projection described in Results. Timings were measured on a 16-core arm64 Apple Silicon workstation
+(51 GB RAM); Strain2bScan ran natively on arm64 with `STRAIN2BSCAN_THREADS` at its default (all cores),
+whereas StrainScan, StrainGST and inStrain ran in `linux/amd64` containers under host emulation
+(Table 1). The database-build comparison is therefore a cross-platform engineering benchmark rather than a
+like-for-like algorithmic timing. Memory values are binary units throughout (1 MiB = 2²⁰ bytes;
+1 GiB = 2³⁰ bytes).
 
 ### Metrics and mock scoring
 
@@ -480,7 +464,7 @@ StrainGST uses its own 0.90-reference space. Metrics were therefore not pooled a
 
 ### Rhesus macaque GI spatial cohort
 
-The final real-cohort application reanalyzed the published rhesus macaque GI spatial cohort [23]. Briefly,
+The final real-cohort application reanalyzed the published rhesus macaque GI spatial cohort [8]. Briefly,
 Hou et al. sampled four *Macaca mulatta* (two 20-year-old and two 8-year-old animals) across five GI
 regions and paired luminal/mucosal compartments under institutional animal ethics approval. Luminal-content
 shotgun libraries used MagPure Soil DNA extraction, Vazyme ND617-02 library preparation and MGISEQ-T7
@@ -559,7 +543,7 @@ epidemiological cohorts. Reads were supplied directly to Strain2bScan as paired 
 273 for all three body sites. PRJNA1517970 analyses used three vaginal, three meconium and one negative
 extraction-control library.
 
-For cohort-specific compatibility testing, six PRJNA1191225 isolate read sets were assembled with SPAdes 4.3.0 [20]
+For cohort-specific compatibility testing, six PRJNA1191225 isolate read sets were assembled with SPAdes 4.3.0 [23]
 (`--isolate`, 8 threads). Three *E. coli* assemblies were clustered at 0.95 similarity into three
 resolvable units; one assembly each from *B. longum*, *B. breve* and *B. bifidum* was built as a
 single-genome species database. Panels used `--enzyme recommended`. All six isolate read sets were then

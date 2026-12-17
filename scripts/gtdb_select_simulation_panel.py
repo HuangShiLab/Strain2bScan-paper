@@ -119,7 +119,6 @@ def main() -> int:
                 row["fasta_path"], row["accession"]))
         candidate_total = sum(len(groups[group]) for group in group_order)
         selected: list[dict] = []
-        group_cycle = iter(range(10**9))
         # Round-robin over nonempty groups, taking each group's next-ranked
         # candidate. This avoids one abundant suffix occupying the full quota.
         while len(selected) < args.max_per_canonical_species:
@@ -133,8 +132,6 @@ def main() -> int:
                     progressed = True
             if not progressed:
                 break
-        del group_cycle
-
         stem = safe_stem(canonical)
         species_dir = outdir / "gtdb_simulation_genomes" / stem
         species_dir.mkdir(parents=True, exist_ok=True)

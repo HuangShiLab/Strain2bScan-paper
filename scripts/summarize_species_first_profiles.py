@@ -59,9 +59,15 @@ def main() -> int:
     samples = sorted(row["sample"] for row in manifest_rows)
     summary_rows = []
     per_sample_rows = []
+    grouped_profiles = {
+        label: {sample: [] for sample in samples}
+        for label, rows in profiles.items()
+    }
     for label, rows in profiles.items():
-        by_sample = {sample: [row for row in rows if row["sample"] == sample]
-                     for sample in samples}
+        for row in rows:
+            grouped_profiles[label].setdefault(row["sample"], []).append(row)
+    for label, rows in profiles.items():
+        by_sample = grouped_profiles[label]
         species_sets = {sample: {row["species"] for row in by_sample[sample]}
                         for sample in samples}
         elapsed, rss = parse_time(outdir / f"{args.dataset}_{label}_bcgI.time")
@@ -81,10 +87,10 @@ def main() -> int:
             "peak_rss_mib": rss,
         })
     # Method2 is a reduced-reference diagnostic, not a truth standard.
-    m1_sets = {sample: {row["species"] for row in profiles["method1_cap20"]
-                        if row["sample"] == sample} for sample in samples}
-    m2_sets = {sample: {row["species"] for row in profiles["method2_rep1"]
-                        if row["sample"] == sample} for sample in samples}
+    m1_sets = {sample: {row["species"] for row in grouped_profiles["method1_cap20"][sample]}
+               for sample in samples}
+    m2_sets = {sample: {row["species"] for row in grouped_profiles["method2_rep1"][sample]}
+               for sample in samples}
     for sample in samples:
         per_sample_rows.append({
             "sample": sample,

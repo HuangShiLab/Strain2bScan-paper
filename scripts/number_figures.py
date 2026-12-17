@@ -18,7 +18,7 @@ MAIN = {
     "01": ["overview"],
     "02": ["mash_2brad_vs_16s"],
     "03": ["fig06_native_2brad_mocks"],
-    "04": ["saliva_fig07"],
+    "04": ["saliva_fig07_species_first"],
     "05": ["sim2025_summary"],
     "06": ["enzyme_sweep"],
     "07": ["sim_headtohead"],
@@ -28,12 +28,12 @@ MAIN = {
 }
 
 SUPP = {
-    "S1": ["mock_msa1002_titration"],
-    "S2": ["gate_calibration"],
+    "S2": ["mock_msa1002_titration"],
+    "S4": ["gate_calibration"],
     "S3": ["figS_tree_expansion"],    # DB-expansion cost: 20- vs 28-species combined tree
-    "S4": ["figS_instrain_derep"],   # non-dereplicated vs dereplicated inStrain reference
+    "S6": ["figS_instrain_derep"],   # non-dereplicated vs dereplicated inStrain reference
     "S5": ["species_expansion"],     # exploratory StrainScan-curated-database comparison
-    "S6": ["containment_mechanism", "refqual_figure"], # reference-completeness / containment optimization
+    "S1": ["containment_mechanism", "refqual_figure"], # reference-completeness / containment optimization
 }
 
 # Human-readable output labels. By default the source stems are joined with '+';
@@ -47,9 +47,9 @@ LABELS = {
     "08": "computational_performance",
     "09": "wms_toolcompare",
     "10": "paired_saliva_wms_reanalysis",
-    "S6": "reference_quality_containment",
+    "S1": "reference_quality_containment",
     "S3": "tree_expansion",
-    "S4": "instrain_derep",
+    "S6": "instrain_derep",
     "S5": "species_expansion_strainscan",
 }
 
