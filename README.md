@@ -4,14 +4,14 @@ This repository contains the manuscript, final figures, current result tables, a
 scripts for **Strain2bScan**. The software source is in
 [HuangShiLab/Strain2bScan](https://github.com/HuangShiLab/Strain2bScan).
 
-The current snapshot is tagged `paper-2026-10-13-submission`.
+The current snapshot is tagged `results-simplified-2026-12-17`.
 
 ## Start here
 
 - `PAPER_OUTPUTS.md`: short map to the active manuscript, figures, evidence tables, and QA scripts.
 - `manuscript/full_manuscript.md`: assembled paper.
 - `manuscript/thesis_chapter.md`: extended thesis version.
-- `figures/numbered/`: final Figures 1–11 and Supplementary Figures S1–S5, with checksums.
+- `figures/numbered/`: final Figures 1–11 and Supplementary Figures S1–S6, with checksums.
 - `results/`: current evidence tables and frozen benchmark provenance.
 - `archive/README.md`: policy for superseded outputs and local bulk intermediates.
 
@@ -30,7 +30,7 @@ ad hoc runs.
 ## Data and code availability
 
 - Strain2bScan source: <https://github.com/HuangShiLab/Strain2bScan>.
-- This paper snapshot: <https://github.com/HuangShiLab/Strain2bScan-paper>, tag `paper-2026-10-13-submission`.
+- This paper snapshot: <https://github.com/HuangShiLab/Strain2bScan-paper>, tag `results-simplified-2026-12-17`.
 - Public reads: PRJNA1131785, PRJNA288562, PRJNA1517970, PRJNA1191223 and PRJNA1191225.
 - The 22 selected public-library accessions and SRA metadata are in
   `results/realworld_cohort_benchmark/public_run_manifest.tsv`.

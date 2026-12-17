@@ -1,6 +1,6 @@
 # Current paper output map
 
-This is the short index for the 2026-10-12 manuscript snapshot (`paper-2026-10-13-submission`).
+This is the short index for the current manuscript snapshot (`results-simplified-2026-12-17`).
 
 ## Manuscript
 

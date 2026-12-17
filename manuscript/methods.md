@@ -61,10 +61,9 @@ What it buys is **density**. An enzyme panel offers 1, 2, 4 or at most 16 discre
 sketch scale is continuous. This matters because the Cluster Search Tree's internal nodes are
 defined by intersection over a subtree minus the union of everything outside it, and are squeezed
 from both sides as a panel grows: a marker absent from any one member of the subtree is lost from
-the intersection, and the union to subtract only grows. The density-control measurements and
-density-control measurements are reported in Results. Separate hash-implementation checks are described below.
+the intersection, and the union to subtract only grows. The density-control measurements are reported in Results and Supplementary Table S22. Separate hash-implementation checks are described below.
 
-The sketch implementation was verified to behave as FracMinHash rule requires. Marker count tracked 1 / *S* to within sampling noise across three decades of scale (ratios 0.995–1.008 relative to the unsketched set on *E. coli* K-12). The FNV-1a hash produced no collisions on the 989,962 distinct canonical 31-mers of a 1 Mb window, against 0.027 expected for a uniform 64-bit hash. The apparent shortfall against genome length (4,523,995 markers from 4,641,622 windows) was entirely the single-copy filter removing the 30,274 multi-copy 31-mers, matching an independent count exactly.
+The sketch implementation was verified to behave as FracMinHash rule requires. Marker count tracked 1 / *S* to within sampling noise across three decades of scale (ratios 0.995–1.008 relative to the unsketched set on *E. coli* K-12). The FNV-1a hash produced no collisions on the 989,962 distinct canonical 31-mers of a 1 Mb window, against approximately 2.7 × 10⁻⁸ expected for a uniform 64-bit hash. The apparent shortfall against genome length (4,523,995 markers from 4,641,622 windows) was entirely the single-copy filter removing the 30,274 multi-copy 31-mers, matching an independent count exactly.
 
 ## Reference database construction
 

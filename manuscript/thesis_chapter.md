@@ -463,10 +463,9 @@ What it buys is **density**. An enzyme panel offers 1, 2, 4 or at most 16 discre
 sketch scale is continuous. This matters because the Cluster Search Tree's internal nodes are
 defined by intersection over a subtree minus the union of everything outside it, and are squeezed
 from both sides as a panel grows: a marker absent from any one member of the subtree is lost from
-the intersection, and the union to subtract only grows. The density-control measurements and
-density-control measurements are reported in Results. Separate hash-implementation checks are described below.
+the intersection, and the union to subtract only grows. The density-control measurements are reported in Results and Supplementary Table S22. Separate hash-implementation checks are described below.
 
-The sketch implementation was verified to behave as FracMinHash rule requires. Marker count tracked 1 / *S* to within sampling noise across three decades of scale (ratios 0.995–1.008 relative to the unsketched set on *E. coli* K-12). The FNV-1a hash produced no collisions on the 989,962 distinct canonical 31-mers of a 1 Mb window, against 0.027 expected for a uniform 64-bit hash. The apparent shortfall against genome length (4,523,995 markers from 4,641,622 windows) was entirely the single-copy filter removing the 30,274 multi-copy 31-mers, matching an independent count exactly.
+The sketch implementation was verified to behave as FracMinHash rule requires. Marker count tracked 1 / *S* to within sampling noise across three decades of scale (ratios 0.995–1.008 relative to the unsketched set on *E. coli* K-12). The FNV-1a hash produced no collisions on the 989,962 distinct canonical 31-mers of a 1 Mb window, against approximately 2.7 × 10⁻⁸ expected for a uniform 64-bit hash. The apparent shortfall against genome length (4,523,995 markers from 4,641,622 windows) was entirely the single-copy filter removing the 30,274 multi-copy 31-mers, matching an independent count exactly.
 
 ### Reference database construction
 
@@ -1130,7 +1129,7 @@ calls on the benchmark samples.
 
 **Figure 8. Computational performance across 225 simulations and 15 species.** The panels summarize median per-sample wall time and peak RSS across depth, database-build cost across the 15 species panels and multi-species throughput. Strain2bScan remained faster and lighter than StrainScan across matched per-depth runs. StrainGST included sample k-merization and species searches. inStrain points show BAM profiling only and exclude Bowtie2 alignment.
 
-**Figure 9. Shotgun DNA mocks separate tools under host contamination.** Four ATCC shotgun mocks were profiled with Strain2bScan, StrainScan and inStrain in their own call units. In MSA-1002 at 99% host, Strain2bScan retained F1 1.0 and Bray–Curtis dissimilarity 0.302, whereas StrainScan and inStrain had F1 0.095 and 0.333. These are descriptive tool-specific contrasts, not pooled estimates; the compact grid displays F1 and Bray–Curtis similarity, the two metrics quoted in Results.
+**Figure 9. Shotgun DNA mocks separate tools under host contamination.** Four ATCC shotgun mocks were profiled with Strain2bScan, StrainScan and inStrain in their own call units. In MSA-1002 at 99% host, Strain2bScan retained F1 1.0 and Bray–Curtis dissimilarity 0.302, whereas StrainScan and inStrain had F1 0.095 and 0.333. These are descriptive tool-specific contrasts, not pooled estimates; the compact grid displays F1 and Bray–Curtis similarity; the quoted dissimilarity 0.302 corresponds to similarity 0.698.
 
 **Figure 10. Full-depth paired saliva WMS reanalysis.** **(A)** Shared, WMS-only and native-2bRAD-only strain-cluster calls for all 32 gate-matched WMS/native pairs. **(B)** Within-modality partition of detected sample fraction: WMS-only calls represented 80.1% of WMS calls but only 14.8% of WMS-detected sample fraction; native-only calls represented 63.8% of native calls but 26.6% of native-detected sample fraction. **(C)** Full-depth WMS subject structure, shown by species and strain PERMANOVA R² and LOTO accuracy on a shared 0–1 scale; the two quantities are not directly comparable. **(D)** Within-species strain-level subject R² for the top ten full-depth WMS species.
 

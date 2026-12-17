@@ -239,7 +239,7 @@ def main():
     ax = axes[1, 3]
     ax.boxplot(any_groups.values(), tick_labels=["Same", "Diff.\nsame TP", "Diff.\ndiff TP"], patch_artist=True,
                boxprops=dict(facecolor="#fdd0a2"))
-    ax.set_title("H Any-shared-cluster sharing")
+    ax.set_title("H Any-shared sharing")
     ax.set_ylabel("Sharing rate")
 
     fig.suptitle("Species-first GTDB r226 saliva strain profiles (8 subjects × 4 within-day timepoints)",
