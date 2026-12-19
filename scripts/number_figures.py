@@ -9,6 +9,10 @@ regenerating any panel figure.
 import os, shutil
 from pathlib import Path
 from PIL import Image
+try:
+    import pymupdf
+except ImportError:
+    pymupdf = None
 
 PAPER = Path(__file__).resolve().parent.parent
 FIG = PAPER / "figures/source_panels"
@@ -28,7 +32,7 @@ MAIN = {
 }
 
 SUPP = {
-    "S1": ["containment_mechanism", "refqual_figure"], # reference-completeness / containment optimization
+    "S1": ["figS1_reference_quality_containment"], # vector combined reference-quality figure
     "S2": ["mock_msa1002_titration"],
     "S3": ["figS_tree_expansion"],    # DB-expansion cost: 20- vs 28-species combined tree
     "S4": ["gate_calibration"],
@@ -76,9 +80,26 @@ def montage(tag, sources):
     label = LABELS.get(tag, "+".join(sources))
     base = f"{OUT}/Fig{tag}_{label}"
     canvas.save(base + ".png", "PNG")
-    # PDF: keep the original vector PDF for single-panel figures; raster montage for multi-panel
-    if len(sources) == 1 and os.path.exists(f"{FIG}/{sources[0]}.pdf"):
-        shutil.copy(f"{FIG}/{sources[0]}.pdf", base + ".pdf")
+    # PDF: retain vector content for single panels and vector side-by-side montages.
+    pdfs = [f"{FIG}/{source}.pdf" for source in sources if os.path.exists(f"{FIG}/{source}.pdf")]
+    if len(sources) == 1 and pdfs:
+        shutil.copy(pdfs[0], base + ".pdf")
+    elif len(pdfs) == len(sources) and pymupdf is not None:
+        out = pymupdf.open()
+        pages = [pymupdf.open(path)[0] for path in pdfs]
+        width = sum(page.rect.width for page in pages)
+        height = max(page.rect.height for page in pages)
+        new_page = out.new_page(width=width, height=height)
+        x = 0.0
+        for page in pages:
+            scale = height / page.rect.height
+            target = pymupdf.Rect(x, 0, x + page.rect.width * scale, height)
+            new_page.show_pdf_page(target, page.parent, page.number)
+            x += target.width
+        out.save(base + ".pdf")
+        out.close()
+        for page in pages:
+            page.parent.close()
     else:
         canvas.save(base + ".pdf", "PDF", resolution=150)
     print(f"  Fig {tag}: {len(sources)} panel(s) -> {os.path.basename(base)}.png/.pdf")

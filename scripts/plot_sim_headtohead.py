@@ -30,25 +30,25 @@ def ge_by_depth(depth):
 dd = [float(d) for d in DEPTHS if d in bd]
 def col(metric, tool): return [float(bd[d][f"{tool}_{metric}"]) for d in DEPTHS if d in bd]
 
-fig = plt.figure(figsize=(14, 9), layout="constrained")
+fig = plt.figure(figsize=(7.2, 5.35), layout="constrained")
 gs = fig.add_gridspec(2, 3)
 
 def panel_tag(ax, tag):
-    ax.text(-0.14, 1.06, tag, transform=ax.transAxes, fontsize=14, fontweight="bold", va="top")
+    ax.text(-0.16, 1.06, tag, transform=ax.transAxes, fontsize=8, fontweight="bold", va="top")
 
 # ---- A-C: accuracy vs depth ----
 for j, (metric, title) in enumerate(zip(["precision", "recall", "f1"], ["Precision", "Recall", "F1"])):
     ax = fig.add_subplot(gs[0, j])
-    ax.plot(dd, col(metric, "s2b"), "o-", color=S2B, lw=2, ms=7, label="Strain2bScan")
-    ax.plot(dd, col(metric, "ss"), "s--", color=SS, lw=2, ms=7, label="StrainScan")
+    ax.plot(dd, col(metric, "s2b"), "o-", color=S2B, lw=1.2, ms=3.2, label="Strain2bScan")
+    ax.plot(dd, col(metric, "ss"), "s--", color=SS, lw=1.2, ms=3.2, label="StrainScan")
     gevals=[float(next(r for r in ge if r["depth"]==d)[metric]) for d in DEPTHS if any(x["depth"]==d for x in ge)]
-    ax.plot(dd, gevals, "^-.", color=SG, lw=2, ms=7, label="StrainGST (0.90 space)")
+    ax.plot(dd, gevals, "^-.", color=SG, lw=1.2, ms=3.2, label="StrainGST (0.90 space)")
     isvals=[float(next(r for r in isn if r["group"]==d)["median_"+metric]) for d in DEPTHS]
-    ax.plot(dd, isvals, "v:", color=ISN, lw=2, ms=7, label="inStrain (genome pool)")
+    ax.plot(dd, isvals, "v:", color=ISN, lw=1.2, ms=3.2, label="inStrain (genome pool)")
     ax.set_xscale("log"); ax.set_xticks(dd); ax.set_xticklabels([str(x) for x in dd])
     ax.set_xlabel("per-strain sequencing depth (×)"); ax.set_ylabel(f"median {title.lower()}")
-    ax.set_title(f"Single-species {title.lower()}"); ax.set_ylim(-0.03, 1.18); ax.grid(alpha=0.3)
-    if j == 0: ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2, frameon=False)
+    ax.set_title(f"Single-species {title.lower()}", fontsize=7); ax.set_ylim(-0.03, 1.12); ax.grid(alpha=0.25, linewidth=.45)
+
     panel_tag(ax, "ABC"[j])
 
 # ---- D: build time per species (log, sorted) ----
@@ -59,22 +59,22 @@ axd.barh(y - 0.2, [float(r["s2b_build_s"]) for r in bc], 0.4, color=S2B, label="
 axd.barh(y + 0.2, [float(r["ss_build_s"]) for r in bc], 0.4, color=SS, label="StrainScan")
 axd.barh(y + 0.6, [ge_build[r["species"]] for r in bc], 0.4, color=SG, label="StrainGST")
 axd.set_yticks(y)
-axd.set_yticklabels([r["species"].split("_")[0][0] + ". " + r["species"].split("_")[1] for r in bc], fontsize=7.5, style="italic")
+axd.set_yticklabels([r["species"].split("_")[0][0] + ". " + r["species"].split("_")[1] for r in bc], fontsize=5.5, style="italic")
 axd.set_xscale("log"); axd.set_xlabel("DB build time (s, log scale)")
-axd.set_title("Database build time / species"); axd.legend(fontsize=8, loc="lower right"); axd.grid(alpha=0.3, axis="x")
+axd.set_title("Database build time / species", fontsize=7); axd.grid(alpha=0.25, axis="x", linewidth=.45)
 axd.margins(y=0.02)
 panel_tag(axd, "D")
 
 # ---- E: same-env profile time vs depth (log) ----
 axe = fig.add_subplot(gs[1, 1])
 pdd = [float(r["depth"]) for r in pt]
-axe.plot(pdd, [float(r["s2b_emu_wall_s"]) for r in pt], "o-", color=S2B, lw=2, ms=7, label="Strain2bScan")
-axe.plot(pdd, [float(r["ss_wall_s"]) for r in pt], "s--", color=SS, lw=2, ms=7, label="StrainScan")
+axe.plot(pdd, [float(r["s2b_emu_wall_s"]) for r in pt], "o-", color=S2B, lw=1.2, ms=3.2, label="Strain2bScan")
+axe.plot(pdd, [float(r["ss_wall_s"]) for r in pt], "s--", color=SS, lw=1.2, ms=3.2, label="StrainScan")
 ge_single={float(r["depth"]):r for r in ge_rt if r["kind"]=="single"}
-axe.plot(pdd, [float(ge_single[float(d)]["total_wall_s"]) for d in pdd], "^-.", color=SG, lw=2, ms=7, label="StrainGST")
+axe.plot(pdd, [float(ge_single[float(d)]["total_wall_s"]) for d in pdd], "^-.", color=SG, lw=1.2, ms=3.2, label="StrainGST")
 axe.set_xscale("log"); axe.set_yscale("log"); axe.set_xticks(pdd); axe.set_xticklabels([str(x) for x in pdd])
 axe.set_xlabel("per-strain sequencing depth (×)"); axe.set_ylabel("profile time / sample (s, log)")
-axe.set_title("Profiling cost by depth"); axe.legend(fontsize=8, loc="upper left"); axe.grid(alpha=0.3)
+axe.set_title("Profiling cost by depth", fontsize=7); axe.grid(alpha=0.25, linewidth=.45)
 panel_tag(axe, "E")
 
 # ---- F: multi-species time / community sample (log bars) ----
@@ -85,12 +85,15 @@ axf.bar(x + w/2, [float(r["ss_total_wall_s"]) for r in mt], w, color=SS, label="
 axf.bar(x + 1.5*w, [ge_by_depth(r["depth"].replace("depth_","")) for r in mt], w, color=SG, label="StrainGST")
 axf.set_yscale("log"); axf.set_xticks(x); axf.set_xticklabels([r["depth"].replace("depth_", "") for r in mt])
 axf.set_xlabel("community depth"); axf.set_ylabel("time / community sample (s, log)")
-axf.set_title("Multi-species profiling time"); axf.legend(fontsize=7.0, loc="upper left"); axf.grid(alpha=0.3, axis="y")
+axf.set_title("Multi-species profiling time", fontsize=7); axf.grid(alpha=0.25, axis="y", linewidth=.45)
 for i, r in enumerate(mt):
     ratio = float(r["ss_total_wall_s"]) / float(r["s2b_wall_s"])
-    axf.annotate(f"{ratio:.0f}×", (i, float(r["ss_total_wall_s"]) * 0.52), ha="center", va="center", fontsize=8, color="#333")
+    axf.annotate(f"{ratio:.0f}×", (i, float(r["ss_total_wall_s"]) * 0.55), ha="center", va="center", fontsize=6, color="#333")
 panel_tag(axf, "F")
 
+handles, labels = ax.get_legend_handles_labels()
+fig.legend(handles, labels, loc="outside lower center", ncols=4, frameon=False, fontsize=6.2,
+           handlelength=1.2, columnspacing=.9)
 os.makedirs("figures", exist_ok=True)
 fig.savefig("figures/source_panels/sim_headtohead.png", dpi=150, bbox_inches="tight")
 fig.savefig("figures/source_panels/sim_headtohead.pdf", bbox_inches="tight")

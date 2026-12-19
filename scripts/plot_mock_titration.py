@@ -18,20 +18,18 @@ prec = [float(x["species_precision"]) for x in d]
 reads = [int(x["reads"]) for x in d]
 ndet = [int(x["n_detected"]) for x in d]
 
-fig, ax = plt.subplots(figsize=(7.2, 4.6))
-ax.plot(inp, prec, "-s", color="#2ca02c", lw=2, ms=8, label="species precision")
-ax.plot(inp, recall, "-o", color="#1f77b4", lw=2, ms=8, label="species recall (detected / 20)")
+plt.rcParams.update({"font.family":"sans-serif","font.sans-serif":["Arial","Helvetica","DejaVu Sans"],"pdf.fonttype":42,"font.size":7,"axes.titlesize":7,"axes.labelsize":7,"xtick.labelsize":7,"ytick.labelsize":7,"legend.fontsize":6,"axes.spines.top":False,"axes.spines.right":False,"axes.linewidth":.65})
+fig, ax = plt.subplots(figsize=(7.2, 3.5))
+ax.plot(inp, prec, "-s", color="#2ca02c", lw=1.1, ms=3.5, label="species precision")
+ax.plot(inp, recall, "-o", color="#1f77b4", lw=1.1, ms=3.5, label="species recall (detected / 20)")
 ax.set_xscale("log")
 ax.set_xlabel("input DNA (ng): low-biomass axis"); ax.set_ylabel("score")
 ax.set_ylim(0, 1.06); ax.set_xticks(inp); ax.set_xticklabels(["0.001", "0.01", "0.1", "1"])
-ax.set_title("Real ATCC MSA-1002 mock (native BcgI 2bRAD):\nprecision 1.0 throughout, full recall down to 0.1 ng", fontsize=11)
+ax.set_title("Real ATCC MSA-1002 mock (native BcgI 2bRAD)", fontsize=7)
 ax.grid(alpha=0.25, which="both")
-# annotate reads + detected count at each point
-for x, y, n, rd in zip(inp, recall, ndet, reads):
-    ax.annotate(f"{n}/20\n({rd/1000:.0f}k reads)", (x, y), textcoords="offset points",
-                xytext=(0, -28 if y > 0.5 else 10), ha="center", fontsize=7.5, color="#1f77b4")
 ax.axhspan(0.99, 1.06, color="#2ca02c", alpha=0.06)
-ax.legend(loc="lower right", fontsize=9)
+fig.tight_layout(rect=[0,0,1,.88])
+ax.legend(loc="upper center", bbox_to_anchor=(.5,-.28), ncols=2, frameon=False, fontsize=6)
 fig.tight_layout(); os.makedirs("figures", exist_ok=True)
 fig.savefig("figures/source_panels/mock_msa1002_titration.png", dpi=150)
 fig.savefig("figures/source_panels/mock_msa1002_titration.pdf")

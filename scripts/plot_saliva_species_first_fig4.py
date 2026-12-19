@@ -224,7 +224,7 @@ def main():
     accuracies = [loo(species_d, labels), loo(strain_d, labels)]
     bars = ax.bar(["Species", "Strain"], accuracies, color=["#9467bd", "#2878b5"])
     ax.axhline(.125, linestyle=":", color="black")
-    ax.text(-0.42, .132, "chance = 1/8", fontsize=13, va="bottom", color="black")
+    ax.text(0.5, 1.035, "dotted line: chance = 1/8", fontsize=10, va="bottom", ha="center", color="black")
     for bar, acc in zip(bars, accuracies):
         ax.text(bar.get_x() + bar.get_width()/2, acc + .02, f"{acc*100:.1f}%", ha="center", fontweight="bold", fontsize=13)
     ax.set_ylim(0, 1.08); ax.set_title("F Leave-one-timepoint-out")

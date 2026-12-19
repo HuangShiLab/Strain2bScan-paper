@@ -147,119 +147,146 @@ def main():
         elif ia["gi_region"] == ib["gi_region"]:
             contrasts["Same region, cross-compartment"].append((dom, any_share))
 
-    fig, axes = plt.subplots(3, 3, figsize=(17, 13.2), layout="constrained", gridspec_kw={"width_ratios": [1, 1.3, 1]})
-    plt.rcParams.update({"font.size": 15, "axes.titlesize": 16, "axes.labelsize": 15})
+    import matplotlib as mpl
+    mpl.rcParams.update({
+        "font.family": "sans-serif",
+        "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans", "sans-serif"],
+        "pdf.fonttype": 42, "svg.fonttype": "none", "font.size": 5,
+        "axes.titlesize": 5.5, "axes.labelsize": 5, "xtick.labelsize": 5,
+        "ytick.labelsize": 5, "legend.fontsize": 5,
+        "axes.spines.top": False, "axes.spines.right": False,
+        "axes.linewidth": .45, "xtick.major.width": .45,
+        "ytick.major.width": .45, "legend.frameon": False,
+    })
+    fig, axes = plt.subplots(3, 3, figsize=(7.2, 7.0), layout="constrained",
+                             gridspec_kw={"width_ratios": [1.15, 1.45, 1.15]})
+    BLUE, ORANGE, GREY = "#4C78A8", "#F28E2B", "#9A9A9A"
 
+    # A: cohort design, grouped by monkey with region labels.
     ax = axes[0, 0]
-    width = .27
-    comps = [("luminal", "Luminal", "#2878b5"), ("mucosal", "Mucosal", "#f5a623")]
-    xpos = np.arange(len(monkeys) * len(regions))
-    for j, (comp, label, color) in enumerate(comps):
-        vals = [sum(row["monkey_id"] == monkey and row["gi_region"] == region and row["compartment"] == comp for row in gi)
-                for monkey in monkeys for region in regions]
-        ax.bar(xpos + (j - .5) * width, vals, width, label=label, color=color)
-    ax.set_xticks(xpos)
-    ax.set_xticklabels([region for _ in monkeys for region in regions], fontsize=9)
-    for jj, monkey in enumerate(monkeys):
-        cx = 2 + jj * 5
-        ax.text(cx, -0.16, monkey, transform=ax.get_xaxis_transform(),
-                ha="center", va="top", fontsize=12.5, fontweight="bold")
+    width = .32
+    positions, luminal_counts, mucosal_counts, region_labels = [], [], [], []
+    for monkey_index, monkey in enumerate(monkeys):
+        for region_index, region in enumerate(regions):
+            positions.append(monkey_index * 6 + region_index)
+            luminal_counts.append(sum(row["monkey_id"] == monkey and row["gi_region"] == region and row["compartment"] == "luminal" for row in gi))
+            mucosal_counts.append(sum(row["monkey_id"] == monkey and row["gi_region"] == region and row["compartment"] == "mucosal" for row in gi))
+            region_labels.append(region)
+    positions = np.array(positions)
+    ax.bar(positions - width / 2, luminal_counts, width, color=BLUE, label="Luminal")
+    ax.bar(positions + width / 2, mucosal_counts, width, color=ORANGE, label="Mucosal")
+    ax.set_xticks(positions)
+    ax.set_xticklabels(region_labels, fontsize=5)
+    for monkey_index, monkey in enumerate(monkeys):
+        ax.text(monkey_index * 6 + 2, -.22, monkey, transform=ax.get_xaxis_transform(),
+                ha="center", va="top", fontsize=5, fontweight="bold")
     ax.set_ylabel("Libraries")
-    ax.legend(fontsize=10, handlelength=1.0, loc="upper center", bbox_to_anchor=(0.5, -0.42), ncols=2, framealpha=0.9)
-    ax.set_title("A Library counts", fontsize=14)
+    ax.set_ylim(0, 8.8)
+    ax.set_title("A Cohort design", loc="left", fontweight="bold")
+    ax.legend(loc="upper center", ncols=2, columnspacing=.7, handlelength=.9, fontsize=5)
 
+    # B: top-10 species prevalence.
     ax = axes[0, 1]
     species = sorted(set(prev["luminal"]) | set(prev["mucosal"]),
-                     key=lambda sp: -(prev["luminal"].get(sp, 0) + prev["mucosal"].get(sp, 0)))[:15][::-1]
-    left = [prev["luminal"].get(sp, 0) / totals["luminal"] for sp in species]
-    right = [prev["mucosal"].get(sp, 0) / totals["mucosal"] for sp in species]
+                     key=lambda sp: -(prev["luminal"].get(sp, 0) + prev["mucosal"].get(sp, 0)))[:10][::-1]
     ypos = np.arange(len(species))
-    ax.barh(ypos + .2, left, .4, label="Luminal", color="#2878b5")
-    ax.barh(ypos - .2, right, .4, label="Mucosal", color="#f5a623")
-    ax.set_yticks(ypos); ax.set_yticklabels([x.replace("_", " ") for x in species], fontsize=11.5)
-    ax.set_xlabel("Hybrid-panel strain-call prevalence"); ax.legend(fontsize=11, handlelength=1.0, loc="upper center", bbox_to_anchor=(0.5, -0.18), ncols=2, framealpha=0.9)
-    ax.set_title("B Species recovery (top 15/18)")
+    ax.barh(ypos + .19, [prev["luminal"].get(sp, 0) / totals["luminal"] for sp in species], .34, color=BLUE, label="Luminal")
+    ax.barh(ypos - .19, [prev["mucosal"].get(sp, 0) / totals["mucosal"] for sp in species], .34, color=ORANGE, label="Mucosal")
+    ax.set_yticks(ypos)
+    ax.set_yticklabels([sp.replace("_", " ") for sp in species], fontsize=5, style="italic")
+    ax.set_xlabel("Call prevalence")
+    ax.set_xlim(0, .60)
+    ax.set_title("B Species recovery", loc="left", fontweight="bold")
+    ax.legend(loc="lower right", ncols=2, columnspacing=.6, handlelength=.8, fontsize=5)
 
+    # C: LI-enriched clusters, dumbbell plot.
     ax = axes[0, 2]
-    top = [x for x in enrichment if x[5] < .05][:12]
-    labels_c = [pretty_cluster(x[0]) for x in top][::-1]
-    li_vals = [x[1] for x in top][::-1]; other_vals = [x[2] for x in top][::-1]
-    ypos = np.arange(len(labels_c))
-    ax.scatter(li_vals, ypos + .12, color="#2878b5", label="LI luminal", s=80)
-    ax.scatter(other_vals, ypos - .12, color="#f5a623", label="Other luminal", s=80)
-    for y, li_v, other_v in zip(ypos, li_vals, other_vals):
-        ax.plot([li_v, other_v], [y, y], color="#cccccc", zorder=0)
-    ax.set_yticks(ypos); ax.set_yticklabels(labels_c, fontsize=11.5)
-    ax.set_xlabel("Cluster prevalence"); ax.legend(fontsize=11, handlelength=1.0, loc="upper center", bbox_to_anchor=(0.5, -0.18), ncols=2, framealpha=0.9)
-    ax.set_title("C LI-enriched clusters")
+    top = [row for row in enrichment if row[5] < .05][:8][::-1]
+    ypos = np.arange(len(top))
+    ax.plot([row[2] for row in top], ypos, color=".82", lw=.5, zorder=1)
+    ax.scatter([row[1] for row in top], ypos, s=6, color=BLUE, label="LI luminal")
+    ax.scatter([row[2] for row in top], ypos, s=6, color=ORANGE, label="Other")
+    ax.set_yticks(ypos)
+    ax.set_yticklabels([pretty_cluster(row[0]) for row in top], fontsize=5)
+    ax.set_xlim(0, 1.05)
+    ax.set_xlabel("Cluster prevalence")
+    ax.set_title("C LI-enriched clusters", loc="left", fontweight="bold")
+    ax.legend(loc="upper center", bbox_to_anchor=(.5, -.30), ncols=2, handlelength=.8, fontsize=5)
 
+    # D: paired compartment Jaccard.
     ax = axes[1, 0]
-    ax.hist(paired_jaccards, bins=np.arange(0, 1.05, .1), color="#2878b5")
-    ax.set_xlabel("Paired mucosal–luminal Jaccard"); ax.set_ylabel("Matched site pairs")
-    ax.set_title(f"D Paired Jaccard (n={len(paired_jaccards)})")
+    ax.hist(paired_jaccards, bins=np.arange(0, 1.05, .10), color=BLUE, edgecolor="white", linewidth=.35)
+    ax.set_xlabel("Paired Jaccard")
+    ax.set_ylabel("Site pairs")
+    ax.set_title(f"D Paired Jaccard (n={len(paired_jaccards)})", loc="left", fontweight="bold")
 
+    # E: effect sizes for the significant LI enrichments.
     ax = axes[1, 1]
-    if enrichment:
-        sig = [x for x in enrichment if x[5] < .05]
-        labels_d = [pretty_cluster(x[0]) + f"  \u00b7 {int(round(x[1]*len(li_luminal)))}L/{int(round(x[2]*len(other_luminal)))}O" for x in sig[:12]][::-1]
-        qvals = [x[5] for x in sig[:12]][::-1]
-        effects = [x[3] for x in sig[:12]][::-1]
-        ax.barh(labels_d, effects, color="#2878b5")
-        ax.tick_params(axis="y", labelsize=11.5)
-        ax.set_xlabel("Prevalence difference (LI − other luminal)")
-        ax.set_title("E LI versus other luminal", fontsize=14)
+    sig = [row for row in enrichment if row[5] < .05][:8][::-1]
+    ypos = np.arange(len(sig))
+    ax.barh(ypos, [row[3] for row in sig], color=BLUE)
+    ax.set_yticks(ypos)
+    ax.set_yticklabels([pretty_cluster(row[0]) for row in sig], fontsize=5)
+    ax.set_xlabel("Prevalence difference")
+    ax.set_xlim(0, 1.08)
+    ax.set_title("E LI versus other luminal", loc="left", fontweight="bold")
 
+    # F: regional prevalence for the same clusters.
     ax = axes[1, 2]
-    labels_f = [pretty_cluster(x[0]) for x in top[:12]][::-1]
-    ypos = np.arange(len(labels_f))
-    ax.barh(ypos + .2, [x[1] for x in top[:12]][::-1], .4, color="#2878b5", label="LI luminal")
-    ax.barh(ypos - .2, [x[2] for x in top[:12]][::-1], .4, color="#f5a623", label="Other luminal")
-    ax.set_yticks(ypos); ax.set_yticklabels(labels_f, fontsize=11.5); ax.set_xlabel("Prevalence")
-    ax.legend(fontsize=11, handlelength=1.0, loc="upper center", bbox_to_anchor=(0.5, -0.20), ncols=2, framealpha=0.9)
-    ax.set_title("F Regional prevalence")
+    ypos = np.arange(len(top))
+    ax.barh(ypos + .19, [row[1] for row in top], .34, color=BLUE, label="LI")
+    ax.barh(ypos - .19, [row[2] for row in top], .34, color=ORANGE, label="Other")
+    ax.set_yticks(ypos)
+    ax.set_yticklabels([pretty_cluster(row[0]) for row in top], fontsize=5)
+    ax.set_xlabel("Cluster prevalence")
+    ax.set_xlim(0, 1.08)
+    ax.set_title("F Regional prevalence", loc="left", fontweight="bold")
+    ax.legend(loc="lower right", ncols=2, columnspacing=.6, handlelength=.8, fontsize=5)
 
+    # G: dominant-cluster sharing by contrast.
     ax = axes[2, 0]
     order = ["Within monkey", "Same region, cross-compartment", "Same age/site", "Old/young site", "Between regions"]
-    vals = [np.mean([x[0] for x in contrasts[k]]) if contrasts[k] else 0 for k in order]
-    ns = [len(contrasts[k]) for k in order]
-    ax.bar(order, vals, color="#2878b5")
-    ax.set_xticks(range(len(order))); ax.set_xticklabels(["Within monkey", "Cross-compartment", "Same age/site", "Old/young site", "Between regions"], rotation=30, ha="right", fontsize=11)
-    ax.set_ylabel("Mean dominant-cluster sharing")
-    ax.set_ylim(0, max(max(vals) * 1.4, 0.1))
-    for i, (v, n) in enumerate(zip(vals, ns)):
-        ax.text(i, v + .012, f"{v:.2f}\nn={n}", ha="center", va="bottom",
-                fontsize=10.5, linespacing=1.1)
-    ax.set_title("G Dominant-cluster sharing", loc="left")
+    vals = [np.mean([row[0] for row in contrasts[name]]) for name in order]
+    ns = [len(contrasts[name]) for name in order]
+    sharing_labels = [f"{label}\n{value:.2f} (n={count})" for label, value, count in zip(order, vals, ns)]
+    ypos = np.arange(len(order))[::-1]
+    ax.barh(ypos, vals, color=BLUE)
+    ax.set_yticks(ypos)
+    ax.set_yticklabels(sharing_labels, fontsize=5)
+    ax.set_xlim(0, .48)
+    ax.set_xlabel("Dominant-cluster sharing")
+    ax.set_title("G Sharing contrasts", loc="left", fontweight="bold")
 
+    # H: old/young corresponding sites.
     ax = axes[2, 1]
-    # Old/young corresponding sites: dominant vs any-shared, grouped bars.
-    labels_h = [f"{region} luminal" for region in regions] + [f"{region} mucosal" for region in regions]
-    dom_vals, any_vals = [], []
-    for key in [(r, "luminal") for r in regions] + [(r, "mucosal") for r in regions]:
-        vals_pair = old_young.get(key, [])
-        dom_vals.append(np.mean([x[0] for x in vals_pair]) if vals_pair else 0)
-        any_vals.append(np.mean([x[1] for x in vals_pair]) if vals_pair else 0)
+    labels_h = [(region, compartment) for region in regions for compartment in ("luminal", "mucosal")]
+    dom_vals = [np.mean([row[0] for row in old_young.get(key, [])]) if old_young.get(key, []) else 0 for key in labels_h]
+    any_vals = [np.mean([row[1] for row in old_young.get(key, [])]) if old_young.get(key, []) else 0 for key in labels_h]
     ypos = np.arange(len(labels_h))[::-1]
-    bar_h = .38
-    ax.barh(ypos + bar_h / 2, dom_vals, height=bar_h, color="#2878b5", label="Dominant")
-    ax.barh(ypos - bar_h / 2, any_vals, height=bar_h, color="#f5a623", label="Any shared")
-    ax.set_yticks(ypos); ax.set_yticklabels(labels_h, fontsize=11.5)
-    ax.set_xlim(0, 1); ax.set_xlabel("Mean sharing")
-    ax.legend(fontsize=11, loc="lower right", framealpha=0.9)
-    ax.set_title("H Old/young sites")
+    ax.barh(ypos + .18, dom_vals, .32, color=BLUE, label="Dominant")
+    ax.barh(ypos - .18, any_vals, .32, color=ORANGE, label="Any shared")
+    ax.set_yticks(ypos)
+    ax.set_yticklabels([f"{region} {comp}" for region, comp in labels_h], fontsize=5)
+    ax.set_xlim(0, .72)
+    ax.set_xlabel("Mean sharing")
+    ax.set_title("H Old/young sites", loc="left", fontweight="bold")
+    ax.legend(loc="lower right", ncols=2, columnspacing=.6, handlelength=.8, fontsize=5)
 
+    # I: recovery by monkey.
     ax = axes[2, 2]
-    positive_counts = Counter(sample_info[s]["monkey_id"] for s in positive)
-    ax.bar(monkeys, [positive_counts.get(m, 0) for m in monkeys], color="#2878b5")
+    positive_counts = Counter(sample_info[sample]["monkey_id"] for sample in positive)
     total_counts = Counter(row["monkey_id"] for row in gi)
-    for i, monkey in enumerate(monkeys):
-        ax.text(i, positive_counts.get(monkey, 0) + .35,
-                f"{positive_counts.get(monkey,0)}/{total_counts[monkey]}", ha="center", fontsize=10.5)
-    ax.set_ylim(0, max(positive_counts.get(m, 0) for m in monkeys) * 1.35)
-    ax.set_ylabel("Libraries with strain calls"); ax.set_title("I Monkey recovery", fontsize=14, loc="left")
-    ax.tick_params(axis="x", labelsize=12)
+    ax.bar(monkeys, [positive_counts.get(monkey, 0) for monkey in monkeys], color=BLUE)
+    for index, monkey in enumerate(monkeys):
+        ax.text(index, positive_counts.get(monkey, 0) + .45,
+                f"{positive_counts.get(monkey,0)}/{total_counts[monkey]}", ha="center", fontsize=5)
+    ax.set_ylim(0, 27)
+    ax.set_ylabel("Positive libraries")
+    ax.set_title("I Recovery by monkey", loc="left", fontweight="bold")
 
-    fig.suptitle("Rhesus macaque GI cohort: GTDB r226 + study-MAG hybrid panel (128 GI libraries)", fontsize=18, fontweight="bold")
+    fig.suptitle("Rhesus macaque GI cohort: hybrid GTDB r226 + study-MAG panel", fontsize=6.5,
+                 fontweight="bold")
+
     SOURCE.mkdir(parents=True, exist_ok=True); NUMBERED.mkdir(parents=True, exist_ok=True)
     for path in (SOURCE / "monkey_fig11_hybrid.png", NUMBERED / "Fig11_monkey_spatial_cohort.png"):
         fig.savefig(path, dpi=300)
