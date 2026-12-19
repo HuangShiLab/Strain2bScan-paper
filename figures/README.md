@@ -6,3 +6,8 @@
   scripts write here; `scripts/number_figures.py` writes the final set to `numbered/`.
 
 Superseded figures are in `../archive/legacy_figures/`.
+
+
+## Figure QA
+
+Primary PDFs are audited for rendered text collisions and PDF glyph floor with the local `nature-figure` tooling. Fig 5 and Fig 10 now pass with 0 collision findings; editable SVG companions are retained for the regenerated 183-mm figures.

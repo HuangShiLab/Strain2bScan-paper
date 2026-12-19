@@ -1,146 +1,171 @@
 #!/usr/bin/env python3
-"""Build the full-depth paired saliva comparison figure from the 32-pair rebuild."""
-from pathlib import Path
+"""Nature-style Fig 10: paired full-depth saliva WMS/2bRAD comparison at 183 mm."""
 import csv
+from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
+import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 
-PAPER = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "figures/source_panels/saliva_fig08"
+NUMBERED = ROOT / "figures/numbered"
+
+mpl.rcParams.update({
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans", "sans-serif"],
+    "pdf.fonttype": 42,
+    "svg.fonttype": "none",
+    "font.size": 7,
+    "axes.titlesize": 7,
+    "axes.labelsize": 7,
+    "xtick.labelsize": 7,
+    "ytick.labelsize": 7,
+    "legend.fontsize": 6.5,
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "axes.linewidth": 0.65,
+    "xtick.major.width": 0.65,
+    "ytick.major.width": 0.65,
+    "legend.frameon": False,
+})
 
 
 def read_tsv(path):
-    with (PAPER / path).open() as fh:
+    with (ROOT / path).open() as fh:
         return list(csv.DictReader(fh, delimiter="\t"))
 
 
-def main():
-    pairs = read_tsv("results/wms32_rebuild/per_sample_summary.tsv")
-    class_abundance = read_tsv("results/wms32_rebuild/call_class_abundance_summary.tsv")
-    if len(pairs) != 32:
-        raise SystemExit("expected the complete 32-pair full-depth rebuild")
+pairs = read_tsv("results/wms32_rebuild/per_sample_summary.tsv")
+if len(pairs) != 32:
+    raise SystemExit("expected the complete 32-pair full-depth rebuild")
 
-    def sort_key(row):
-        prefix, subject = row["sample"].split("-", 1)
-        return int(subject), int(prefix.removeprefix("S"))
-    pairs = sorted(pairs, key=sort_key)
-    labels = [row["sample"] for row in pairs]
-    shared = np.array([int(row["shared_calls"]) for row in pairs])
-    wms_only = np.array([int(row["wms_only_calls"]) for row in pairs])
-    native_only = np.array([int(row["native_only_calls"]) for row in pairs])
-    class_lookup = {(r["modality"], r["group"]): r for r in class_abundance}
-    abundance_specs = [
-        ("WMS", "WMS only", float(class_lookup[("WMS", "shared")]["fraction_of_modality_detected_abundance"]),
-         float(class_lookup[("WMS", "WMS_only")]["fraction_of_modality_detected_abundance"]),
-         int(class_lookup[("WMS", "shared")]["n_calls"]), int(class_lookup[("WMS", "WMS_only")]["n_calls"])),
-        ("Native 2bRAD", "Native only",
-         float(class_lookup[("native_2bRAD", "shared")]["fraction_of_modality_detected_abundance"]),
-         float(class_lookup[("native_2bRAD", "native_only")]["fraction_of_modality_detected_abundance"]),
-         int(class_lookup[("native_2bRAD", "shared")]["n_calls"]),
-         int(class_lookup[("native_2bRAD", "native_only")]["n_calls"])),
-    ]
+def sort_key(row):
+    prefix, subject = row["sample"].split("-", 1)
+    return int(subject), int(prefix.removeprefix("S"))
 
-    fig, axes = plt.subplots(2, 2, figsize=(14.5, 10.2), layout="constrained", gridspec_kw={"width_ratios": [2.1, 1]})
-    ax = axes[0,0]
-    x = np.arange(len(pairs))
-    ax.bar(x, shared, width=0.72, color="#2166AC", label="Shared")
-    ax.bar(x, wms_only, bottom=shared, width=0.72, color="#BDD7E7", label="WMS only")
-    ax.bar(x, native_only, bottom=shared + wms_only, width=0.72,
-           color="#F4A582", label="Native 2bRAD only")
-    ax.set_xticks(x)
-    ax.set_xticklabels(labels, rotation=90, fontsize=6.0)
-    ax.set_ylabel("strain-cluster calls")
-    ax.set_ylim(0, max(shared + wms_only + native_only) * 1.16)
-    ax.set_title("A  Gate-matched full-depth paired calls (n = 32)",
-                 loc="left", fontweight="bold")
-    ax.legend(frameon=False, fontsize=8, ncol=3, loc="upper center")
-    ax.grid(axis="y", color="0.90", linewidth=0.6)
-    ax.set_axisbelow(True)
+pairs = sorted(pairs, key=sort_key)
+labels = [row["sample"].replace("S", "S ").replace("-", "–") for row in pairs]
+shared = np.array([int(row["shared_calls"]) for row in pairs])
+wms_only = np.array([int(row["wms_only_calls"]) for row in pairs])
+native_only = np.array([int(row["native_only_calls"]) for row in pairs])
 
-    ax = axes[0,1]
-    y = np.arange(len(abundance_specs))
-    shared_pct = np.array([row[2] * 100 for row in abundance_specs])
-    unique_pct = np.array([row[3] * 100 for row in abundance_specs])
-    shared_calls = np.array([row[4] for row in abundance_specs])
-    unique_calls = np.array([row[5] for row in abundance_specs])
-    unique_names = [row[1] for row in abundance_specs]
-    ax.barh(y, shared_pct, height=0.52, color="#2166AC", label="Shared")
-    ax.barh(y, unique_pct, left=shared_pct, height=0.52, color="#F4A582",
-            label="Modality-only calls")
-    for i in range(len(abundance_specs)):
-        tot = shared_calls[i] + unique_calls[i]
-        call_share = 100 * unique_calls[i] / tot if tot else 0
-        ax.text(shared_pct[i] / 2, y[i], f"{shared_pct[i]:.1f}% of abundance\n{shared_calls[i]:,} calls ({100-call_share:.1f}% of calls)",
-                ha="center", va="center", color="white", fontsize=6.2)
-        ax.text(shared_pct[i] + unique_pct[i] / 2, y[i] - 0.42,
-                f"{unique_pct[i]:.1f}% of abundance\n{unique_calls[i]:,} calls ({call_share:.1f}% of calls)",
-                ha="center", va="center", color="black", fontsize=6.2,
-                bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor="0.7", alpha=0.95))
-    ax.set_yticks(y)
-    ax.set_yticklabels([row[0] for row in abundance_specs])
-    ax.set_ylim(-1.0, 1.6)
-    ax.invert_yaxis()
-    ax.set_xlim(0, 100)
-    ax.set_xticks([0, 25, 50, 75, 100])
-    ax.set_xticklabels(["0", "25", "50", "75", "100%"])
-    ax.set_xlabel("Percent of modality-detected abundance")
-    ax.set_title("B  Unique calls are abundance-poor",
-                 loc="left", fontweight="bold")
-    ax.legend(frameon=False, fontsize=7.6, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2)
+class_rows = read_tsv("results/wms32_rebuild/call_class_abundance_summary.tsv")
+lookup = {(row["modality"], row["group"]): row for row in class_rows}
+bars = []
+for modality, label in [
+    ("WMS", "WMS"),
+    ("native_2bRAD", "Native 2bRAD"),
+]:
+    shared_pct = float(lookup[(modality, "shared")]["fraction_of_modality_detected_abundance"]) * 100
+    unique_pct = float(lookup[(modality, "WMS_only" if modality == "WMS" else "native_only")]["fraction_of_modality_detected_abundance"]) * 100
+    shared_calls = int(lookup[(modality, "shared")]["n_calls"])
+    unique_calls = int(lookup[(modality, "WMS_only" if modality == "WMS" else "native_only")]["n_calls"])
+    bars.append((label, shared_pct, unique_pct, shared_calls, unique_calls))
 
-    # C. Native versus WMS subject structure
-    ax = axes[1, 0]
-    native_perm_all = list(csv.DictReader((PAPER / "results/saliva_permanova.tsv").open(), delimiter="\t"))
-    native_perm = {(r["factor"], r["level"]): float(r["R2"]) for r in native_perm_all if r["factor"] == "subject"}
-    native_loo = {(r["factor"], r["level"]): float(r["LOO_1NN_acc"]) for r in native_perm_all if r["factor"] == "subject"}
-    native_loo = {(r["factor"], r["level"]): float(r["LOO_1NN_acc"]) for r in native_perm_all if r["factor"] == "subject"}
-    wms_rows = list(csv.DictReader((PAPER / "results/wms32_rebuild/wms32_temporal_ml.tsv").open(), delimiter="\t"))
-    wms_perm = {(r["factor"], r["level"]): float(r["R2"]) for r in wms_rows if r["factor"] == "subject"}
-    wms_ml = {(r["factor"], r["level"]): float(r["LOO_1NN_acc"]) for r in wms_rows if r["factor"] == "subject"}  # used below as wms LOTO
-    labels_c = ["Species R²", "Strain R²", "Species LOTO", "Strain LOTO"]
-    native_vals = [native_perm[("subject", "species")], native_perm[("subject", "strain")],
-                   native_loo[("subject", "species")],
-                   native_loo[("subject", "strain")]]
-    wms_vals = [wms_perm[("subject", "species")], wms_perm[("subject", "strain")],
-                wms_ml[("subject", "species")], wms_ml[("subject", "strain")]]
-    x = np.arange(len(labels_c)); width = 0.34
-    ax.bar(x-width/2, native_vals, width, label="Native 2bRAD", color="#2166AC")
-    ax.bar(x+width/2, wms_vals, width, label="Full-depth WMS", color="#F4A582")
-    for xx, vals in ((x-width/2, native_vals), (x+width/2, wms_vals)):
-        for xv, v in zip(xx, vals):
-            ax.text(xv, v+.015, f"{v:.2f}", ha="center", fontsize=7.2)
-    ax.set_xticks(x); ax.set_xticklabels(labels_c, fontsize=8.0)
-    ax.set_ylim(0, 1.13); ax.set_ylabel("PERMANOVA R² / LOTO accuracy")
-    ax.set_title("C  Subject structure in native and WMS profiles", loc="left", fontweight="bold")
-    ax.legend(frameon=False, fontsize=8, ncol=2)
-    ax.grid(axis="y", color="0.90", lw=.6); ax.set_axisbelow(True)
+native_perm = read_tsv("results/saliva_permanova.tsv")
+native_map = {(row["factor"], row["level"]): row for row in native_perm if row["factor"] == "subject"}
+wms_perm = read_tsv("results/wms32_rebuild/wms32_temporal_ml.tsv")
+wms_map = {(row["factor"], row["level"]): row for row in wms_perm if row["factor"] == "subject"}
+categories = ["Species R²", "Strain R²", "Species LOTO", "Strain LOTO"]
+native_values = [
+    float(native_map[("subject", "species")]["R2"]),
+    float(native_map[("subject", "strain")]["R2"]),
+    float(native_map[("subject", "species")]["LOO_1NN_acc"]),
+    float(native_map[("subject", "strain")]["LOO_1NN_acc"]),
+]
+wms_values = [
+    float(wms_map[("subject", "species")]["R2"]),
+    float(wms_map[("subject", "strain")]["R2"]),
+    float(wms_map[("subject", "species")]["LOO_1NN_acc"]),
+    float(wms_map[("subject", "strain")]["LOO_1NN_acc"]),
+]
 
-    # D. Top WMS per-species strain signal
-    ax = axes[1, 1]
-    perspecies = read_tsv("results/wms32_rebuild/wms32_perspecies_subject.tsv")
-    perspecies = sorted(perspecies, key=lambda r: float(r["strain_R2_subject"]), reverse=True)[:10][::-1]
-    yy = np.arange(len(perspecies))
-    ax.barh(yy, [float(r["strain_R2_subject"]) for r in perspecies], color="#4C78A8")
-    ax.set_yticks(yy)
-    ax.set_yticklabels([r["species"].replace("_", " ") for r in perspecies], fontsize=7.0, style="italic")
-    for yyv, r in zip(yy, perspecies):
-        ax.text(float(r["strain_R2_subject"])+.012, yyv, f'{float(r["strain_R2_subject"]):.2f}',
-                va="center", fontsize=7.0)
-    ax.set_xlim(0, 1.05); ax.set_xlabel("within-species strain PERMANOVA R²")
-    ax.set_title("D  Top full-depth WMS species", loc="left", fontweight="bold")
-    ax.grid(axis="x", color="0.90", lw=.6); ax.set_axisbelow(True)
+perspecies = read_tsv("results/wms32_rebuild/wms32_perspecies_subject.tsv")
+perspecies = sorted(perspecies, key=lambda row: float(row["strain_R2_subject"]), reverse=True)[:10][::-1]
 
-    fig.suptitle("Full-depth paired saliva 2bRAD-M versus shotgun WMS: 8 subjects × 4 timepoints",
-                 x=0.012, ha="left", fontsize=16, fontweight="bold")
-    fig.text(0.012, 0.005,
-             "Same 19-species oral panel and gates; differences in depth, representation and host content prevent an accuracy interpretation.",
-             ha="left", fontsize=8.5, color="0.25")
-    out = PAPER / "figures/source_panels/saliva_fig08"
-    fig.savefig(out.with_suffix(".png"), dpi=180, bbox_inches="tight", facecolor="white")
-    fig.savefig(out.with_suffix(".pdf"), bbox_inches="tight", facecolor="white")
-    print(f"wrote {out}.png/.pdf; n={len(pairs)}")
+fig, axes = plt.subplots(2, 2, figsize=(7.2, 5.8), layout="constrained",
+                         gridspec_kw={"width_ratios": [1.85, 1.0], "height_ratios": [1.45, 1.0]})
+colors = {"Shared": "#4C78A8", "WMS only": "#A0CBE8", "Native 2bRAD only": "#F28E2B"}
 
-if __name__ == "__main__":
-    main()
+# A: gate-matched per-pair calls.
+ax = axes[0, 0]
+x = np.arange(len(pairs))
+ax.bar(x, shared, width=0.78, color=colors["Shared"], label="Shared")
+ax.bar(x, wms_only, bottom=shared, width=0.78, color=colors["WMS only"], label="WMS only")
+ax.bar(x, native_only, bottom=shared + wms_only, width=0.78,
+       color=colors["Native 2bRAD only"], label="Native 2bRAD only")
+ax.set_title("A Gate-matched paired calls", loc="left", fontweight="bold")
+ax.set_ylabel("Strain-cluster calls")
+ax.set_xticks(x)
+ax.set_xticklabels(labels, rotation=90, fontsize=6.0)
+ax.set_ylim(0, np.max(shared + wms_only + native_only) * 1.24)
+ax.grid(axis="y", color="0.90", linewidth=0.45)
+ax.set_axisbelow(True)
+ax.legend(loc="upper center", ncols=3, columnspacing=0.8, handlelength=1.0,
+          handletextpad=0.35, fontsize=6.0)
+
+# B: abundance partition; labels are outside the filled bars.
+ax = axes[0, 1]
+y = np.arange(len(bars))
+shared_pct = np.array([row[1] for row in bars])
+unique_pct = np.array([row[2] for row in bars])
+ax.barh(y, shared_pct, height=0.50, color="#4C78A8")
+ax.barh(y, unique_pct, left=shared_pct, height=0.50, color="#F28E2B")
+for row, yi in zip(bars, y):
+    ax.text(1.0, yi - 0.38, f"shared {row[1]:.1f}% ({row[3]:,} calls)", fontsize=6.0)
+    ax.text(1.0, yi + 0.20, f"unique {row[2]:.1f}% ({row[4]:,} calls)", fontsize=6.0)
+ax.set_yticks(y)
+ax.set_yticklabels([row[0] for row in bars])
+ax.set_ylim(-1.25, 1.55)
+ax.invert_yaxis()
+ax.set_xlim(0, 100)
+ax.set_xticks([0, 25, 50, 75, 100])
+ax.set_xticklabels(["0", "25", "50", "75", "100%"])
+ax.set_title("B Unique calls are abundance-poor", loc="left", fontweight="bold")
+ax.set_xlabel("Modality-detected abundance")
+
+# C: subject structure, separate R^2 and accuracy groups.
+ax = axes[1, 0]
+x = np.arange(len(categories))
+width = 0.34
+ax.bar(x - width / 2, native_values, width, color="#4C78A8", label="Native 2bRAD")
+ax.bar(x + width / 2, wms_values, width, color="#F28E2B", label="Full-depth WMS")
+for xi, value in zip(x - width / 2, native_values):
+    ax.text(xi, value + 0.045, f"{value:.2f}", ha="center", va="bottom", fontsize=6.0)
+for xi, value in zip(x + width / 2, wms_values):
+    ax.text(xi, value + 0.045, f"{value:.2f}", ha="center", va="bottom", fontsize=6.0)
+ax.set_title("C Subject structure", loc="left", fontweight="bold")
+ax.set_xticks(x)
+ax.set_xticklabels(categories)
+ax.set_ylabel("PERMANOVA R² / LOTO accuracy")
+ax.set_ylim(0, 1.14)
+ax.grid(axis="y", color="0.90", linewidth=0.45)
+ax.set_axisbelow(True)
+ax.legend(loc="upper left", ncols=2, columnspacing=0.8, handlelength=1.0,
+          handletextpad=0.35, fontsize=6.0)
+
+# D: top WMS species.
+ax = axes[1, 1]
+y = np.arange(len(perspecies))
+values = [float(row["strain_R2_subject"]) for row in perspecies]
+ax.barh(y, values, color="#4C78A8")
+ax.set_yticks(y)
+ax.set_yticklabels([row["species"].replace("_", " ") for row in perspecies], fontsize=6.0,
+                   style="italic")
+ax.set_xlim(0, 1.02)
+ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
+ax.set_title("D Top full-depth WMS species", loc="left", fontweight="bold")
+ax.set_xlabel("Within-species strain R²")
+ax.grid(axis="x", color="0.90", linewidth=0.45)
+ax.set_axisbelow(True)
+
+OUT.parent.mkdir(parents=True, exist_ok=True)
+NUMBERED.mkdir(parents=True, exist_ok=True)
+for path in (OUT.with_suffix(".png"), NUMBERED / "Fig10_paired_saliva_wms_reanalysis.png"):
+    fig.savefig(path, dpi=600)
+for path in (OUT.with_suffix(".pdf"), NUMBERED / "Fig10_paired_saliva_wms_reanalysis.pdf"):
+    fig.savefig(path)
+for path in (OUT.with_suffix(".svg"), NUMBERED / "Fig10_paired_saliva_wms_reanalysis.svg"):
+    fig.savefig(path)
+print(f"wrote 183-mm Fig 10 ({len(pairs)} pairs)")

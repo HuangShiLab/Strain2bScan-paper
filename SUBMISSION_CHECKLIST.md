@@ -18,7 +18,7 @@ Target journal: **Microbiome** (BMC; primary). Backup: **Nature Microbiology**, 
 - [x] Failure-aware and database-resolution benchmark sensitivity.
 - [x] Frozen artifact checksums and manuscript claim checks (`check_manuscript_claims.py` passes).
 - [x] Fig 11H any-shared panel regenerated from correct data; Fig 10B/C denominators and labels fixed.
-- [x] Fig 03/Fig 09 rendered on 7-inch PDF canvases with >=7 pt effective fonts; Fig 04/Fig 11 re-rendered near print scale.
+- [x] Fig 03/Fig 05/Fig 09/Fig 10 rendered at 183 mm with >=5 pt PDF text and nature-figure collision audits; Fig 04/Fig 11 remain dense but reviewable.
 - [x] Banned-vocabulary scan clean; em-dash usage within policy.
 - [x] Readable DOCX with embedded figures and tables.
 
