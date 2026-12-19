@@ -25,8 +25,9 @@ methods do not require the whole genome. They score samples on unique markers th
 a cluster of near-identical strains, and a 2bRAD tag set is exactly such a low-redundancy, taxonomically
 informative marker set, 50–100× smaller than the full k-mer set.
 
-We present **Strain2bScan** (Fig 1), which ports the StrainScan [[1]] resolution framework of within-species
-clustering, unique-marker scoring and abundance estimation onto 2bRAD tags in Rust. Its tag lengths and
+We present **Strain2bScan** (Fig 1), which applies within-species clustering, unique-marker scoring and
+abundance estimation to 2bRAD tags in Rust; these resolution principles were established for full-k-mer
+strain profilers such as StrainScan [[1]]. Its tag lengths and
 recognition patterns match Fast2bRAD-M / `2bRADExtraction.pl` [[7]] exactly, so the species and strain layers
 share one marker space. The implementation supports two entry points. Native BcgI 2bRAD experimental
 libraries enable strain-level analysis of low-biomass, high-host microbiomes. In-silico digestion of

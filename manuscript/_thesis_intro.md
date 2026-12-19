@@ -81,9 +81,10 @@ separate near-identical strains at realistic sequencing depths.
 
 ### Contribution of this chapter
 
-This chapter presents **Strain2bScan**, a tool that ports the two-layer StrainScan resolution framework ;
-within-species clustering into a search structure, followed by unique-marker detection and abundance
-estimation; onto 2bRAD tags, implemented in dependency-free Rust for speed and portability. Its tag
+This chapter presents **Strain2bScan**, a tool that applies two strain-resolution principles established
+for full-k-mer profilers [1]—within-species clustering into a search structure, followed by unique-marker
+detection and abundance estimation—to 2bRAD tags, implemented in dependency-free Rust for speed and
+portability. Its tag
 lengths and recognition patterns match Fast2bRAD-M / `2bRADExtraction.pl` exactly, so its markers are
 interoperable with the Fast2bRAD-M species layer and the two operate in one shared tag space. Uniquely,
 Strain2bScan accepts **two input modes**, one for each of the obstacles above:

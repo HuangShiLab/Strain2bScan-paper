@@ -114,9 +114,10 @@ separate near-identical strains at realistic sequencing depths.
 
 #### Contribution of this chapter
 
-This chapter presents **Strain2bScan**, a tool that ports the two-layer StrainScan resolution framework ;
-within-species clustering into a search structure, followed by unique-marker detection and abundance
-estimation; onto 2bRAD tags, implemented in dependency-free Rust for speed and portability. Its tag
+This chapter presents **Strain2bScan**, a tool that applies two strain-resolution principles established
+for full-k-mer profilers [1]—within-species clustering into a search structure, followed by unique-marker
+detection and abundance estimation—to 2bRAD tags, implemented in dependency-free Rust for speed and
+portability. Its tag
 lengths and recognition patterns match Fast2bRAD-M / `2bRADExtraction.pl` exactly, so its markers are
 interoperable with the Fast2bRAD-M species layer and the two operate in one shared tag space. Uniquely,
 Strain2bScan accepts **two input modes**, one for each of the obstacles above:
@@ -404,10 +405,10 @@ yield both community composition and strain-level detail.
 
 ### Overview
 
-Strain2bScan reimplements the two-layer StrainScan strategy [1]; cluster near-identical strains,
-then score samples on markers unique to a strain or cluster; but replaces the full k-mer set
-with **2bRAD tags**, and implemented in Rust for speed and parallelism. The
-pipeline is: (i) digest reference genomes and sample reads into 2bRAD-tag markers; (ii) build,
+Strain2bScan applies two strain-resolution principles established for full-k-mer profilers [1]:
+cluster near-identical strains, then score samples using markers unique to a strain or cluster.
+It implements these principles in the sparse **2bRAD-tag** space rather than over full k-mer sets,
+and uses Rust for speed and parallelism. The pipeline is: (i) digest reference genomes and sample reads into 2bRAD-tag markers; (ii) build,
 per species, a within-species cluster database annotated with unique markers; (iii) profile a
 sample by detecting present clusters from their unique markers and estimating their abundance;
 (iv) at the community level, digest each sample once and match it against every per-species
