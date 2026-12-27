@@ -34,12 +34,12 @@ Target journal: **Microbiome** (BMC; primary). Backup: **Nature Microbiology**, 
 
 ## Author action required before submission
 
-- [ ] Confirm the funder name for award 32572519 (not recorded in the repository).
-- [ ] Add ORCID identifiers if required by the target journal.
-- [ ] Confirm the funder name written into the Funding declaration (National Natural Science Foundation of China for award 32572519).
-- [ ] Add the first author's email address to the title block.
+- [x] Funder for award 32572519 confirmed by the author (2026-12-28): National Natural Science Foundation of China.
+- [x] ORCID iD added to the title block for the corresponding author (Shi Huang, 0000-0002-7529-2269; verified to resolve to Shi Huang via the ORCID public API). Yufeng Zhang has no ORCID on file; add only if the submission form requires one.
+- [x] Funding declaration already reads "National Natural Science Foundation of China (award 32572519)"; confirmed correct.
+- [x] First-author email added to the title block (Yufeng Zhang, yfz96@connect.hku.hk, author-supplied 2026-12-28).
 - [x] Suggested-reviewer line removed from the cover letter (the journal does not request them); add names only if the submission form asks.
-- [ ] Deposit the Zenodo package (manifest and checksums prepared in `results/monkey_spatial_148/`) and insert the DOI.
+- [x] Zenodo DOI: author confirmed (2026-12-28) that it is not needed before submission. The Availability statement already says the DOI will be assigned on acceptance; nothing to insert.
 - [ ] Confirm Microbiome figure/table formatting and reference style at submission (numbered citations already used).
 - [ ] Add any journal-specific competing-interest, ethics/data-use and acknowledgements statements.
 

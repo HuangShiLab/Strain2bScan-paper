@@ -62,3 +62,19 @@ Do not ask routine confirmation for these actions. Stop only for uncommitted
 work that is not backed up, shared-history rewrites, credential or signing
 changes, publication or external submission, irreversible deletion, or a
 material scientific/product direction change.
+
+## Persistent author and submission facts (author-confirmed 2026-12-28)
+
+Do not ask for these again; use them wherever a title block, declaration or
+submission form needs them.
+
+- First author: Yufeng Zhang, yfz96@connect.hku.hk (no ORCID on file).
+- Corresponding author: Shi Huang, shihuang@hku.hk, ORCID 0000-0002-7529-2269
+  (verified against the ORCID public API; the iD belongs to Shi Huang, not to
+  the first author).
+- Affiliations: (1) Faculty of Dentistry, The University of Hong Kong, Hong Kong
+  SAR, China; (2) The University of Hong Kong Shenzhen Institute of Research and
+  Innovation, China.
+- Funding: National Natural Science Foundation of China, award 32572519.
+- Zenodo DOI is not required before submission (the manuscript states the DOI is
+  assigned on acceptance).

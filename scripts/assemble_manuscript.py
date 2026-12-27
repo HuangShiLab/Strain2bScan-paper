@@ -77,10 +77,11 @@ CONCLUSIONS = (
 
 # ---------- full manuscript ----------
 TITLE_M = ("# Strain2bScan: strain-level 2bRAD-marker profiling of microbiomes\n\n"
-"Yufeng Zhang<sup>1,2</sup>, Shi Huang<sup>1,2,*</sup>\n\n"
+"Yufeng Zhang<sup>1,2</sup>, Shi Huang<sup>1,2,*</sup> "
+"(ORCID iD: [0000-0002-7529-2269](https://orcid.org/0000-0002-7529-2269))\n\n"
 "<sup>1</sup> Faculty of Dentistry, The University of Hong Kong, Hong Kong SAR, China;\n"
 "<sup>2</sup> The University of Hong Kong Shenzhen Institute of Research and Innovation, China.\n"
-"*Correspondence: Shi Huang, shihuang@hku.hk.\n\n"
+"*Correspondence: Shi Huang, shihuang@hku.hk. First author: Yufeng Zhang, yfz96@connect.hku.hk.\n\n"
 "---")
 full = "\n\n".join([
     TITLE_M,

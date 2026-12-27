@@ -1,10 +1,10 @@
 # Strain2bScan: strain-level 2bRAD-marker profiling of microbiomes
 
-Yufeng Zhang<sup>1,2</sup>, Shi Huang<sup>1,2,*</sup>
+Yufeng Zhang<sup>1,2</sup>, Shi Huang<sup>1,2,*</sup> (ORCID iD: [0000-0002-7529-2269](https://orcid.org/0000-0002-7529-2269))
 
 <sup>1</sup> Faculty of Dentistry, The University of Hong Kong, Hong Kong SAR, China;
 <sup>2</sup> The University of Hong Kong Shenzhen Institute of Research and Innovation, China.
-*Correspondence: Shi Huang, shihuang@hku.hk.
+*Correspondence: Shi Huang, shihuang@hku.hk. First author: Yufeng Zhang, yfz96@connect.hku.hk.
 
 ---
 
