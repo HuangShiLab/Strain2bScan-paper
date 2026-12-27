@@ -19,7 +19,7 @@ Target journal: **Microbiome** (BMC; primary). Backup: **Nature Microbiology**, 
 - [x] Newly surfaced results written into the text: 99.9% host boundary (F1 0.095), MSA-1005/MSA-1007 clean-mock deficits, *K. pneumoniae* F1 0.286 vs 0.889, StrainGST P/R 1.0 at all depths, 43.7% macaque no-call rate.
 - [x] Repeated-measures scope stated for the saliva (32 libraries / 8 subjects) and rhesus (128 libraries / 4 animals) PERMANOVA results; LI-enrichment confound with species biogeography stated.
 - [x] Cover letter drafted (`manuscript/cover_letter.md`).
-- [x] Tables 1–9 and Supplementary Tables S1–S22, all cited in citation order.
+- [x] Tables 1–9 and Supplementary Tables S1–S22, all cited in first-mention order (verified mechanically on the assembled manuscript in round 8). Round 8 found S20/S21 cited only in the Fig 5 legend and out of sequence; they are now cited in the Fig 5 Results paragraph and the supplementary tables were renumbered monotonically (old S20/S21 -> S8/S9; old S8–S19 -> S10–S21) with the table blocks reordered to match. Reference [10]/[11] swapped so Sahil 2026 precedes ZipStrain in first-appearance order.
 - [x] References renumbered by first appearance through the 2025–2026 literature; all 25 DOIs resolved through Crossref and matched to first author, year and title. Three wrong DOIs corrected in round 8 (Truong 2017 -> 10.1101/gr.216242.116; Wang 2012 2b-RAD -> 10.1038/nmeth.2023; Sun 2022 2bRAD-M -> 10.1186/s13059-021-02576-9); software URLs and both GitHub repositories return HTTP 200.
 - [x] Methods for current Strain2bScan, StrainScan, inStrain and StrainGST comparators.
 - [x] Gate-calibration and ported-layer results moved into Results; internal file paths removed.

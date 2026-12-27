@@ -22,11 +22,11 @@
 9. Luo RS, Kille B, Vaughan EE, Clark JR, Maresso AW, Nute MG, Treangen TJ. **Strainify: strain-level microbiome profiling for low-coverage short-read metagenomic datasets.**
    *bioRxiv* 2025; 2025.10.10.681738 (preprint).
    doi:10.1101/2025.10.10.681738.
-10. Ghadermazi P, Emerson JB, Olm MR. **ZipStrain enables rapid and precise strain-resolved metagenomics.**
-   *Genome Biology* 2026. doi:10.1186/s13059-026-04391-6.
-11. Sahil R, Jain M. **Benchmarking of reference-based tools for strain-level resolution of plant microbiome.**
+10. Sahil R, Jain M. **Benchmarking of reference-based tools for strain-level resolution of plant microbiome.**
    *Molecular Ecology Resources* 2026; 26(7):e70197.
    doi:10.1111/1755-0998.70197.
+11. Ghadermazi P, Emerson JB, Olm MR. **ZipStrain enables rapid and precise strain-resolved metagenomics.**
+   *Genome Biology* 2026. doi:10.1186/s13059-026-04391-6.
 12. Hou S, Jiang Y, Zhang D, Xu Z, Li Y, Liu X, Zhang H, Zhang J, Zhai Q, Zhang C, Wang X, Huang S.
     **A high-resolution spatial model of the primate gut microbiome defines niche-specific functions and
     host-adapted microbial metabolism.** *Gut Microbes* 2026; 18(1):2748153.

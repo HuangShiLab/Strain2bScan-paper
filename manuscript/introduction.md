@@ -36,8 +36,8 @@ another species is a search against a compact panel rather than a second pass ov
 
 Recent work has expanded the strain-profiling toolkit in complementary directions. ChronoStrain [8]
 models strain trajectories across longitudinal samples, Strainify [9] estimates abundances from short
-reads at low coverage, and a 2026 plant-microbiome benchmark [11] compares reference-based tools under
-co-present strain diversity. ZipStrain [10] takes a mapping-based route: reads are aligned to references,
+reads at low coverage, and a 2026 plant-microbiome benchmark [10] compares reference-based tools under
+co-present strain diversity. ZipStrain [11] takes a mapping-based route: reads are aligned to references,
 per-position nucleotide frequencies are stored in a compressed columnar profile, and pairwise population
 comparisons become fast enough for thousands of samples, with gene-level comparisons and identity-by-state
 analytics built on that representation. These approaches address important longitudinal, low-coverage and

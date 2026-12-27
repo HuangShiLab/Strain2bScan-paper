@@ -26,14 +26,14 @@ representatives into 150 strain clusters, recovered strain calls in 72/128 GI sa
 and 34/62 mucosal), and 114 of the 150 clusters were LI-enriched after Benjamini–Hochberg correction
 (Fig 11; Supplementary Table S2). A complementary analysis with the legacy MAG-only panel recovered calls
 in 113/128 GI samples and 56/66 luminal samples, and identified 89 LI-enriched and 13 luminal-enriched
-clusters under matched-position Bonferroni correction (Supplementary Table S15); those legacy cluster
+clusters under matched-position Bonferroni correction (Supplementary Table S17); those legacy cluster
 labels are not mapped into the hybrid cluster space and are reported separately. In shotgun/HUMAnN/bile-acid subsets, strain composition was associated with bile-acid classes,
 butyrate and propionate programs and N-acetyl-sugar degradation. These are cohort-level ecological
 associations rather than assignments of individual pathway genes to strains, but they show that
-reduced-representation strain calls can support spatial and metabolic hypotheses in real animal cohorts (Supplementary Tables S16 and S17).
+reduced-representation strain calls can support spatial and metabolic hypotheses in real animal cohorts (Supplementary Tables S18 and S19).
 Dominant-cluster sharing followed the same ecological logic: it was higher within monkeys between GI
 positions than between monkeys, and old/young sharing was higher for LI luminal than LI mucosal calls
-(Fig 11; Supplementary Tables S18 and S19). This cluster-sharing summary is a population-resolution ecological measure rather than
+(Fig 11; Supplementary Tables S20 and S21). This cluster-sharing summary is a population-resolution ecological measure rather than
 SNV/popANI-level transmission proof.
 
 In shotgun mode, the structural advantage is a change in search economics. A sample is digested once and the
@@ -78,7 +78,7 @@ completeness-aware gating and explicit absent-strain models are therefore the ne
 surveillance rather than optional engineering refinements.
 
 The relationship to mapping-based strain profilers is complementary rather than competitive. ZipStrain
-[10] aligns reads to references, stores per-position nucleotide frequencies in a compressed columnar
+[11] aligns reads to references, stores per-position nucleotide frequencies in a compressed columnar
 profile built on Polars, DuckDB and PyTorch, and uses that representation for population-scale pairwise
 comparison, gene-level comparisons and identity-by-state analytics; on one NVIDIA A100 it completed more
 than 300 million pairwise comparisons across 25,000 samples in approximately 16 hours for a single reference
@@ -88,7 +88,7 @@ for all-genomes comparison at 100 samples. Those numbers describe a different op
 the one benchmarked here. Strain2bScan never aligns reads: it searches a sparse marker space, so its cost
 scales with panel searches rather than with mapped positions, and it accepts native BcgI 2bRAD-M libraries,
 which mapping-based tools do not document as input. ZipStrain's accuracy analysis also found genome-wide,
-population-diversity-aware profiling superior to StrainPhlAn's marker-gene profiles [10], and that result
+population-diversity-aware profiling superior to StrainPhlAn's marker-gene profiles [11], and that result
 does not transfer to 2bRAD tags: type-IIB restriction sites are sampled across the whole genome rather than
 from a small set of conserved loci, and Fig 2 shows that tag distances track whole-genome strain distances.
 The failure mode that does transfer is the 16S rRNA gene collapse reported here. The 121–146× cohort-level
