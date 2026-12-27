@@ -310,11 +310,18 @@ The relationship to mapping-based strain profilers is complementary rather than 
 [10] aligns reads to references, stores per-position nucleotide frequencies in a compressed columnar
 profile built on Polars, DuckDB and PyTorch, and uses that representation for population-scale pairwise
 comparison, gene-level comparisons and identity-by-state analytics; on one NVIDIA A100 it completed more
-than 300 million pairwise comparisons across 25,000 samples in under 20 hours for a single reference genome,
-and its 500-fold speed-up is measured against inStrain. Those numbers describe a different operation from
+than 300 million pairwise comparisons across 25,000 samples in approximately 16 hours for a single reference
+genome. Its headline speed-up, summarized as over 500-fold, was measured against inStrain and spans a wide
+range by mode: 2.8-fold for standard single-genome comparison, 664-fold for the GPU matrix mode, and 10-fold
+for all-genomes comparison at 100 samples. Those numbers describe a different operation from
 the one benchmarked here. Strain2bScan never aligns reads: it searches a sparse marker space, so its cost
 scales with panel searches rather than with mapped positions, and it accepts native BcgI 2bRAD-M libraries,
-which mapping-based tools do not document as input. The 121–146× cohort-level projection reported here is a
+which mapping-based tools do not document as input. ZipStrain's accuracy analysis also found genome-wide,
+population-diversity-aware profiling superior to StrainPhlAn's marker-gene profiles [10], and that result
+does not transfer to 2bRAD tags: type-IIB restriction sites are sampled across the whole genome rather than
+from a small set of conserved loci, and Fig 2 shows that tag distances track whole-genome strain distances.
+The failure mode that does transfer is the 16S rRNA gene collapse reported here. The 121–146× cohort-level
+projection reported here is a
 per-species k-mer search comparison and should not be read against ZipStrain's pairwise-comparison
 throughput. What the two approaches do share is the underlying statistics of strain comparison, and two of
 ZipStrain's constructs transfer directly to marker space: the longest identical stretch between two strains
@@ -1309,7 +1316,7 @@ can also process after in-silico digestion.
 | 2bRAD-M / Fast2bRAD-M | No | Native BcgI 2bRAD reads | Mainly species | Same restriction-assay family; provides the species-level upstream context for Strain2bScan. |
 | sylph | No | Shotgun sketches | Mainly species and ANI | Context for rapid species-level profiling; not a strain-resolved benchmark here. |
 | StrainPhlAn | No | Shotgun marker genes | Strain types | Context for marker-gene strain profiling; not evaluated here. |
-| ZipStrain | No | Mapped shotgun reads; per-position nucleotide-frequency profiles | Genome-wide SNV resolution, gene-level comparisons, identity-by-state | Mapping-based population-comparison engine; 500-fold speed-up is measured against inStrain and its throughput figures describe pairwise comparison, not per-species marker search. Native BcgI 2bRAD input is not documented. Context only (Discussion). |
+| ZipStrain | No | Mapped shotgun reads; per-position nucleotide-frequency profiles | Genome-wide SNV resolution, gene-level comparisons, identity-by-state | Mapping-based population-comparison engine. Its headline speed-up (over 500-fold) is measured against inStrain and depends on mode: 2.8-fold for standard single-genome comparison, 664-fold for GPU matrix mode and 10-fold for all-genomes comparison at 100 samples. Its throughput figures describe pairwise comparison, not per-species marker search. Native BcgI 2bRAD input is not documented. Context only (Discussion). |
 **Table S1. ATCC strain identifiers represented in the four DNA mock communities.** Each row maps the species-level colour key used in mock figures to the ATCC strain/reference genome and its 0.95-cluster representative. For MSA-1003, only staggered taxonomic abundance was provided; sequence abundance is therefore not shown.
 
 | Mock | Species | ATCC strain/reference | Truth abundance | 0.95 cluster |
@@ -1718,13 +1725,13 @@ only pairs with at least one species detected in both samples.
    low-abundance strains in complex microbial communities.** *Genome Biology* 2022; 23:74.
    doi:10.1186/s13059-022-02630-0.
 3. Truong DT, Tett A, Pasolli E, Huttenhower C, Segata N. **Microbial strain-level population structure
-   and genetic diversity from metagenomes.** *Genome Research* 2017; 27(4):626–638. doi:10.1101/gr.215087.116.
+   and genetic diversity from metagenomes.** *Genome Research* 2017; 27(4):626–638. doi:10.1101/gr.216242.116.
 4. Shaw J, Yu YW. **Rapid species-level metagenome profiling and containment estimation with sylph.**
    *Nature Biotechnology* 2025; 43(8):1348–1359 (published online 2024). doi:10.1038/s41587-024-02412-y.
 5. Wang S, Meyer E, McKay JK, Matz MV. **2b-RAD: a simple and flexible method for genome-wide
-   genotyping.** *Nature Methods* 2012; 9(8):808–810. doi:10.1038/nmeth.2028.
+   genotyping.** *Nature Methods* 2012; 9(8):808–810. doi:10.1038/nmeth.2023.
 6. Sun Z, Huang S, Zhu P, *et al.* **Species-resolved sequencing of low-biomass or degraded microbiomes
-   using 2bRAD-M.** *Genome Biology* 2022; 23:36. doi:10.1186/s13059-022-02624-y.
+   using 2bRAD-M.** *Genome Biology* 2022; 23:36. doi:10.1186/s13059-021-02576-9.
 7. Huang S. **Fast2bRAD-M: high-performance Rust reimplementation of the 2bRAD-M microbiome profiling
     pipeline.** Software, https://github.com/HuangShiLab/Fast2bRAD-M.
 8. Kim Y, Acharya S, van Dijk LR, Alfonsetti D, Gromko Z, Azimzadeh PN, Dodson KW, Gerber GK, Hultgren SJ, Earl AM, Berger B, Gibson TE. **Longitudinal profiling of low-abundance strains in microbiomes with ChronoStrain.**

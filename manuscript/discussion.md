@@ -81,11 +81,18 @@ The relationship to mapping-based strain profilers is complementary rather than 
 [10] aligns reads to references, stores per-position nucleotide frequencies in a compressed columnar
 profile built on Polars, DuckDB and PyTorch, and uses that representation for population-scale pairwise
 comparison, gene-level comparisons and identity-by-state analytics; on one NVIDIA A100 it completed more
-than 300 million pairwise comparisons across 25,000 samples in under 20 hours for a single reference genome,
-and its 500-fold speed-up is measured against inStrain. Those numbers describe a different operation from
+than 300 million pairwise comparisons across 25,000 samples in approximately 16 hours for a single reference
+genome. Its headline speed-up, summarized as over 500-fold, was measured against inStrain and spans a wide
+range by mode: 2.8-fold for standard single-genome comparison, 664-fold for the GPU matrix mode, and 10-fold
+for all-genomes comparison at 100 samples. Those numbers describe a different operation from
 the one benchmarked here. Strain2bScan never aligns reads: it searches a sparse marker space, so its cost
 scales with panel searches rather than with mapped positions, and it accepts native BcgI 2bRAD-M libraries,
-which mapping-based tools do not document as input. The 121–146× cohort-level projection reported here is a
+which mapping-based tools do not document as input. ZipStrain's accuracy analysis also found genome-wide,
+population-diversity-aware profiling superior to StrainPhlAn's marker-gene profiles [10], and that result
+does not transfer to 2bRAD tags: type-IIB restriction sites are sampled across the whole genome rather than
+from a small set of conserved loci, and Fig 2 shows that tag distances track whole-genome strain distances.
+The failure mode that does transfer is the 16S rRNA gene collapse reported here. The 121–146× cohort-level
+projection reported here is a
 per-species k-mer search comparison and should not be read against ZipStrain's pairwise-comparison
 throughput. What the two approaches do share is the underlying statistics of strain comparison, and two of
 ZipStrain's constructs transfer directly to marker space: the longest identical stretch between two strains

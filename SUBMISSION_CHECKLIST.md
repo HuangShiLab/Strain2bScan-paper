@@ -5,6 +5,7 @@ Target journal: **Microbiome** (BMC; primary). Backup: **Nature Microbiology**, 
 ## Completed
 
 - [x] Figure QA round 7: exact 176 mm widths, >=6 pt text floor, coincident-series markers (Fig 7, Fig S3), missing legends added (Fig 10B, Fig S1), cryptic annotations replaced (Fig 9C "not run"), crossing leader lines removed (Fig 1C, Fig S4A), bar gaps restored (Fig S5, Fig S6), panel titles shortened to fit (Fig 4, Fig 11), captions updated for the truncated Fig 6 axis and the Fig S4 gate band.
+- [x] Figure QA round 8 (independent visual pass of all 17 rendered PDFs): Fig 7 column gutter widened and duplicated metric labels removed (panel D tick labels were crowding panel C); Fig 10D "chance" label lifted clear of the 1/8 line; every other figure confirmed clean at final size.
 
 - [x] Authors, affiliations, corresponding author and email.
 - [x] Funding award number (32572519; funder name to be confirmed by authors).
@@ -14,12 +15,12 @@ Target journal: **Microbiome** (BMC; primary). Backup: **Nature Microbiology**, 
 - [x] All 17 figures rebuilt at 176 mm double-column width (114 mm for the two single-column supplements) with the house palette; legend panel letters re-verified against the rendered panels (Fig 1 A–C, Fig 3 A–D, Fig 7 A–D, Fig 8 A–D, Fig 9 A–D, Fig 10 A–E, Fig 11 A–I).
 - [x] Figure collision audit: no text–text collisions in any of the 17 figures; remaining text–stroke flags are gridlines/legend-handle false positives confirmed by final-size visual review.
 - [x] BMC structure: structured abstract (Background/Results/Conclusions), 7 keywords, Background, Results, Discussion, Conclusions, Methods, Declarations (ethics, consent for publication, data availability, competing interests, funding, authors' contributions, acknowledgements).
-- [x] ZipStrain (Genome Biology 2026) positioned as a mapping-based complement; reference updated from preprint; Table 9 row and Discussion paragraph added.
+- [x] ZipStrain (Genome Biology 2026, doi:10.1186/s13059-026-04391-6, published 2026-12-21) positioned as a mapping-based complement; Genome Biology DOI verified through Crossref; Table 9 row and Discussion paragraph state the mode-specific inStrain benchmark (16x profiling, 2.8x/175x/664x single-genome standard/CPU/GPU, 10x all-genomes; 25,000 samples in ~16 h on one A100) rather than the headline "500x" alone, and the Discussion explains why the marker-gene accuracy critique does not transfer to genome-wide 2bRAD tags. No algorithm change made before submission (LIS/IBS/gene-level constructs are written as future work).
 - [x] Newly surfaced results written into the text: 99.9% host boundary (F1 0.095), MSA-1005/MSA-1007 clean-mock deficits, *K. pneumoniae* F1 0.286 vs 0.889, StrainGST P/R 1.0 at all depths, 43.7% macaque no-call rate.
 - [x] Repeated-measures scope stated for the saliva (32 libraries / 8 subjects) and rhesus (128 libraries / 4 animals) PERMANOVA results; LI-enrichment confound with species biogeography stated.
 - [x] Cover letter drafted (`manuscript/cover_letter.md`).
 - [x] Tables 1–9 and Supplementary Tables S1–S22, all cited in citation order.
-- [x] References renumbered by first appearance through the 2025–2026 literature; DOIs checked for Mash, sourmash and ART.
+- [x] References renumbered by first appearance through the 2025–2026 literature; all 25 DOIs resolved through Crossref and matched to first author, year and title. Three wrong DOIs corrected in round 8 (Truong 2017 -> 10.1101/gr.216242.116; Wang 2012 2b-RAD -> 10.1038/nmeth.2023; Sun 2022 2bRAD-M -> 10.1186/s13059-021-02576-9); software URLs and both GitHub repositories return HTTP 200.
 - [x] Methods for current Strain2bScan, StrainScan, inStrain and StrainGST comparators.
 - [x] Gate-calibration and ported-layer results moved into Results; internal file paths removed.
 - [x] Benchmark hardware/environment paragraph (16-core arm64 Apple Silicon, 51 GB RAM; emulation caveat).

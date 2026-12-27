@@ -132,7 +132,7 @@ def main():
         ax.annotate(f"{v:.2f}", (xi, v), textcoords="offset points", xytext=(0, 2),
                     ha="center", fontsize=6, color=ink)
     ax.axhline(1 / 8, color=grey, lw=0.6, ls=(0, (3, 2)), zorder=1)
-    ax.text(0.52, 1 / 8 + 0.012, "chance", fontsize=6, color=grey, ha="center",
+    ax.text(0.52, 1 / 8 + 0.025, "chance", fontsize=6, color=grey, ha="center",
             va="bottom")
     ax.set_xticks(x)
     ax.set_xticklabels(["Species", "Strain"])

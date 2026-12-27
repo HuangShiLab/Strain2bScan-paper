@@ -59,7 +59,7 @@ def main():
     ZO = {"Strain2bScan": 3.0, "StrainScan": 3.4, "StrainGST": 3.8, "inStrain": 4.2}
     fig = plt.figure(figsize=(fs.mm(176), fs.mm(118)))
     gs = fig.add_gridspec(2, 2, left=0.085, right=0.985, top=0.88, bottom=0.10,
-                          wspace=0.30, hspace=0.40)
+                          wspace=0.40, hspace=0.40)
 
     for idx, (letter, metric, title) in enumerate(
             (("A", 1, "Precision"), ("B", 2, "Recall"), ("C", 3, "F1"))):
@@ -74,7 +74,6 @@ def main():
         ax.set_xticklabels(["0.5", "1", "3", "5", "10"])
         ax.set_xlim(0.42, 11.8)
         ax.set_xlabel("Per-strain depth ($\\times$)")
-        ax.set_ylabel(title)
         ax.set_ylim(0, 1.08)
         ax.set_yticks([0, 0.25, 0.50, 0.75, 1.00])
         ax.set_title(title, loc="left", fontsize=7, color=ink, pad=3)
