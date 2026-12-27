@@ -73,7 +73,7 @@ def main():
 
     multi = rows("results/sim_headtohead_multi.tsv")
 
-    fig = plt.figure(figsize=(fs.mm(183), fs.mm(150)))
+    fig = plt.figure(figsize=(fs.mm(176), fs.mm(150)))
     gs = fig.add_gridspec(2, 2, left=0.085, right=0.985, top=0.95, bottom=0.105,
                           wspace=0.30, hspace=0.40)
 
@@ -99,7 +99,7 @@ def main():
     ax.set_title("Per-sample profiling time", loc="left", fontsize=7, color=ink, pad=3)
     fs.light_grid(ax, "both")
     fs.panel_label(ax, "A")
-    ax.legend(fontsize=5.0, loc="lower right", handlelength=1.4, labelspacing=0.08,
+    ax.legend(fontsize=6, loc="lower right", handlelength=1.4, labelspacing=0.08,
               borderpad=0.25, borderaxespad=0.15)
 
     # ---------------- B peak memory ----------------
@@ -124,7 +124,7 @@ def main():
     ax.set_title("Peak memory", loc="left", fontsize=7, color=ink, pad=3)
     fs.light_grid(ax, "both")
     fs.panel_label(ax, "B")
-    ax.legend(fontsize=5.0, loc="lower right", handlelength=1.4, labelspacing=0.08,
+    ax.legend(fontsize=6, loc="lower right", handlelength=1.4, labelspacing=0.08,
               borderpad=0.25, borderaxespad=0.15)
 
     # ---------------- C database build dumbbell ----------------
@@ -146,7 +146,7 @@ def main():
                        zorder=3, edgecolor="white", linewidth=0.3)
     ax.set_yticks(y)
     ax.set_yticklabels([r["species"].replace("_", " ") for r in build],
-                       fontsize=5.2, style="italic")
+                       fontsize=6, style="italic")
     ax.set_xscale("log")
     ax.set_xlim(0.5, 40000)
     ax.set_xlabel("Database-build wall time (s)")
@@ -158,7 +158,7 @@ def main():
         Line2D([], [], marker="s", color=grey, ls="", ms=3.5, label="StrainScan"),
         Line2D([], [], marker="^", color=green, ls="", ms=3.5, label="StrainGST"),
     ]
-    ax.legend(handles=handles, fontsize=5.2, loc="lower right", handletextpad=0.2,
+    ax.legend(handles=handles, fontsize=6, loc="lower right", handletextpad=0.2,
               labelspacing=0.2, borderaxespad=0.1)
 
     ax = fig.add_subplot(gs[1, 1])
@@ -185,10 +185,10 @@ def main():
     fs.panel_label(ax, "D")
     handles = [Line2D([], [], marker="o", color=blue, ls="", ms=3.5, label="Strain2bScan"),
                Line2D([], [], marker="s", color=grey, ls="", ms=3.5, label="StrainScan")]
-    ax.legend(handles=handles, fontsize=5.4, loc="lower left", handletextpad=0.2,
+    ax.legend(handles=handles, fontsize=6, loc="lower left", handletextpad=0.2,
               labelspacing=0.2, borderaxespad=0.35)
 
-    paths = fs.save(fig, OUT, width_mm=183)
+    paths = fs.save(fig, OUT, width_mm=176)
     print("wrote", *[p.name for p in paths])
 
 

@@ -21,16 +21,16 @@ def main():
     metrics = ["Precision", "Recall", "F1"]
     colors = [fs.PALETTE["blue_main"], fs.PALETTE["red"], fs.PALETTE["green"]]
 
-    fig, ax = plt.subplots(figsize=(fs.mm(120), fs.mm(62)))
+    fig, ax = plt.subplots(figsize=(fs.mm(114), fs.mm(62)))
     fig.subplots_adjust(left=0.12, right=0.98, top=0.84, bottom=0.24)
     x = np.arange(len(groups))
-    width = 0.24
+    width = 0.20
     for i, (metric, color) in enumerate(zip(metrics, colors)):
         bars = ax.bar(x + (i - 1) * width, values[:, i], width, color=color,
                       edgecolor="white", linewidth=0.4, label=metric, zorder=2)
         for bar, value in zip(bars, values[:, i]):
             ax.text(bar.get_x() + bar.get_width() / 2, value + 0.02, f"{value:.2f}",
-                    ha="center", va="bottom", fontsize=5.4, color=fs.PALETTE["ink"])
+                    ha="center", va="bottom", fontsize=6, color=fs.PALETTE["ink"])
     ax.set_xticks(x)
     ax.set_xticklabels(groups)
     ax.set_ylabel("Score")
@@ -39,11 +39,11 @@ def main():
     ax.set_title("inStrain requires a dereplicated reference (MSA-1002 shotgun)",
                  loc="left", fontsize=7, color=fs.PALETTE["ink"], pad=3)
     fs.light_grid(ax, "y")
-    ax.legend(loc="upper left", ncol=1, fontsize=5.6, handlelength=1.0,
+    ax.legend(loc="upper left", ncol=1, fontsize=6, handlelength=1.0,
               labelspacing=0.2)
     fs.panel_label(ax, "A")
 
-    paths = fs.save(fig, OUT, width_mm=120)
+    paths = fs.save(fig, OUT, width_mm=114)
     print("wrote", *[p.name for p in paths])
 
 

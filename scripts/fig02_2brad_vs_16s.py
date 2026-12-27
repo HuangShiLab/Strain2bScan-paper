@@ -53,10 +53,10 @@ def main():
     blue, red = fs.PALETTE["blue_main"], fs.PALETTE["red"]
     ink, muted = fs.PALETTE["ink"], fs.PALETTE["muted"]
 
-    fig = plt.figure(figsize=(fs.mm(183), fs.mm(188)))
+    fig = plt.figure(figsize=(fs.mm(176), fs.mm(188)))
     gs = fig.add_gridspec(4, 5, height_ratios=[2.0, 1.0, 1.0, 1.0],
                           left=0.135, right=0.985, top=0.965, bottom=0.055,
-                          hspace=0.55, wspace=0.32)
+                          hspace=0.42, wspace=0.34)
 
     # ---- A forest plot ----
     ax = fig.add_subplot(gs[0, :])
@@ -72,7 +72,7 @@ def main():
                        edgecolor="white", linewidth=0.3)
     ax.set_yticks(y)
     ax.set_yticklabels([SHORT.get(r["species"], r["species"]) for r in stat],
-                       fontsize=5.8, style="italic")
+                       fontsize=6, style="italic")
     ax.set_xlim(-0.35, 1.05)
     ax.set_xticks([-0.25, 0, 0.25, 0.50, 0.75, 1.00])
     ax.axvline(0, color=muted, lw=0.5, ls=(0, (3, 2)), zorder=1)
@@ -83,7 +83,9 @@ def main():
     ax.legend(handles=[
         plt.Line2D([], [], color=blue, marker="o", ms=3, lw=1, label="2bRAD tags"),
         plt.Line2D([], [], color=red, marker="s", ms=3, lw=1, label="16S rRNA gene"),
-    ], loc="lower center", fontsize=5.6, handlelength=1.4, labelspacing=0.2)
+    ], loc="lower right", bbox_to_anchor=(1.0, 1.005), ncol=2, fontsize=6,
+        handlelength=1.2, labelspacing=0.2, columnspacing=1.2, borderaxespad=0,
+        borderpad=0.1)
     fs.panel_label(ax, "A", x=-0.11, y=1.02)
 
     # ---- B rank-rank grid ----
@@ -104,19 +106,19 @@ def main():
         ax.set_ylim(0, 1)
         ax.set_xticks([0, 0.5, 1])
         ax.set_yticks([0, 0.5, 1])
-        ax.tick_params(labelsize=5.0, width=0.4, length=1.6)
+        ax.tick_params(labelsize=6, width=0.4, length=1.6)
         ax.set_title(f"{SHORT.get(species, species)}\n"
                      f"$\\rho$ {float(r['sp_2brad']):.2f} / {float(r['sp_16s']):.2f}",
-                     loc="left", fontsize=5.2, color=ink, pad=2, style="italic")
+                     loc="left", fontsize=6, color=ink, pad=2, style="italic")
         if col == 0:
-            ax.set_ylabel("Marker-distance rank", fontsize=5.2)
+            ax.set_ylabel("Marker-distance rank", fontsize=6)
         if row == 3:
-            ax.set_xlabel("Whole-genome-distance rank", fontsize=5.2)
+            ax.set_xlabel("Whole-genome-distance rank", fontsize=6)
         fs.light_grid(ax, "both")
         if idx == 0:
             fs.panel_label(ax, "B", x=-0.28, y=1.18)
 
-    paths = fs.save(fig, OUT, width_mm=183)
+    paths = fs.save(fig, OUT, width_mm=176)
     print("wrote", *[p.name for p in paths])
 
 

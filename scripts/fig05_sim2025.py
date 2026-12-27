@@ -49,7 +49,7 @@ def main():
     ink, muted = fs.PALETTE["ink"], fs.PALETTE["muted"]
     blue, green, orange = fs.PALETTE["blue_main"], fs.PALETTE["green"], fs.PALETTE["orange"]
 
-    fig = plt.figure(figsize=(fs.mm(183), fs.mm(88)))
+    fig = plt.figure(figsize=(fs.mm(176), fs.mm(88)))
     gs = fig.add_gridspec(1, 3, width_ratios=[1.55, 1.0, 0.80], left=0.145, right=0.985,
                           top=0.88, bottom=0.16, wspace=0.42)
 
@@ -61,15 +61,15 @@ def main():
     ax.barh(y, vals, height=0.68, color=blue, edgecolor="white", linewidth=0.3, zorder=2)
     for yi, v in zip(y, vals):
         ax.annotate(f"{v:.2f}", (v, yi), textcoords="offset points", xytext=(3, 0),
-                    va="center", fontsize=5.2, color=ink)
+                    va="center", fontsize=6, color=ink)
     overall = np.mean([float(r["f1"]) for r in rows])
     ax.axvline(overall, color=muted, lw=0.6, ls=(0, (3, 2)), zorder=3)
     ax.plot([], [], color=muted, lw=0.6, ls=(0, (3, 2)),
             label=f"overall mean {overall:.3f}")
-    ax.legend(loc="lower right", fontsize=5.2, handlelength=1.4, labelspacing=0.2,
+    ax.legend(loc="lower right", fontsize=6, handlelength=1.4, labelspacing=0.2,
               frameon=True, facecolor="white", edgecolor="none", framealpha=1.0)
     ax.set_yticks(y)
-    ax.set_yticklabels([SHORT.get(s, s) for s in order], fontsize=5.6, style="italic")
+    ax.set_yticklabels([SHORT.get(s, s) for s in order], fontsize=6, style="italic")
     ax.set_xlim(0, 1.12)
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
     ax.set_xlabel("Mean F1")
@@ -97,7 +97,7 @@ def main():
         if d in (depths[0], depths[-1]):
             dx, dy = (12, -2) if d == depths[0] else (0, -12)
             ax.annotate(f"{m:.3f}", (d, m), textcoords="offset points", xytext=(dx, dy),
-                        ha="left" if dx else "center", fontsize=5.0, color=blue)
+                        ha="left" if dx else "center", fontsize=6, color=blue)
     ax.set_xscale("log")
     ax.set_xticks(depths)
     ax.set_xticklabels([str(d) for d in depths])
@@ -107,7 +107,7 @@ def main():
     ax.set_title("Depth trend", loc="left", fontsize=7, color=ink, pad=3)
     fs.light_grid(ax, "y")
     fs.panel_label(ax, "B")
-    ax.legend(loc="lower right", fontsize=5.4, handlelength=1.4, labelspacing=0.2)
+    ax.legend(loc="lower right", fontsize=6, handlelength=1.4, labelspacing=0.2)
 
     # ---- C design contrast (dot-and-CI; avoids a truncated bar baseline) ----
     ax = fig.add_subplot(gs[0, 2])
@@ -117,26 +117,26 @@ def main():
     rng = np.random.default_rng(7)
     for i, v in enumerate(vals):
         sem = v.std(ddof=1) / np.sqrt(len(v))
-        # light vertical guide so each group reads as a unit
-        ax.plot([i, i], [0.70, v.mean() - 1.96 * sem], color=fs.PALETTE["grid"],
-                lw=2.2, solid_capstyle="butt", zorder=1)
+        # thin centre guide so each group reads as a unit without a grey band
+        ax.plot([i, i], [0.755, v.mean() - 1.96 * sem], color=fs.PALETTE["grid"],
+                lw=0.6, ls=(0, (2, 2)), zorder=1)
         jitter = rng.normal(0, 0.035, size=min(200, len(v)))
         ax.scatter(i + jitter, rng.choice(v, size=len(jitter), replace=False), s=2.6,
                    color=fs.PALETTE["muted"], alpha=0.30, linewidth=0, zorder=2)
         ax.errorbar(i, v.mean(), yerr=1.96 * sem, color=ink, capsize=2.5, lw=0.6, zorder=4)
         ax.scatter(i, v.mean(), s=16, color=blue, edgecolor="white", linewidth=0.5, zorder=5)
         ax.annotate(f"{v.mean():.3f}", (i, v.mean() + 1.96 * sem + 0.006),
-                    ha="center", va="bottom", fontsize=5.4, color=ink)
+                    ha="center", va="bottom", fontsize=6, color=ink)
     ax.set_xticks([0, 1])
     ax.set_xticklabels(labels)
     ax.set_ylabel("F1")
     ax.set_xlim(-0.5, 1.5)
-    ax.set_ylim(0.70, 1.02)
+    ax.set_ylim(0.745, 1.02)
     ax.set_title("Design contrast", loc="left", fontsize=7, color=ink, pad=3)
     fs.light_grid(ax, "y")
     fs.panel_label(ax, "C")
 
-    paths = fs.save(fig, OUT, width_mm=183)
+    paths = fs.save(fig, OUT, width_mm=176)
     print("wrote", *[p.name for p in paths])
 
 

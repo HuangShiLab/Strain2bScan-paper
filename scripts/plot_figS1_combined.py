@@ -8,6 +8,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import FancyBboxPatch
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import figstyle as fs
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "figures/source_panels/figS1_reference_quality_containment"
 
@@ -27,7 +31,7 @@ gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.05], left=.075, right=.985,
 
 # ---------------------------------------------------------------- panel A
 schematic = fig.add_subplot(gs[0, :])
-schematic.set_xlim(0, 100); schematic.set_ylim(28, 100); schematic.axis("off")
+schematic.set_xlim(0, 100); schematic.set_ylim(22, 100); schematic.axis("off")
 
 def panel_box(ax, x, y, w, h, fc, ec):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.5,rounding_size=2",
@@ -68,10 +72,10 @@ schematic.text(75, 49, "one correct cluster", ha="center", fontsize=6, va="cente
 tag_row(schematic, 60, 44)
 schematic.text(75, 34, "union preserves specificity", ha="center", fontsize=6, color=GREEN)
 
-schematic.text(40, 30, "\u25a0", fontsize=6, color=BLUE, ha="center", va="center")
-schematic.text(42, 30, "shared tag", va="center", fontsize=6)
-schematic.text(55, 30, "\u25a0", fontsize=6, color=GREEN, ha="center", va="center")
-schematic.text(57, 30, "complete-genome tag", va="center", fontsize=6)
+schematic.text(41, 26, "\u25a0", fontsize=6, color=BLUE, ha="center", va="center")
+schematic.text(43, 26, "shared tag", va="center", fontsize=6)
+schematic.text(56, 26, "\u25a0", fontsize=6, color=GREEN, ha="center", va="center")
+schematic.text(58, 26, "complete-genome tag", va="center", fontsize=6)
 
 schematic.set_title("A  Containment clustering repairs incomplete references",
                     loc="left", fontweight="bold", pad=9)
@@ -107,14 +111,15 @@ for column, (data_j, data_c, label, colour) in enumerate([
     ax = fig.add_subplot(gs[1, column])
     for name in species:
         ax.plot(x, [data_c[name][value] for value in completeness], color=colour,
-                lw=.35, alpha=.20, zorder=1)
+                lw=.35, alpha=.20, zorder=1,
+                label="individual species" if name == species[0] else None)
     med_j = [median([data_j[name][value] for name in species]) for value in completeness]
     med_c = [median([data_c[name][value] for name in species]) for value in completeness]
     ax.fill_between(x, med_j, med_c, color=colour, alpha=.12, lw=0, zorder=2)
     ax.plot(x, med_j, "--o", color=GREY, lw=.9, ms=2.0, label="Jaccard", zorder=4)
     ax.plot(x, med_c, "-o", color=colour, lw=1.25, ms=2.2, label="Containment", zorder=5)
     ax.plot(x, [data_c[excluded][value] for value in completeness], "-", color=RED,
-            lw=.9, alpha=.80, label="*M. tuberculosis*", zorder=3)
+            lw=.9, alpha=.80, label="M. tuberculosis (excluded)", zorder=3)
     ax.set_xlabel("Reference completeness (%)")
     ax.set_ylabel(f"Median {label} (14 species)")
     ax.set_ylim(0, 1.06)
@@ -124,11 +129,16 @@ for column, (data_j, data_c, label, colour) in enumerate([
     ax.set_axisbelow(True)
     ax.set_title(f"{'B' if column == 0 else 'C'}  {label.capitalize()}",
                  loc="left", fontweight="bold", pad=4)
-    ax.legend(loc="lower right", handlelength=1.4, borderaxespad=.2,
-              labelspacing=.25, fontsize=6, frameon=True, facecolor="white",
+    handles, labels = ax.get_legend_handles_labels()
+    order = [labels.index("individual species"), labels.index("Jaccard"),
+             labels.index("Containment"), labels.index("M. tuberculosis (excluded)")]
+    ax.legend([handles[i] for i in order], [labels[i] for i in order],
+              loc="lower right", handlelength=1.4, borderaxespad=.2,
+              labelspacing=.2, fontsize=6, frameon=True, facecolor="white",
               edgecolor="none", framealpha=0.92)
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
+fs.fit_width(fig, 176)
 fig.savefig(OUT.with_suffix(".png"), dpi=600)
 fig.savefig(OUT.with_suffix(".pdf"))
 fig.savefig(OUT.with_suffix(".svg"))

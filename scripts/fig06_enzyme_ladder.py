@@ -44,7 +44,7 @@ def main():
     blue, green, orange = fs.PALETTE["blue_main"], fs.PALETTE["green"], fs.PALETTE["orange"]
     ink = fs.PALETTE["ink"]
 
-    fig = plt.figure(figsize=(fs.mm(183), fs.mm(82)))
+    fig = plt.figure(figsize=(fs.mm(176), fs.mm(82)))
     gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.05], left=0.08, right=0.93,
                           top=0.88, bottom=0.20, wspace=0.42)
 
@@ -55,9 +55,9 @@ def main():
     ax.plot(x, recall, "-s", color=green, ms=3.2, lw=1.2, label="Recall", zorder=3)
     ax.plot(x, f1, "-^", color=orange, ms=3.2, lw=1.2, label="F1", zorder=3)
     for xi, yi in zip(x, f1):
-        dx, dy = (9, -7) if xi in (1, 2, 3) else (0, -13)
+        dx, dy = (9, -7) if xi in (1, 2) else ((10, 2) if xi == 3 else (0, -13))
         ax.annotate(f"{yi:.2f}", (xi, yi), textcoords="offset points", xytext=(dx, dy),
-                    ha="left" if dx else "center", fontsize=5.2, color=orange)
+                    ha="left" if dx else "center", fontsize=6, color=orange)
     ax.set_xticks(x)
     ax.set_xticklabels([str(e) for e in enzymes])
     ax.set_xlabel("Number of enzymes")
@@ -68,7 +68,7 @@ def main():
     ax.set_title("Accuracy across the enzyme ladder", loc="left", fontsize=7, color=ink, pad=3)
     fs.light_grid(ax, "y")
     fs.panel_label(ax, "A")
-    ax.legend(loc="lower right", fontsize=5.6, handlelength=1.4, labelspacing=0.2)
+    ax.legend(loc="lower right", fontsize=6, handlelength=1.4, labelspacing=0.2)
 
     # ---- B marker yield (single log axis; cluster count annotated, no twin axis) ----
     ax = fig.add_subplot(gs[0, 1])
@@ -84,7 +84,7 @@ def main():
     fs.light_grid(ax, "y")
     for xi, yi, ci in zip(x, markers, clusters):
         ax.annotate(f"{yi:,}", (xi, yi), textcoords="offset points", xytext=(0, 6),
-                    ha="center", fontsize=5.2, color=fs.PALETTE["purple"])
+                    ha="center", fontsize=6, color=fs.PALETTE["purple"])
     # Cluster counts are a resolution annotation, not a data series: state them
     # once in the free upper-left corner instead of labelling each point, where
     # the labels sat on top of the rising curve.
@@ -93,17 +93,17 @@ def main():
     cluster_note = (f"{lo[0]} clusters at 1\u20138 enzymes, "
                     f"{hi[0]} at {enzymes[-1]} enzymes")
     ax.text(0.02, 0.985, "Resolution: " + cluster_note, transform=ax.transAxes,
-            fontsize=5.2, color=fs.PALETTE["neutral"], va="top", ha="left")
+            fontsize=6, color=fs.PALETTE["neutral"], va="top", ha="left")
     ax.set_title("Marker yield", loc="left", fontsize=7, color=ink, pad=3)
     fs.panel_label(ax, "B")
     handles = [
         plt.Line2D([], [], color=fs.PALETTE["purple"], marker="o", ms=3, lw=1.2,
                    label="Strain-specific markers"),
     ]
-    ax.legend(handles=handles, loc="lower right", fontsize=5.6, handlelength=1.4,
+    ax.legend(handles=handles, loc="lower right", fontsize=6, handlelength=1.4,
               labelspacing=0.2)
 
-    paths = fs.save(fig, OUT, width_mm=183)
+    paths = fs.save(fig, OUT, width_mm=176)
     print("wrote", *[p.name for p in paths])
 
 

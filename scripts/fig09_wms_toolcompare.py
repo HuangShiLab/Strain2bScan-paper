@@ -48,7 +48,7 @@ def main():
     blue, grey, purple = fs.PALETTE["blue_main"], fs.PALETTE["neutral"], fs.PALETTE["purple"]
     ink = fs.PALETTE["ink"]
 
-    fig = plt.figure(figsize=(fs.mm(183), fs.mm(128)))
+    fig = plt.figure(figsize=(fs.mm(176), fs.mm(128)))
     gs = fig.add_gridspec(2, 2, left=0.085, right=0.985, top=0.94, bottom=0.11,
                           wspace=0.32, hspace=0.42)
 
@@ -74,7 +74,7 @@ def main():
             if key in d and name == "Strain2bScan":
                 ax.annotate(f"{score(d[key])[0]:.2f}", (i, score(d[key])[0]),
                             textcoords="offset points", xytext=(0, 6), ha="center",
-                            fontsize=5.0, color=color)
+                            fontsize=6, color=color)
     ax.set_xticks(range(len(host_levels)))
     ax.set_xticklabels([h[1] for h in host_levels])
     ax.set_xlabel("Human DNA (%)")
@@ -84,7 +84,7 @@ def main():
     ax.set_title("MSA-1002 host ladder: F1", loc="left", fontsize=7, color=ink, pad=3)
     fs.light_grid(ax, "y")
     fs.panel_label(ax, "A")
-    ax.legend(loc="lower left", fontsize=5.2, handlelength=1.5, labelspacing=0.2)
+    ax.legend(loc="lower left", fontsize=6, handlelength=1.5, labelspacing=0.2)
 
     # ---- B BC similarity host ladder ----
     ax = fig.add_subplot(gs[0, 1])
@@ -124,10 +124,10 @@ def main():
         for xi, v in zip(x + (k - 1) * width, vals):
             if np.isfinite(v):
                 ax.annotate(f"{v:.2f}", (xi, v), textcoords="offset points", xytext=(0, 2),
-                            ha="center", fontsize=5.0, color=ink)
+                            ha="center", fontsize=6, color=ink)
             else:
-                ax.annotate("n/a", (xi, 0.04), ha="center", fontsize=5.0,
-                            color=fs.PALETTE["red"], rotation=90)
+                ax.annotate("not\nrun", (xi, 0.05), ha="center", va="bottom",
+                            fontsize=6, color=fs.PALETTE["neutral"], linespacing=0.95)
     ax.set_xticks(x)
     ax.set_xticklabels([m.replace("MSA", "MSA-") for m in mocks])
     ax.set_ylabel("F1")
@@ -174,9 +174,9 @@ def main():
                  fontsize=7, color=ink, pad=3)
     fs.light_grid(ax, "both")
     fs.panel_label(ax, "D")
-    ax.legend(loc="upper left", fontsize=5.2, handletextpad=0.3, labelspacing=0.2)
+    ax.legend(loc="upper left", fontsize=6, handletextpad=0.3, labelspacing=0.2)
 
-    paths = fs.save(fig, OUT, width_mm=183)
+    paths = fs.save(fig, OUT, width_mm=176)
     print("wrote", *[p.name for p in paths])
 
 

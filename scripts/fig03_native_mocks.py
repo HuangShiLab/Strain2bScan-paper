@@ -94,7 +94,7 @@ def main():
     obs99 = species_profile("BcgI_MSA1002_99_100ng_1|Strain2bScan|164")
     species = sorted(set(truth) | set(obs0) | set(obs99))
 
-    fig = plt.figure(figsize=(fs.mm(183), fs.mm(152)))
+    fig = plt.figure(figsize=(fs.mm(176), fs.mm(152)))
     gs = fig.add_gridspec(2, 2, left=0.075, right=0.985, top=0.94, bottom=0.105,
                           wspace=0.30, hspace=0.42)
 
@@ -114,7 +114,8 @@ def main():
         if xi == x[-1]:
             dx, dy, ha = (-8, -9, "right")
         ax.annotate(f"{yi:.2f}", (xi, yi), textcoords="offset points", xytext=(dx, dy),
-                    ha=ha, fontsize=5.6, color=blue)
+                    ha=ha, fontsize=6, color=blue, zorder=6,
+                    bbox=dict(boxstyle="square,pad=0.10", fc="white", ec="none"))
     ax.set_xticks(x)
     ax.set_xticklabels([r[0] for r in host_rows])
     ax.set_xlabel("Human DNA (%)")
@@ -124,10 +125,10 @@ def main():
     ax.set_xlim(-0.4, 4.4)
     fs.light_grid(ax, "y")
     ax.text(4.0, 1.09, "detection floor", ha="center", va="top",
-            fontsize=5.4, color=fs.PALETTE["red"])
+            fontsize=6, color=fs.PALETTE["red"])
     fs.panel_label(ax, "A")
     ax.set_title("MSA-1002 host-DNA ladder", loc="left", fontsize=7, color=ink, pad=3)
-    ax.legend(loc="lower left", fontsize=5.6, handlelength=1.2, labelspacing=0.2)
+    ax.legend(loc="lower left", fontsize=6, handlelength=1.2, labelspacing=0.2)
 
     # ---------------- B ----------------
     ax = fig.add_subplot(gs[0, 1])
@@ -139,7 +140,8 @@ def main():
     ax.plot(x, bc, "-s", color=orange, ms=3.2, lw=1.1, label="Bray-Curtis similarity", zorder=3)
     for xi, yi in zip(x, f1):
         ax.annotate(f"{yi:.2f}", (xi, yi), textcoords="offset points", xytext=(0, 5.5),
-                    ha="center", fontsize=5.6, color=blue)
+                    ha="center", fontsize=6, color=blue, zorder=6,
+                    bbox=dict(boxstyle="square,pad=0.10", fc="white", ec="none"))
     ax.set_xticks(x)
     ax.set_xticklabels(["0.001", "0.01", "0.1", "1"])
     ax.set_xlabel("DNA input (ng)")
@@ -149,7 +151,7 @@ def main():
     ax.set_xlim(-0.4, 3.4)
     fs.light_grid(ax, "y")
     ax.text(0.0, 1.09, "below detection", ha="center", va="top",
-            fontsize=5.4, color=fs.PALETTE["red"])
+            fontsize=6, color=fs.PALETTE["red"])
     fs.panel_label(ax, "B")
     ax.set_title("MSA-1002 input titration", loc="left", fontsize=7, color=ink, pad=3)
 
@@ -174,7 +176,8 @@ def main():
                zorder=4, label="Bray-Curtis similarity")
     for xi, yi in zip(xs, f1s):
         ax.annotate(f"{yi:.2f}", (xi, yi), textcoords="offset points", xytext=(0, 2.5),
-                    ha="center", fontsize=5.0, color=ink)
+                    ha="center", fontsize=6, color=ink, zorder=6,
+                    bbox=dict(boxstyle="square,pad=0.10", fc="white", ec="none"))
     ax.axhline(0.9, color=muted, lw=0.5, ls=(0, (3, 2)), zorder=1)
     ax.set_xticks(ticks)
     ax.set_xticklabels(ticklabels)
@@ -185,7 +188,7 @@ def main():
     fs.light_grid(ax, "y")
     fs.panel_label(ax, "C")
     ax.set_title("Clean mocks, three replicates", loc="left", fontsize=7, color=ink, pad=3)
-    ax.legend(loc="upper left", fontsize=5.4, handlelength=1.2, labelspacing=0.2)
+    ax.legend(loc="upper left", fontsize=6, handlelength=1.2, labelspacing=0.2)
 
     # ---------------- D ----------------
     ax = fig.add_subplot(gs[1, 1])
@@ -208,9 +211,9 @@ def main():
     fs.light_grid(ax, "both")
     fs.panel_label(ax, "D")
     ax.set_title("MSA-1002 composition, 0% vs 99% host", loc="left", fontsize=7, color=ink, pad=3)
-    ax.legend(loc="upper left", fontsize=5.4, handletextpad=0.3, labelspacing=0.2)
+    ax.legend(loc="upper left", fontsize=6, handletextpad=0.3, labelspacing=0.2)
 
-    paths = fs.save(fig, OUT, width_mm=183)
+    paths = fs.save(fig, OUT, width_mm=176)
     print("wrote", *[p.name for p in paths])
 
 

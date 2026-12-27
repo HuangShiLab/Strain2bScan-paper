@@ -52,7 +52,12 @@ def main():
     }
 
     ink = fs.PALETTE["ink"]
-    fig = plt.figure(figsize=(fs.mm(183), fs.mm(118)))
+    # Coincident points (e.g. precision 1.000 for three tools) are drawn with
+    # nested marker sizes so that every series stays visible instead of the last
+    # one drawn hiding the others.
+    MS = {"Strain2bScan": 6.2, "StrainScan": 4.6, "StrainGST": 3.1, "inStrain": 3.1}
+    ZO = {"Strain2bScan": 3.0, "StrainScan": 3.4, "StrainGST": 3.8, "inStrain": 4.2}
+    fig = plt.figure(figsize=(fs.mm(176), fs.mm(118)))
     gs = fig.add_gridspec(2, 2, left=0.085, right=0.985, top=0.88, bottom=0.10,
                           wspace=0.30, hspace=0.40)
 
@@ -61,11 +66,13 @@ def main():
         ax = fig.add_subplot(gs[idx // 2, idx % 2])
         for name, (ds, p, r, f, color, marker, ls) in series.items():
             y = p if metric == 1 else r if metric == 2 else f
-            ax.plot(ds, y, marker=marker, color=color, ls=ls, ms=3.2, lw=1.0,
-                    label=name, zorder=3)
+            ax.plot(ds, y, marker=marker, color=color, ls=ls, ms=MS[name], lw=1.0,
+                    label=name, zorder=ZO[name],
+                    markeredgecolor="white", markeredgewidth=0.25)
         ax.set_xscale("log")
         ax.set_xticks([0.5, 1, 3, 5, 10])
         ax.set_xticklabels(["0.5", "1", "3", "5", "10"])
+        ax.set_xlim(0.42, 11.8)
         ax.set_xlabel("Per-strain depth ($\\times$)")
         ax.set_ylabel(title)
         ax.set_ylim(0, 1.08)
@@ -99,10 +106,10 @@ def main():
                    edgecolor="white", linewidth=0.4)
         ax.annotate(f"{point:+.3f} ({lo:+.3f} to {hi:+.3f})",
                     (hi, yi), textcoords="offset points", xytext=(6, 0),
-                    va="center", fontsize=5.2, color=ink)
+                    va="center", fontsize=6, color=ink)
     ax.axvline(0, color=fs.PALETTE["red"], lw=0.7, ls=(0, (3, 2)), zorder=1)
     ax.set_yticks(y)
-    ax.set_yticklabels(labels, fontsize=5.4)
+    ax.set_yticklabels(labels, fontsize=6)
     ax.tick_params(axis="y", pad=1)
     ax.set_xlim(-0.16, 0.40)
     ax.set_xlabel("Strain2bScan minus StrainScan (paired mean difference)")
@@ -111,18 +118,18 @@ def main():
     fs.panel_label(ax, "D")
 
     handles = [
-        Line2D([], [], color=fs.PALETTE["blue_main"], marker="o", ms=3.2, lw=1.0,
-               label="Strain2bScan"),
-        Line2D([], [], color=fs.PALETTE["neutral"], marker="s", ms=3.2, lw=1.0, ls="--",
-               label="StrainScan"),
-        Line2D([], [], color=fs.PALETTE["green"], marker="^", ms=3.2, lw=1.0, ls="-.",
-               label="StrainGST"),
-        Line2D([], [], color=fs.PALETTE["purple"], marker="v", ms=3.2, lw=1.0, ls=":",
-               label="inStrain"),
+        Line2D([], [], color=fs.PALETTE["blue_main"], marker="o", ms=MS["Strain2bScan"],
+               lw=1.0, label="Strain2bScan"),
+        Line2D([], [], color=fs.PALETTE["neutral"], marker="s", ms=MS["StrainScan"],
+               lw=1.0, ls="--", label="StrainScan"),
+        Line2D([], [], color=fs.PALETTE["green"], marker="^", ms=MS["StrainGST"],
+               lw=1.0, ls="-.", label="StrainGST"),
+        Line2D([], [], color=fs.PALETTE["purple"], marker="v", ms=MS["inStrain"],
+               lw=1.0, ls=":", label="inStrain"),
     ]
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=4,
-               fontsize=5.8, handlelength=1.5, columnspacing=1.4)
-    paths = fs.save(fig, OUT, width_mm=183)
+               fontsize=6, handlelength=1.5, columnspacing=1.4)
+    paths = fs.save(fig, OUT, width_mm=176)
     print("wrote", *[p.name for p in paths])
 
 

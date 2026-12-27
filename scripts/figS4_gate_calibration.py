@@ -32,7 +32,7 @@ def main():
     green, blue, orange = fs.PALETTE["green"], fs.PALETTE["blue_main"], fs.PALETTE["orange"]
     ink = fs.PALETTE["ink"]
 
-    fig, axes = plt.subplots(1, 2, figsize=(fs.mm(183), fs.mm(75)))
+    fig, axes = plt.subplots(1, 2, figsize=(fs.mm(176), fs.mm(75)))
     fig.subplots_adjust(left=0.08, right=0.985, top=0.84, bottom=0.20, wspace=0.32)
 
     # ---- A: normal depth, floor 200 vs floor 50 ----
@@ -51,13 +51,14 @@ def main():
     ax.set_title("Normal depth: floor 200 vs 50", loc="left", fontsize=7, color=ink, pad=3)
     fs.light_grid(ax, "y")
     fs.panel_label(ax, "A")
+    # The note sits in the empty lower-left corner with a near-vertical leader so
+    # that it never crosses the recall curve.
     ax.annotate("floor 50 at breadth 0:\nprecision 0.968, 8 false species",
-                xy=(0.004, 0.966), xytext=(0.075, 0.705), fontsize=5.0, color=fs.PALETTE["red"],
-                ha="left", va="center",
+                xy=(0.004, 0.958), xytext=(0.012, 0.668), fontsize=6, color=fs.PALETTE["red"],
+                ha="left", va="bottom",
                 bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="none"),
                 arrowprops=dict(arrowstyle="-|>", color=fs.PALETTE["red"], lw=0.5,
-                                mutation_scale=4, shrinkA=1, shrinkB=2,
-                                connectionstyle="arc3,rad=0"))
+                                mutation_scale=4, shrinkA=2, shrinkB=1))
 
     # ---- B: low depth, floor 200 ----
     ax = axes[1]
@@ -76,17 +77,19 @@ def main():
     ax.set_title("Low depth: breadth trades recall", loc="left", fontsize=7, color=ink, pad=3)
     fs.light_grid(ax, "y")
     fs.panel_label(ax, "B")
+    ax.text(0.028, 0.115, "selected gate", rotation=90, ha="center", va="bottom",
+            fontsize=6, color=fs.PALETTE["muted"])
 
     handles = [
         Line2D([], [], color=green, marker="o", ms=3, lw=1.1, label="Species precision"),
         Line2D([], [], color=blue, marker="s", ms=3, lw=1.1, label="Species recall"),
         Line2D([], [], color=orange, marker="^", ms=3, lw=1.0, ls="--", label="Strain recall"),
-        Line2D([], [], color=fs.PALETTE["muted"], lw=0.9, ls="--", label="Floor 50 (panel A)"),
+        Line2D([], [], color=fs.PALETTE["muted"], lw=0.9, ls="--", label="dashed = floor 50 (A)"),
     ]
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=4,
-               fontsize=5.6, handlelength=1.5, columnspacing=1.0)
+               fontsize=6, handlelength=1.5, columnspacing=1.0)
 
-    paths = fs.save(fig, OUT, width_mm=183)
+    paths = fs.save(fig, OUT, width_mm=176)
     print("wrote", *[p.name for p in paths])
 
 

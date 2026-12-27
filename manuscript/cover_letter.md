@@ -55,9 +55,6 @@ published resource and its use is described in the Ethics declaration.
 The manuscript is not under consideration elsewhere, and both authors have approved this submission. The
 authors declare no competing interests.
 
-We suggest the following reviewers, none of whom has a conflict with either author, and none of whom is a
-collaborator: [to be completed by the corresponding author].
-
 Yours sincerely,
 
 Shi Huang (corresponding author)

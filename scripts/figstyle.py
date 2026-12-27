@@ -117,14 +117,72 @@ def mm(value: float) -> float:
     return value / 25.4
 
 
-def save(fig, stem, width_mm: float | None = None, dpi: int = 600, formats=("png", "pdf", "svg")):
-    """Save a figure at its physical width in mm. Returns the written paths."""
+def _pdf_width_mm(path: Path) -> float:
+    """Physical width in mm of the first page of a PDF.
+
+    Uses PyMuPDF when available and falls back to reading the MediaBox directly,
+    so figure scripts do not depend on an optional package.
+    """
+    try:
+        import pymupdf as _pdf
+    except ImportError:  # pragma: no cover - optional dependency
+        try:
+            import fitz as _pdf
+        except ImportError:
+            _pdf = None
+    if _pdf is not None:
+        with _pdf.open(path) as doc:
+            return doc[0].rect.width / 72 * 25.4
+
+    import re
+
+    data = Path(path).read_bytes()
+    m = re.search(rb"/MediaBox\s*\[\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)", data)
+    if not m:
+        return float("nan")
+    return (float(m.group(3)) - float(m.group(1))) / 72 * 25.4
+
+
+def fit_width(fig, width_mm: float, probe=None, dpi: int = 600,
+              tolerance_mm: float = 0.35, max_iter: int = 12) -> float:
+    """Resize the canvas so the tight-bbox export is exactly ``width_mm``.
+
+    ``savefig.bbox='tight'`` crops to the artists, so tick labels or annotations
+    that reach outside the canvas make the exported figure wider than requested
+    and the journal then shrinks the whole panel (and every letter with it).  The
+    canvas is resized iteratively until the exported width matches the target.
+    Returns the achieved width in mm.
+    """
+    import tempfile
+
+    orig_w = fig.get_size_inches()[0]
+    orig_h = fig.get_size_inches()[1]
+    cur = float(width_mm)
+    probe = Path(probe) if probe else Path(tempfile.mkdtemp()) / "_probe.pdf"
+    probe.parent.mkdir(parents=True, exist_ok=True)
+    for _ in range(max_iter):
+        fig.set_size_inches(mm(cur), orig_h * cur / (orig_w * 25.4))
+        fig.savefig(probe, dpi=dpi)
+        out_w = _pdf_width_mm(probe)
+        if not out_w == out_w:  # no PDF reader available
+            break
+        if abs(out_w - width_mm) <= tolerance_mm:
+            break
+        cur *= width_mm / out_w
+    return cur
+
+
+def save(fig, stem, width_mm: float | None = None, dpi: int = 600,
+         formats=("png", "pdf", "svg"), fit_target: bool = True):
+    """Save a figure at an exact physical width in mm. Returns the written paths."""
     stem = Path(stem)
     stem.parent.mkdir(parents=True, exist_ok=True)
     if width_mm is not None:
-        w = mm(width_mm)
-        h = fig.get_size_inches()[1] * (w / fig.get_size_inches()[0])
-        fig.set_size_inches(w, h)
+        if fit_target:
+            fit_width(fig, width_mm, probe=stem.with_suffix(".pdf"), dpi=dpi)
+        else:
+            orig_w = fig.get_size_inches()[0]
+            fig.set_size_inches(mm(width_mm), fig.get_size_inches()[1] * mm(width_mm) / orig_w)
     written = []
     for ext in formats:
         path = stem.with_suffix("." + ext)

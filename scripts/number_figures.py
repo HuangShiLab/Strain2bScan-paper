@@ -59,11 +59,25 @@ LABELS = {
     "11": "monkey_spatial_cohort",
 }
 
+def asset(source, ext):
+    """Resolve a panel asset, preferring whichever copy was written most recently.
+
+    Some panel scripts write to ``source_panels/<name>/`` and others to the flat
+    ``source_panels/<name>.<ext>`` path; picking the newest keeps the numbered set
+    in sync without a manual copy step.
+    """
+    candidates = [f"{FIG}/{source}.{ext}", f"{FIG}/{source}/{source}.{ext}"]
+    candidates = [c for c in candidates if os.path.exists(c)]
+    if not candidates:
+        return None
+    return max(candidates, key=os.path.getmtime)
+
+
 def montage(tag, sources):
-    missing = [s for s in sources if not os.path.exists(f"{FIG}/{s}.png")]
+    missing = [s for s in sources if not asset(s, "png")]
     if missing:
         raise FileNotFoundError(f"Fig {tag}: missing sources {missing}")
-    imgs = [Image.open(f"{FIG}/{s}.png") for s in sources]
+    imgs = [Image.open(asset(s, "png")) for s in sources]
     # normalize each row to a common width, then stack vertically
     W = max(im.width for im in imgs)
     resized = []
@@ -83,7 +97,7 @@ def montage(tag, sources):
     base = f"{OUT}/Fig{tag}_{label}"
     canvas.save(base + ".png", "PNG")
     # PDF: retain vector content for single panels and vector side-by-side montages.
-    pdfs = [f"{FIG}/{source}.pdf" for source in sources if os.path.exists(f"{FIG}/{source}.pdf")]
+    pdfs = [asset(source, "pdf") for source in sources if asset(source, "pdf")]
     if len(sources) == 1 and pdfs:
         shutil.copy(pdfs[0], base + ".pdf")
     elif len(pdfs) == len(sources) and pymupdf is not None:

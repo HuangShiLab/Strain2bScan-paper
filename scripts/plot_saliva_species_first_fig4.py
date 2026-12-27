@@ -176,9 +176,9 @@ def main():
 
     fs.setup(6.5)
     BLUE, PURPLE = fs.PALETTE["blue_main"], fs.PALETTE["purple"]
-    fig = plt.figure(figsize=(fs.mm(183), fs.mm(158)))
+    fig = plt.figure(figsize=(fs.mm(176), fs.mm(152)))
     gs = fig.add_gridspec(3, 10, left=.068, right=.988, top=.945, bottom=.075,
-                          hspace=.62, wspace=3.1,
+                          hspace=.78, wspace=0.92,
                           height_ratios=[1.0, 1.22, 1.0])
     axA = fig.add_subplot(gs[0, 0:5])
     axB = fig.add_subplot(gs[0, 5:10])
@@ -214,17 +214,17 @@ def main():
     fs.light_grid(axB, "both")
     handles, labels_leg = axB.get_legend_handles_labels()
     fig.legend(handles, labels_leg, ncol=8, loc="center",
-               bbox_to_anchor=(0.5, 0.695), fontsize=5.6, handlelength=0.7,
+               bbox_to_anchor=(0.5, 0.700), fontsize=6, handlelength=0.7,
                columnspacing=1.1, handletextpad=0.28, labelspacing=0.2)
 
     # C per-species strain signal
     names = [x[0].replace("_", " ") for x in per_species][::-1]
     vals = [x[1] for x in per_species][::-1]
     axC.barh(names, vals, color=BLUE, height=0.66)
-    axC.tick_params(axis="y", labelsize=6.0)
+    axC.tick_params(axis="y", labelsize=6)
     for yi, v in enumerate(vals):
         axC.text(v - 0.015, yi, f"{v:.2f}", va="center", ha="right",
-                 fontsize=5.4, color="white")
+                 fontsize=6, color="white")
     axC.axvline(strain_stats[0], linestyle="--", color=fs.PALETTE["ink"], lw=0.6, zorder=5)
     axC.set_xlim(0, 1.03)
     axC.set_title("C  Per-species strain signal (dashed: whole-community R\u00b2)",
@@ -239,7 +239,9 @@ def main():
                 widths=0.5, medianprops=dict(color="white", lw=0.8),
                 boxprops=dict(lw=0.5), whiskerprops=dict(lw=0.5),
                 capprops=dict(lw=0.5), flierprops=dict(ms=1.4, lw=0.3))
-    axD.set_title("D  Bray\u2013Curtis distance", loc="left", fontweight="bold", pad=3)
+    axD.set_title("Bray\u2013Curtis distance", loc="left", fontsize=6.5, pad=3)
+    axD.text(-0.30, 1.02, "D", transform=axD.transAxes, fontsize=7.5,
+             fontweight="bold", ha="left", va="bottom")
     axD.set_ylabel("Bray\u2013Curtis distance")
     fs.light_grid(axD, "y")
 
@@ -255,7 +257,9 @@ def main():
                 medianprops=dict(color="white", lw=0.8), boxprops=dict(lw=0.5),
                 whiskerprops=dict(lw=0.5), capprops=dict(lw=0.5),
                 flierprops=dict(ms=1.2, lw=0.3))
-    axE.set_title("E  Within vs between subject", loc="left", fontweight="bold", pad=3)
+    axE.set_title("Within vs between", loc="left", fontsize=6.5, pad=3)
+    axE.text(-0.30, 1.02, "E", transform=axE.transAxes, fontsize=7.5,
+             fontweight="bold", ha="left", va="bottom")
     axE.set_ylabel("Strain-profile Bray\u2013Curtis")
     fs.light_grid(axE, "y")
 
@@ -263,15 +267,17 @@ def main():
     accuracies = [loo(species_d, labels), loo(strain_d, labels)]
     bars = axF.bar(["Species", "Strain"], accuracies, color=[PURPLE, BLUE], width=0.55)
     axF.axhline(.125, linestyle=":", color=fs.PALETTE["ink"], lw=0.6, zorder=4)
-    axF.text(0.50, .155, "chance\n1/8", fontsize=4.9, va="bottom", ha="center",
+    axF.text(0.50, .155, "chance\n1/8", fontsize=6, va="bottom", ha="center",
              color=fs.PALETTE["muted"], linespacing=1.15, zorder=6,
              bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="none"))
     for bar, acc in zip(bars, accuracies):
         axF.text(bar.get_x() + bar.get_width() / 2, acc + .012, f"{acc*100:.1f}%",
-                 ha="center", fontweight="bold", fontsize=5.6)
+                 ha="center", fontweight="bold", fontsize=6)
     axF.set_ylim(0, 1.09)
     axF.set_xlim(-0.55, 1.55)
-    axF.set_title("F  Leave-one-timepoint-out", loc="left", fontweight="bold", pad=3)
+    axF.set_title("Leave-one-out", loc="left", fontsize=6.5, pad=3)
+    axF.text(-0.30, 1.02, "F", transform=axF.transAxes, fontsize=7.5,
+             fontweight="bold", ha="left", va="bottom")
     axF.set_ylabel("Accuracy")
     fs.light_grid(axF, "y")
 
@@ -281,7 +287,9 @@ def main():
                 boxprops=dict(facecolor=fs.PALETTE["blue_light"], lw=0.5),
                 medianprops=dict(lw=0.7), whiskerprops=dict(lw=0.5),
                 capprops=dict(lw=0.5), flierprops=dict(ms=1.2, lw=0.3))
-    axG.set_title("G  Dominant-cluster sharing", loc="left", fontweight="bold", pad=3)
+    axG.set_title("Dominant sharing", loc="left", fontsize=6.5, pad=3)
+    axG.text(-0.30, 1.02, "G", transform=axG.transAxes, fontsize=7.5,
+             fontweight="bold", ha="left", va="bottom")
     axG.set_ylabel("Sharing rate")
     fs.light_grid(axG, "y")
 
@@ -291,11 +299,14 @@ def main():
                 boxprops=dict(facecolor="#F2C14E", lw=0.5),
                 medianprops=dict(lw=0.7), whiskerprops=dict(lw=0.5),
                 capprops=dict(lw=0.5), flierprops=dict(ms=1.2, lw=0.3))
-    axH.set_title("H  Any-shared sharing", loc="left", fontweight="bold", pad=3, fontsize=6.0)
+    axH.set_title("Any-shared sharing", loc="left", fontsize=6.5, pad=3)
+    axH.text(-0.30, 1.02, "H", transform=axH.transAxes, fontsize=7.5,
+             fontweight="bold", ha="left", va="bottom")
     axH.set_ylabel("Sharing rate")
     fs.light_grid(axH, "y")
 
     OUTDIR.mkdir(parents=True, exist_ok=True); NUMBERED.mkdir(parents=True, exist_ok=True)
+    fs.fit_width(fig, 176)
     for out in (OUTDIR / "saliva_fig07_species_first.png", NUMBERED / "Fig04_real_saliva_timecourse.png"):
         fig.savefig(out, dpi=600)
     for out in (OUTDIR / "saliva_fig07_species_first.pdf", NUMBERED / "Fig04_real_saliva_timecourse.pdf"):

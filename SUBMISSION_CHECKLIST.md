@@ -4,12 +4,14 @@ Target journal: **Microbiome** (BMC; primary). Backup: **Nature Microbiology**, 
 
 ## Completed
 
+- [x] Figure QA round 7: exact 176 mm widths, >=6 pt text floor, coincident-series markers (Fig 7, Fig S3), missing legends added (Fig 10B, Fig S1), cryptic annotations replaced (Fig 9C "not run"), crossing leader lines removed (Fig 1C, Fig S4A), bar gaps restored (Fig S5, Fig S6), panel titles shortened to fit (Fig 4, Fig 11), captions updated for the truncated Fig 6 axis and the Fig S4 gate band.
+
 - [x] Authors, affiliations, corresponding author and email.
 - [x] Funding award number (32572519; funder name to be confirmed by authors).
 - [x] Author contributions using the standard two-author CRediT-style template.
 - [x] Data and code availability with versioned repository tag (`results-simplified-2026-12-17`).
 - [x] Figures 1–11 and Supplementary Figures S1–S6, all cited in the main text.
-- [x] All 17 figures rebuilt at 183 mm with the house palette; legend panel letters re-verified against the rendered panels (Fig 1 A–C, Fig 3 A–D, Fig 7 A–D, Fig 8 A–D, Fig 9 A–D, Fig 10 A–E, Fig 11 A–I).
+- [x] All 17 figures rebuilt at 176 mm double-column width (114 mm for the two single-column supplements) with the house palette; legend panel letters re-verified against the rendered panels (Fig 1 A–C, Fig 3 A–D, Fig 7 A–D, Fig 8 A–D, Fig 9 A–D, Fig 10 A–E, Fig 11 A–I).
 - [x] Figure collision audit: no text–text collisions in any of the 17 figures; remaining text–stroke flags are gridlines/legend-handle false positives confirmed by final-size visual review.
 - [x] BMC structure: structured abstract (Background/Results/Conclusions), 7 keywords, Background, Results, Discussion, Conclusions, Methods, Declarations (ethics, consent for publication, data availability, competing interests, funding, authors' contributions, acknowledgements).
 - [x] ZipStrain (Genome Biology 2026) positioned as a mapping-based complement; reference updated from preprint; Table 9 row and Discussion paragraph added.
@@ -25,7 +27,7 @@ Target journal: **Microbiome** (BMC; primary). Backup: **Nature Microbiology**, 
 - [x] Failure-aware and database-resolution benchmark sensitivity.
 - [x] Frozen artifact checksums and manuscript claim checks (`check_manuscript_claims.py` passes).
 - [x] Fig 11H any-shared panel regenerated from correct data; Fig 10B/C denominators and labels fixed.
-- [x] Fig 03/Fig 05/Fig 09/Fig 10 rendered at 183 mm with >=5 pt PDF text and nature-figure collision audits; Fig 04/Fig 11 remain dense but reviewable.
+- [x] All 17 figures exported at an exact journal width (176 mm) via an iterative tight-bbox fit, so no figure is shrunk at typesetting; every body-text run is >=6 pt at final size (only mathtext log-axis exponents are smaller).
 - [x] Banned-vocabulary scan clean; em-dash usage within policy.
 - [x] Readable DOCX with embedded figures and tables.
 
@@ -35,7 +37,7 @@ Target journal: **Microbiome** (BMC; primary). Backup: **Nature Microbiology**, 
 - [ ] Add ORCID identifiers if required by the target journal.
 - [ ] Confirm the funder name written into the Funding declaration (National Natural Science Foundation of China for award 32572519).
 - [ ] Add the first author's email address to the title block.
-- [ ] Add suggested reviewers to the cover letter, or delete that line if the journal does not request them.
+- [x] Suggested-reviewer line removed from the cover letter (the journal does not request them); add names only if the submission form asks.
 - [ ] Deposit the Zenodo package (manifest and checksums prepared in `results/monkey_spatial_148/`) and insert the DOI.
 - [ ] Confirm Microbiome figure/table formatting and reference style at submission (numbered citations already used).
 - [ ] Add any journal-specific competing-interest, ethics/data-use and acknowledgements statements.

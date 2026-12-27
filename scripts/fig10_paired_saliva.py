@@ -30,7 +30,7 @@ def main():
     blue, orange, grey = fs.PALETTE["blue_main"], fs.PALETTE["orange"], fs.PALETTE["neutral"]
     ink = fs.PALETTE["ink"]
 
-    fig = plt.figure(figsize=(fs.mm(183), fs.mm(132)))
+    fig = plt.figure(figsize=(fs.mm(176), fs.mm(132)))
     gs = fig.add_gridspec(2, 3, left=0.08, right=0.985, top=0.94, bottom=0.10,
                           wspace=0.42, hspace=0.45)
 
@@ -50,8 +50,9 @@ def main():
     ax.set_title("Paired calls per library", loc="left", fontsize=7, color=ink, pad=3)
     fs.light_grid(ax, "both")
     fs.panel_label(ax, "A")
-    ax.text(0.03, 0.96, "point size = shared calls", transform=ax.transAxes,
-            fontsize=5.0, color=fs.PALETTE["muted"], va="top",
+    ax.text(0.03, 0.96, f"point size = shared calls ({shared.min()}\u2013{shared.max()})",
+            transform=ax.transAxes,
+            fontsize=6, color=fs.PALETTE["muted"], va="top",
             bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="none"))
 
     # ---- B modality-detected abundance partition ----
@@ -72,9 +73,9 @@ def main():
             edgecolor="white", linewidth=0.4, label="Unique", zorder=2)
     for yi, sh in zip(y, shared_frac):
         ax.annotate(f"{sh*100:.1f}% shared", (sh / 2, yi), ha="center", va="center",
-                    fontsize=5.2, color="white", fontweight="bold")
-        ax.annotate(f"{(1-sh)*100:.1f}%", (sh + (1 - sh) / 2, yi), ha="center",
-                    va="center", fontsize=5.0, color=fs.PALETTE["ink"])
+                    fontsize=6, color="white", fontweight="bold")
+        ax.annotate(f"{(1-sh)*100:.1f}%\nunique", (sh + (1 - sh) / 2, yi), ha="center",
+                    va="center", fontsize=6, color=fs.PALETTE["ink"], linespacing=0.9)
 
     ax.set_yticks(y)
     ax.set_yticklabels(labels)
@@ -101,10 +102,10 @@ def main():
            label="Full-depth WMS", zorder=2)
     for xi, v in zip(x - width / 2, nat_r2):
         ax.annotate(f"{v:.2f}", (xi, v), textcoords="offset points", xytext=(0, 2),
-                    ha="center", fontsize=5.2, color=ink)
+                    ha="center", fontsize=6, color=ink)
     for xi, v in zip(x + width / 2, wms_r2):
         ax.annotate(f"{v:.2f}", (xi, v), textcoords="offset points", xytext=(0, 2),
-                    ha="center", fontsize=5.2, color=ink)
+                    ha="center", fontsize=6, color=ink)
     ax.set_xticks(x)
     ax.set_xticklabels(["Species", "Strain"])
     ax.set_ylabel("PERMANOVA $R^2$")
@@ -112,7 +113,7 @@ def main():
     ax.set_title("Subject structure", loc="left", fontsize=7, color=ink, pad=3)
     fs.light_grid(ax, "y")
     fs.panel_label(ax, "C")
-    ax.legend(loc="upper right", fontsize=5.2, handlelength=1.2, labelspacing=0.2)
+    ax.legend(loc="upper right", fontsize=6, handlelength=1.2, labelspacing=0.2)
 
     # ---- D LOTO accuracy ----
     ax = fig.add_subplot(gs[1, 0])
@@ -126,12 +127,12 @@ def main():
            label="Full-depth WMS", zorder=2)
     for xi, v in zip(x - width / 2, nat_loto):
         ax.annotate(f"{v:.2f}", (xi, v), textcoords="offset points", xytext=(0, 2),
-                    ha="center", fontsize=5.2, color=ink)
+                    ha="center", fontsize=6, color=ink)
     for xi, v in zip(x + width / 2, wms_loto):
         ax.annotate(f"{v:.2f}", (xi, v), textcoords="offset points", xytext=(0, 2),
-                    ha="center", fontsize=5.2, color=ink)
+                    ha="center", fontsize=6, color=ink)
     ax.axhline(1 / 8, color=grey, lw=0.6, ls=(0, (3, 2)), zorder=1)
-    ax.text(0.52, 1 / 8 + 0.012, "chance", fontsize=5.0, color=grey, ha="center",
+    ax.text(0.52, 1 / 8 + 0.012, "chance", fontsize=6, color=grey, ha="center",
             va="bottom")
     ax.set_xticks(x)
     ax.set_xticklabels(["Species", "Strain"])
@@ -140,7 +141,7 @@ def main():
     ax.set_title("Leave-one-timepoint-out", loc="left", fontsize=7, color=ink, pad=3)
     fs.light_grid(ax, "y")
     fs.panel_label(ax, "D")
-    ax.legend(loc="upper left", fontsize=5.2, handlelength=1.2, labelspacing=0.2)
+    ax.legend(loc="upper left", fontsize=6, handlelength=1.2, labelspacing=0.2)
 
     # ---- E top WMS species within-species R2 ----
     ax = fig.add_subplot(gs[1, 1:])
@@ -150,7 +151,7 @@ def main():
     ax.barh(y, vals, height=0.66, color=orange, edgecolor="white", linewidth=0.3, zorder=2)
     for yi, v in zip(y, vals):
         ax.annotate(f"{v:.2f}", (v, yi), textcoords="offset points", xytext=(3, 0),
-                    va="center", fontsize=5.0, color=ink)
+                    va="center", fontsize=6, color=ink)
     ax.set_yticks(y)
     def short_name(species):
         parts = species.split("_")
@@ -159,14 +160,14 @@ def main():
         return species.replace("_", " ")
 
     ax.set_yticklabels([short_name(r["species"]) for r in species],
-                       fontsize=5.4, style="italic")
+                       fontsize=6, style="italic")
     ax.set_xlim(0, 1.02)
     ax.set_xlabel("Within-species strain-level subject $R^2$")
     ax.set_title("Top full-depth WMS species", loc="left", fontsize=7, color=ink, pad=3)
     fs.light_grid(ax, "x")
     fs.panel_label(ax, "E")
 
-    paths = fs.save(fig, OUT, width_mm=183)
+    paths = fs.save(fig, OUT, width_mm=176)
     print("wrote", *[p.name for p in paths])
 
 

@@ -29,11 +29,11 @@ def main():
     blue, grey = fs.PALETTE["blue_main"], fs.PALETTE["neutral"]
     ink = fs.PALETTE["ink"]
 
-    fig, axes = plt.subplots(1, 3, figsize=(fs.mm(183), fs.mm(72)))
+    fig, axes = plt.subplots(1, 3, figsize=(fs.mm(176), fs.mm(72)))
     fig.subplots_adjust(left=0.075, right=0.985, top=0.86, bottom=0.20, wspace=0.42)
 
     x = np.arange(len(rows))
-    width = 0.34
+    width = 0.28
 
     # ---- A precision / recall ----
     ax = axes[0]
@@ -51,13 +51,10 @@ def main():
                edgecolor=blue, linewidth=0.7, zorder=4, label="Recall")
     ax.scatter(x + width / 2, ss_r, marker="s", s=14, facecolor="white",
                edgecolor=grey, linewidth=0.7, zorder=4, label="Recall (StrainScan)")
-    for xi, v in zip(x, s2b_p):
-        ax.annotate(f"{v:.2f}", (xi - width / 2, v), textcoords="offset points",
-                    xytext=(0, 2), ha="center", fontsize=5.0, color=ink)
-    for xi, v in zip(x, ss_p):
-        if np.isfinite(v):
-            ax.annotate(f"{v:.2f}", (xi + width / 2, v), textcoords="offset points",
-                        xytext=(0, 2), ha="center", fontsize=5.0, color=ink)
+    # Every completed precision bar reaches 1.00, so the value is stated once
+    # instead of printing five overlapping "1.00" labels.
+    ax.annotate("precision = 1.00 (all)", (len(rows) - 0.55, 1.045), ha="right",
+                va="bottom", fontsize=6, color=ink)
     ax.set_xticks(x)
     ax.set_xticklabels([LABELS.get(r["species"], r["species"]) for r in rows], style="italic")
     ax.set_ylabel("Score")
@@ -79,16 +76,16 @@ def main():
            zorder=2)
     for xi, v in zip(x, s2b_t):
         ax.annotate(f"{v:.2f}", (xi - width / 2, v), textcoords="offset points",
-                    xytext=(0, 2), ha="center", fontsize=5.0, color=ink)
+                    xytext=(0, 2), ha="center", fontsize=6, color=ink)
     for xi, v in zip(x, ss_t):
         if np.isfinite(v):
             ax.annotate(f"{v:.1f}", (xi + width / 2, v), textcoords="offset points",
-                        xytext=(0, 2), ha="center", fontsize=5.0, color=ink)
+                        xytext=(0, 2), ha="center", fontsize=6, color=ink)
         else:
             ax.scatter([xi + width / 2], [0.55], marker="x", s=20, color=fs.PALETTE["red"],
                        linewidth=0.9, zorder=5)
             ax.annotate("DNF", (xi + width / 2, 0.62), ha="center", va="bottom",
-                        fontsize=5.0, color=fs.PALETTE["red"], zorder=6,
+                        fontsize=6, color=fs.PALETTE["red"], zorder=6,
                         bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none"))
     ax.set_yscale("log")
     ax.set_xticks(x)
@@ -111,16 +108,16 @@ def main():
            zorder=2)
     for xi, v in zip(x, s2b_m):
         ax.annotate(f"{v:.0f}", (xi - width / 2, v), textcoords="offset points",
-                    xytext=(0, 2), ha="center", fontsize=5.0, color=ink)
+                    xytext=(0, 2), ha="center", fontsize=6, color=ink)
     for xi, v in zip(x, ss_m):
         if np.isfinite(v):
             ax.annotate(f"{v:.0f}", (xi + width / 2, v), textcoords="offset points",
-                        xytext=(0, 2), ha="center", fontsize=5.0, color=ink)
+                        xytext=(0, 2), ha="center", fontsize=6, color=ink)
         else:
             ax.scatter([xi + width / 2], [62], marker="x", s=20, color=fs.PALETTE["red"],
                        linewidth=0.9, zorder=5)
             ax.annotate("DNF", (xi + width / 2, 72), ha="center", va="bottom",
-                        fontsize=5.0, color=fs.PALETTE["red"], zorder=6,
+                        fontsize=6, color=fs.PALETTE["red"], zorder=6,
                         bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none"))
     ax.set_yscale("log")
     ax.set_xticks(x)
@@ -141,9 +138,9 @@ def main():
                color="none", ms=4, label="Recall, StrainScan"),
     ]
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=4,
-               fontsize=5.6, handlelength=1.2, columnspacing=1.0)
+               fontsize=6, handlelength=1.2, columnspacing=1.0)
 
-    paths = fs.save(fig, OUT, width_mm=183)
+    paths = fs.save(fig, OUT, width_mm=176)
     print("wrote", *[p.name for p in paths])
 
 

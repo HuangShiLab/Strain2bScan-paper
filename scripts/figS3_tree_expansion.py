@@ -47,7 +47,7 @@ def main():
     ]
     colours = {"MSA-1002": fs.PALETTE["blue_main"], "MSA-1003": fs.PALETTE["orange"]}
 
-    fig, axes = plt.subplots(1, 2, figsize=(fs.mm(183), fs.mm(58)), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(fs.mm(176), fs.mm(58)), sharey=True)
     fig.subplots_adjust(left=0.185, right=0.985, top=0.80, bottom=0.215, wspace=0.08)
 
     metrics = ((0, "F1", "A"), (1, "Bray\u2013Curtis similarity", "B"))
@@ -57,9 +57,11 @@ def main():
             v20 = d[(sample, "120")][metric_index]
             v28 = d[(sample, "164")][metric_index]
             ax.plot([v20, v28], [yi, yi], color=colours[mock], lw=0.9, alpha=0.45, zorder=2)
-            ax.scatter(v20, yi, s=13, facecolors="white", edgecolors=colours[mock],
+            # Nested marker sizes: where the two trees agree exactly, the filled
+            # 28-species dot sits inside the open 20-species ring and both stay visible.
+            ax.scatter(v20, yi, s=30, facecolors="white", edgecolors=colours[mock],
                        linewidths=0.8, zorder=3)
-            ax.scatter(v28, yi, s=13, color=colours[mock], zorder=4)
+            ax.scatter(v28, yi, s=11, color=colours[mock], zorder=4)
         ax.set_yticks(y)
         ax.set_yticklabels([c[0] for c in conditions], fontsize=6.4)
         ax.set_xlabel(xlabel)
@@ -72,14 +74,14 @@ def main():
     ax = axes[0]
     yi = 1  # MSA-1003 rep 2
     ax.annotate("\u0394 = \u22120.085", xy=(0.795, yi), xytext=(0.60, yi + 0.52),
-                fontsize=5.8, color=fs.PALETTE["muted"], ha="center",
+                fontsize=6, color=fs.PALETTE["muted"], ha="center",
                 bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none"),
                 arrowprops=dict(arrowstyle="-", lw=0.5, color=fs.PALETTE["muted"],
                                 shrinkA=1, shrinkB=2))
 
     handles = [Line2D([], [], marker="o", markerfacecolor="white", markeredgecolor=".35",
-                      markersize=4, lw=0, label="20-species tree"),
-               Line2D([], [], marker="o", color=".35", markersize=4, lw=0,
+                      markersize=6.2, lw=0, label="20-species tree"),
+               Line2D([], [], marker="o", color=".35", markersize=3.4, lw=0,
                       label="28-species tree"),
                Line2D([], [], color=colours["MSA-1002"], lw=2.2, label="MSA-1002 titration"),
                Line2D([], [], color=colours["MSA-1003"], lw=2.2, label="MSA-1003 replicates")]
@@ -87,10 +89,10 @@ def main():
                fontsize=6, handlelength=1.1, columnspacing=1.2)
 
     fig.text(0.012, 0.975,
-             "Reference-tree expansion 20 \u2192 28 species leaves every call profile unchanged",
-             ha="left", va="top", fontsize=6.8, fontweight="bold", color=fs.PALETTE["ink"])
+             "Reference-tree expansion: 20 \u2192 28 species",
+             ha="left", va="top", fontsize=7, fontweight="bold", color=fs.PALETTE["ink"])
 
-    paths = fs.save(fig, OUT, width_mm=183)
+    paths = fs.save(fig, OUT, width_mm=176)
     print("wrote", *[p.name for p in paths])
 
 
