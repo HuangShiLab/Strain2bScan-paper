@@ -9,6 +9,13 @@ Target journal: **Microbiome** (BMC; primary). Backup: **Nature Microbiology**, 
 - [x] Author contributions using the standard two-author CRediT-style template.
 - [x] Data and code availability with versioned repository tag (`results-simplified-2026-12-17`).
 - [x] Figures 1–11 and Supplementary Figures S1–S6, all cited in the main text.
+- [x] All 17 figures rebuilt at 183 mm with the house palette; legend panel letters re-verified against the rendered panels (Fig 1 A–C, Fig 3 A–D, Fig 7 A–D, Fig 8 A–D, Fig 9 A–D, Fig 10 A–E, Fig 11 A–I).
+- [x] Figure collision audit: no text–text collisions in any of the 17 figures; remaining text–stroke flags are gridlines/legend-handle false positives confirmed by final-size visual review.
+- [x] BMC structure: structured abstract (Background/Results/Conclusions), 7 keywords, Background, Results, Discussion, Conclusions, Methods, Declarations (ethics, consent for publication, data availability, competing interests, funding, authors' contributions, acknowledgements).
+- [x] ZipStrain (Genome Biology 2026) positioned as a mapping-based complement; reference updated from preprint; Table 9 row and Discussion paragraph added.
+- [x] Newly surfaced results written into the text: 99.9% host boundary (F1 0.095), MSA-1005/MSA-1007 clean-mock deficits, *K. pneumoniae* F1 0.286 vs 0.889, StrainGST P/R 1.0 at all depths, 43.7% macaque no-call rate.
+- [x] Repeated-measures scope stated for the saliva (32 libraries / 8 subjects) and rhesus (128 libraries / 4 animals) PERMANOVA results; LI-enrichment confound with species biogeography stated.
+- [x] Cover letter drafted (`manuscript/cover_letter.md`).
 - [x] Tables 1–9 and Supplementary Tables S1–S22, all cited in citation order.
 - [x] References renumbered by first appearance through the 2025–2026 literature; DOIs checked for Mash, sourmash and ART.
 - [x] Methods for current Strain2bScan, StrainScan, inStrain and StrainGST comparators.
@@ -26,6 +33,9 @@ Target journal: **Microbiome** (BMC; primary). Backup: **Nature Microbiology**, 
 
 - [ ] Confirm the funder name for award 32572519 (not recorded in the repository).
 - [ ] Add ORCID identifiers if required by the target journal.
+- [ ] Confirm the funder name written into the Funding declaration (National Natural Science Foundation of China for award 32572519).
+- [ ] Add the first author's email address to the title block.
+- [ ] Add suggested reviewers to the cover letter, or delete that line if the journal does not request them.
 - [ ] Deposit the Zenodo package (manifest and checksums prepared in `results/monkey_spatial_148/`) and insert the DOI.
 - [ ] Confirm Microbiome figure/table formatting and reference style at submission (numbered citations already used).
 - [ ] Add any journal-specific competing-interest, ethics/data-use and acknowledgements statements.

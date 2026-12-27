@@ -1,12 +1,12 @@
-# Introduction
+# Background
 
 Microbial strains within a species can differ in virulence, antibiotic resistance, metabolic capacity and
 host interaction. Resolving which strains are present, and at what abundance, is therefore central to
-microbiome and clinical metagenomics. The 16S rRNA gene, the workhorse of community surveys, resolves
+microbiome and clinical metagenomics. The 16S rRNA gene (16S), the workhorse of community surveys, resolves
 species but not strains because its between-strain distances are essentially uncorrelated with genome-wide
 divergence. Shotgun metagenomes retain this signal, and reference k-mer methods such as
-StrainScan [[1]] and StrainGE [[2]], marker-gene methods such as StrainPhlAn [[3]], and sketch-based abundance
-estimators such as sylph [[4]] now make strain-level profiling routine for individual samples and species.
+StrainScan [1] and StrainGE [2], marker-gene methods such as StrainPhlAn [3], and sketch-based abundance
+estimators such as sylph [4] now make strain-level profiling routine for individual samples and species.
 
 Two constraints restrict broad use of shotgun-based strain profiling. The first is scale: full k-mer
 methods index and query the k-mer content of each reference genome, and a sample's k-mers are counted again
@@ -18,7 +18,7 @@ the informative bacterial fraction is depleted precisely where strain resolution
 
 Reduced-representation sequencing offers a route through both constraints. Type-IIB restriction ("2bRAD")
 digestion releases a sparse, reproducible set of fixed-length tags that represent roughly 1–2% of the
-genome [[5]]. As a wet-lab protocol (2bRAD-M / Fast2bRAD-M) [[6,7]], it enriches informative markers before
+genome [5]. As a wet-lab protocol (2bRAD-M / Fast2bRAD-M) [6,7], it enriches informative markers before
 host DNA dominates the library and supports profiling of picogram inputs, heavily host-contaminated samples
 and degraded material. This marker space has mainly supported species-level profiling, but strain-resolved
 methods do not require the whole genome. They score samples on unique markers that distinguish a strain or
@@ -27,19 +27,22 @@ informative marker set, 50–100× smaller than the full k-mer set.
 
 We present **Strain2bScan** (Fig 1), which applies within-species clustering, unique-marker scoring and
 abundance estimation to 2bRAD tags in Rust; these resolution principles were established for full-k-mer
-strain profilers such as StrainScan [[1]]. Its tag lengths and
-recognition patterns match Fast2bRAD-M / `2bRADExtraction.pl` [[7]] exactly, so the species and strain layers
+strain profilers such as StrainScan [1]. Its tag lengths and
+recognition patterns match Fast2bRAD-M / `2bRADExtraction.pl` [7] exactly, so the species and strain layers
 share one marker space. The implementation supports two entry points. Native BcgI 2bRAD experimental
 libraries enable strain-level analysis of low-biomass, high-host microbiomes. In-silico digestion of
 conventional shotgun metagenomes enables digest-once, cohort-scale analysis, in which the marginal cost of
 another species is a search against a compact panel rather than a second pass over sample k-mers.
 
-Recent work has expanded the strain-profiling toolkit in complementary directions. ChronoStrain [[8]]
-models strain trajectories across longitudinal samples, Strainify [[9]] estimates abundances from short
-reads at low coverage, ZipStrain [[10]] accelerates mapping-based population comparisons, and a 2026
-plant-microbiome benchmark [[11]] compares reference-based tools under co-present strain diversity. These
-approaches address important longitudinal, low-coverage and scalable settings, but none uses the sparse
-single-copy 2bRAD marker space as a digest-once substrate for native and shotgun inputs.
+Recent work has expanded the strain-profiling toolkit in complementary directions. ChronoStrain [8]
+models strain trajectories across longitudinal samples, Strainify [9] estimates abundances from short
+reads at low coverage, and a 2026 plant-microbiome benchmark [11] compares reference-based tools under
+co-present strain diversity. ZipStrain [10] takes a mapping-based route: reads are aligned to references,
+per-position nucleotide frequencies are stored in a compressed columnar profile, and pairwise population
+comparisons become fast enough for thousands of samples, with gene-level comparisons and identity-by-state
+analytics built on that representation. These approaches address important longitudinal, low-coverage and
+scalable settings, but all of them begin from mapped shotgun reads. None uses the sparse single-copy 2bRAD
+marker space as a digest-once substrate for native and shotgun inputs.
 
 Our contributions are fourfold. (i) We quantify the strain information content of 2bRAD tags relative to
 16S across 15 genome panels (Results, Part I; Fig 2). (ii) We implement strain-cluster resolution,

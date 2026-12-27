@@ -10,6 +10,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
+import figstyle as fs
+
 
 INPUT = Path("results/species_first_gtdb_20261130/results/saliva32_method1_cap20_corrected_bcgI.tsv")
 OUTDIR = Path("figures/source_panels")
@@ -168,85 +170,134 @@ def main():
 
     subject_colors = {s: color for s, color in zip(
         sorted(set(labels), key=lambda x: int(x)),
-        ["#1f77b4", "#d62728", "#2ca02c", "#9467bd", "#ff7f0e", "#8c564b", "#e377c2", "#17becf"])}
+        [fs.PALETTE["blue_main"], fs.PALETTE["red"], fs.PALETTE["green"],
+         fs.PALETTE["purple"], fs.PALETTE["orange"], fs.PALETTE["teal"],
+         fs.PALETTE["blue_secondary"], fs.PALETTE["muted"]])}
 
-    plt.rcParams.update({"font.size": 15, "axes.titlesize": 15,
-                         "axes.labelsize": 14.5, "legend.fontsize": 11})
-    fig, axes = plt.subplots(2, 4, figsize=(18, 10), layout="constrained")
-    ax = axes[0, 0]
+    fs.setup(6.5)
+    BLUE, PURPLE = fs.PALETTE["blue_main"], fs.PALETTE["purple"]
+    fig = plt.figure(figsize=(fs.mm(183), fs.mm(158)))
+    gs = fig.add_gridspec(3, 10, left=.068, right=.988, top=.945, bottom=.075,
+                          hspace=.62, wspace=3.1,
+                          height_ratios=[1.0, 1.22, 1.0])
+    axA = fig.add_subplot(gs[0, 0:5])
+    axB = fig.add_subplot(gs[0, 5:10])
+    axC = fig.add_subplot(gs[1, 0:10])
+    axD = fig.add_subplot(gs[2, 0:2])
+    axE = fig.add_subplot(gs[2, 2:4])
+    axF = fig.add_subplot(gs[2, 4:6])
+    axG = fig.add_subplot(gs[2, 6:8])
+    axH = fig.add_subplot(gs[2, 8:10])
+
+    # A species PCoA
     for label in np.unique(labels):
         ix = labels == label
-        ax.scatter(species_coords[ix, 0], species_coords[ix, 1], s=95,
-                   color=subject_colors[label], label=f"Subject {label}")
-    ax.set_title(f"A Species PCoA (R²={species_stats[0]:.3f})")
-    ax.set_xlabel(f"PCo1 ({species_exp[0]*100:.0f}%)"); ax.set_ylabel(f"PCo2 ({species_exp[1]*100:.0f}%)")
-    ax.legend(ncol=4, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.20), fontsize=10)
+        axA.scatter(species_coords[ix, 0], species_coords[ix, 1], s=15,
+                    color=subject_colors[label], label=f"S{label}",
+                    linewidth=0, alpha=0.92)
+    axA.set_title(f"A  Species PCoA (R\u00b2 = {species_stats[0]:.3f})", loc="left",
+                  fontweight="bold", pad=3)
+    axA.set_xlabel(f"PCo1 ({species_exp[0]*100:.0f}%)")
+    axA.set_ylabel(f"PCo2 ({species_exp[1]*100:.0f}%)")
+    fs.light_grid(axA, "both")
 
-    ax = axes[0, 1]
+    # B strain PCoA
     for label in np.unique(labels):
         ix = labels == label
-        ax.scatter(strain_coords[ix, 0], strain_coords[ix, 1], s=95,
-                   color=subject_colors[label], label=f"Subject {label}")
-    ax.set_title(f"B Strain PCoA (R²={strain_stats[0]:.3f})")
-    ax.set_xlabel(f"PCo1 ({strain_exp[0]*100:.0f}%)"); ax.set_ylabel(f"PCo2 ({strain_exp[1]*100:.0f}%)")
+        axB.scatter(strain_coords[ix, 0], strain_coords[ix, 1], s=15,
+                    color=subject_colors[label], label=f"S{label}",
+                    linewidth=0, alpha=0.92)
+    axB.set_title(f"B  Strain PCoA (R\u00b2 = {strain_stats[0]:.3f})", loc="left",
+                  fontweight="bold", pad=3)
+    axB.set_xlabel(f"PCo1 ({strain_exp[0]*100:.0f}%)")
+    axB.set_ylabel(f"PCo2 ({strain_exp[1]*100:.0f}%)")
+    fs.light_grid(axB, "both")
+    handles, labels_leg = axB.get_legend_handles_labels()
+    fig.legend(handles, labels_leg, ncol=8, loc="center",
+               bbox_to_anchor=(0.5, 0.695), fontsize=5.6, handlelength=0.7,
+               columnspacing=1.1, handletextpad=0.28, labelspacing=0.2)
 
-    ax = axes[0, 2]
+    # C per-species strain signal
     names = [x[0].replace("_", " ") for x in per_species][::-1]
     vals = [x[1] for x in per_species][::-1]
-    ax.barh(names, vals, color="#2878b5")
-    ax.tick_params(axis="y", labelsize=11.5)
-    ax.axvline(strain_stats[0], linestyle="--", color="black")
-    ax.set_title("C Per-species strain signal\n(dashed: whole-community R²)")
-    ax.set_xlabel("strain-level subject PERMANOVA R²")
+    axC.barh(names, vals, color=BLUE, height=0.66)
+    axC.tick_params(axis="y", labelsize=6.0)
+    for yi, v in enumerate(vals):
+        axC.text(v - 0.015, yi, f"{v:.2f}", va="center", ha="right",
+                 fontsize=5.4, color="white")
+    axC.axvline(strain_stats[0], linestyle="--", color=fs.PALETTE["ink"], lw=0.6, zorder=5)
+    axC.set_xlim(0, 1.03)
+    axC.set_title("C  Per-species strain signal (dashed: whole-community R\u00b2)",
+                  loc="left", fontweight="bold", pad=3)
+    axC.set_xlabel("Strain-level subject PERMANOVA R\u00b2")
+    fs.light_grid(axC, "x")
 
-    ax = axes[0, 3]
-    ax.boxplot([species_d[np.triu_indices(len(samples), 1)], strain_d[np.triu_indices(len(samples), 1)]],
-               tick_labels=["Species", "Strain"], patch_artist=True)
-    ax.tick_params(axis="x", labelsize=13)
-    ax.set_title("D Bray–Curtis distances")
-    ax.set_ylabel("Bray–Curtis distance")
+    # D Bray-Curtis distances
+    axD.boxplot([species_d[np.triu_indices(len(samples), 1)],
+                 strain_d[np.triu_indices(len(samples), 1)]],
+                tick_labels=["Species", "Strain"], patch_artist=True,
+                widths=0.5, medianprops=dict(color="white", lw=0.8),
+                boxprops=dict(lw=0.5), whiskerprops=dict(lw=0.5),
+                capprops=dict(lw=0.5), flierprops=dict(ms=1.4, lw=0.3))
+    axD.set_title("D  Bray\u2013Curtis distance", loc="left", fontweight="bold", pad=3)
+    axD.set_ylabel("Bray\u2013Curtis distance")
+    fs.light_grid(axD, "y")
 
-    ax = axes[1, 0]
-    within = strain_d[np.triu_indices(len(samples), 1)]
+    # E within vs between subject
     vals_within, vals_between = [], []
     for i, a in enumerate(samples):
         ia = samples.index(a)
         for b in samples[i + 1:]:
             ib = samples.index(b)
             (vals_within if subject(a) == subject(b) else vals_between).append(strain_d[ia, ib])
-    ax.boxplot([vals_within, vals_between], tick_labels=["Within subject", "Between subjects"],
-               patch_artist=True)
-    ax.tick_params(axis="x", labelsize=9.5)
-    ax.set_title("E Within vs between subject")
-    ax.set_ylabel("Strain-profile Bray–Curtis distance")
+    axE.boxplot([vals_within, vals_between], tick_labels=["Within", "Between"],
+                patch_artist=True, widths=0.5,
+                medianprops=dict(color="white", lw=0.8), boxprops=dict(lw=0.5),
+                whiskerprops=dict(lw=0.5), capprops=dict(lw=0.5),
+                flierprops=dict(ms=1.2, lw=0.3))
+    axE.set_title("E  Within vs between subject", loc="left", fontweight="bold", pad=3)
+    axE.set_ylabel("Strain-profile Bray\u2013Curtis")
+    fs.light_grid(axE, "y")
 
-    ax = axes[1, 1]
+    # F leave-one-timepoint-out
     accuracies = [loo(species_d, labels), loo(strain_d, labels)]
-    bars = ax.bar(["Species", "Strain"], accuracies, color=["#9467bd", "#2878b5"])
-    ax.axhline(.125, linestyle=":", color="black")
-    ax.text(0.5, 1.035, "dotted line: chance = 1/8", fontsize=10, va="bottom", ha="center", color="black")
+    bars = axF.bar(["Species", "Strain"], accuracies, color=[PURPLE, BLUE], width=0.55)
+    axF.axhline(.125, linestyle=":", color=fs.PALETTE["ink"], lw=0.6, zorder=4)
+    axF.text(0.50, .155, "chance\n1/8", fontsize=4.9, va="bottom", ha="center",
+             color=fs.PALETTE["muted"], linespacing=1.15, zorder=6,
+             bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="none"))
     for bar, acc in zip(bars, accuracies):
-        ax.text(bar.get_x() + bar.get_width()/2, acc + .02, f"{acc*100:.1f}%", ha="center", fontweight="bold", fontsize=13)
-    ax.set_ylim(0, 1.08); ax.set_title("F Leave-one-timepoint-out")
-    ax.set_ylabel("Accuracy")
+        axF.text(bar.get_x() + bar.get_width() / 2, acc + .012, f"{acc*100:.1f}%",
+                 ha="center", fontweight="bold", fontsize=5.6)
+    axF.set_ylim(0, 1.09)
+    axF.set_xlim(-0.55, 1.55)
+    axF.set_title("F  Leave-one-timepoint-out", loc="left", fontweight="bold", pad=3)
+    axF.set_ylabel("Accuracy")
+    fs.light_grid(axF, "y")
 
-    ax = axes[1, 2]
-    ax.boxplot(groups.values(), tick_labels=["Same", "Diff.\nsame TP", "Diff.\ndiff TP"], patch_artist=True,
-               boxprops=dict(facecolor="#c6dbef"))
-    ax.set_title("G Dominant-cluster sharing")
-    ax.set_ylabel("Sharing rate")
+    # G dominant-cluster sharing
+    axG.boxplot(groups.values(), tick_labels=["Same", "Diff.\nsame TP", "Diff.\ndiff TP"],
+                patch_artist=True, widths=0.5,
+                boxprops=dict(facecolor=fs.PALETTE["blue_light"], lw=0.5),
+                medianprops=dict(lw=0.7), whiskerprops=dict(lw=0.5),
+                capprops=dict(lw=0.5), flierprops=dict(ms=1.2, lw=0.3))
+    axG.set_title("G  Dominant-cluster sharing", loc="left", fontweight="bold", pad=3)
+    axG.set_ylabel("Sharing rate")
+    fs.light_grid(axG, "y")
 
-    ax = axes[1, 3]
-    ax.boxplot(any_groups.values(), tick_labels=["Same", "Diff.\nsame TP", "Diff.\ndiff TP"], patch_artist=True,
-               boxprops=dict(facecolor="#fdd0a2"))
-    ax.set_title("H Any-shared sharing")
-    ax.set_ylabel("Sharing rate")
+    # H any-shared sharing
+    axH.boxplot(any_groups.values(), tick_labels=["Same", "Diff.\nsame TP", "Diff.\ndiff TP"],
+                patch_artist=True, widths=0.5,
+                boxprops=dict(facecolor="#F2C14E", lw=0.5),
+                medianprops=dict(lw=0.7), whiskerprops=dict(lw=0.5),
+                capprops=dict(lw=0.5), flierprops=dict(ms=1.2, lw=0.3))
+    axH.set_title("H  Any-shared sharing", loc="left", fontweight="bold", pad=3, fontsize=6.0)
+    axH.set_ylabel("Sharing rate")
+    fs.light_grid(axH, "y")
 
-    fig.suptitle("Species-first GTDB r226 saliva strain profiles (8 subjects × 4 within-day timepoints)",
-                 fontsize=17, fontweight="bold")
     OUTDIR.mkdir(parents=True, exist_ok=True); NUMBERED.mkdir(parents=True, exist_ok=True)
     for out in (OUTDIR / "saliva_fig07_species_first.png", NUMBERED / "Fig04_real_saliva_timecourse.png"):
-        fig.savefig(out, dpi=300)
+        fig.savefig(out, dpi=600)
     for out in (OUTDIR / "saliva_fig07_species_first.pdf", NUMBERED / "Fig04_real_saliva_timecourse.pdf"):
         fig.savefig(out)
     summary = {"species_R2": species_stats[0], "species_p": species_stats[2],

@@ -17,7 +17,7 @@ subject in 96.9% of leave-one-timepoint-out tests, and within-subject dominant-c
 between-subject sharing by 0.320 (bootstrap 95% CI 0.264–0.375) (Fig 4; Supplementary Table S3). On the
 original 19-species oral panel used for the shotgun comparison, strain features reached 96.9% while species
 features reached 78.1%, which is where the WMS species baseline originates (Fig 10C). The full-depth
-32-pair comparison showed both modality-specific sensitivity and modality-specific omissions, reinforcing that
+32-library comparison showed both modality-specific sensitivity and modality-specific omissions, reinforcing that
 these real-data comparisons describe assay scope rather than validate either modality (Fig 10).
 
 A rhesus macaque GI spatial cohort extended this logic from person-specific stability to spatial ecology.
@@ -44,8 +44,9 @@ The head-to-head timing comparison is an end-to-end engineering comparison under
 (Strain2bScan native arm64; comparators in linux/amd64 containers under host emulation): it measures the
 combined effect of the sparse marker space, Rust implementation and compact data structures, and was not
 designed to apportion these contributions causally or to support like-for-like algorithmic attribution.
-Clean-mock precision depended on input composition and threshold semantics, so the scale claim should be
-read together with the accuracy and cluster-space conditions in Tables 1 and 2. The framework's strongest
+Clean-mock accuracy was composition-dependent in both directions (MSA-1005 and MSA-1007 reached mean F1
+0.611 and 0.721 against StrainScan 1.000, Fig 9C), so the scale claim should be read together with the
+accuracy and cluster-space conditions in Tables 1 and 2. The framework's strongest
 current position is therefore scalable strain resolution across mixed cohorts, rather than uniform
 higher precision on every mock.
 
@@ -57,6 +58,17 @@ defined the most important algorithmic boundary (Fig 7). A within-cluster overla
 uses read placement after occurrence-based uniqueness would directly test whether near-clonal recall can
 increase without sacrificing precision.
 
+The same boundary explains the one large per-species accuracy deficit. *K. pneumoniae* combined high
+within-species diversity with closely related clusters, and Strain2bScan partitioned its 47-genome pool into
+28 clusters against 27 for StrainScan while reaching only F1 0.286 (Table 1). Because 13 of the 14 completed
+species had median F1 1.000 for both tools, this is a cluster-partition failure at one point in diversity
+space, not a general loss; it is also the clearest case where the reported species medians and the
+species-level distributions disagree, which is why both are reported. The clean shotgun mocks show the same
+composition dependence from the other direction: MSA-1005 and MSA-1007 reached mean F1 0.611 and 0.721
+against StrainScan 1.000 (Fig 9C). Read together, the accuracy claim is therefore conditional: 2bRAD
+markers recover strain clusters reliably where the reference partitions cleanly and the community is
+host-dominated, and less reliably where closely related clusters must be separated on sparse markers.
+
 Panel and reference quality control the transportability of all strain calls. A niche-appropriate,
 genome-rich oral panel recovered individual-specific structure that a generic pathogen panel did not, and
 body-site-complete pangenomes are needed before sparse vaginal or meconium marker evidence can support
@@ -65,7 +77,26 @@ complete relative, but markers absent from every reference remain unavailable. B
 completeness-aware gating and explicit absent-strain models are therefore the next tests for open-world
 surveillance rather than optional engineering refinements.
 
-The comparator scope is also explicit. StrainScan [1] and inStrain [13] were executed on the shotgun
+The relationship to mapping-based strain profilers is complementary rather than competitive. ZipStrain
+[10] aligns reads to references, stores per-position nucleotide frequencies in a compressed columnar
+profile built on Polars, DuckDB and PyTorch, and uses that representation for population-scale pairwise
+comparison, gene-level comparisons and identity-by-state analytics; on one NVIDIA A100 it completed more
+than 300 million pairwise comparisons across 25,000 samples in under 20 hours for a single reference genome,
+and its 500-fold speed-up is measured against inStrain. Those numbers describe a different operation from
+the one benchmarked here. Strain2bScan never aligns reads: it searches a sparse marker space, so its cost
+scales with panel searches rather than with mapped positions, and it accepts native BcgI 2bRAD-M libraries,
+which mapping-based tools do not document as input. The 121–146× cohort-level projection reported here is a
+per-species k-mer search comparison and should not be read against ZipStrain's pairwise-comparison
+throughput. What the two approaches do share is the underlying statistics of strain comparison, and two of
+ZipStrain's constructs transfer directly to marker space: the longest identical stretch between two strains
+is computable from shared 2bRAD tags and would give a continuous, alignment-free analogue of the binary
+cluster call, which is exactly where near-clonal and *K. pneumoniae*-type recall is weakest; and
+identity-by-state sharing, applied to the saliva and rhesus cohorts analysed here, would replace the
+dominant-cluster Jaccard summaries with a metric that has an established population-genetic reading. Neither
+is implemented in the present release, and both are the most direct route from the current cluster calls to
+SNV-level questions without adopting a mapping step.
+
+The scope of the executed comparators is equally explicit. StrainScan [1] and inStrain [13] were executed on the shotgun
 benchmarks, whereas StrainGST [2] was analyzed in StrainGE's 0.90-reference space and reported separately
 because those calls cannot be pooled with 0.95-space Strain2bScan or StrainScan metrics (Tables 4 and 9). The
 other comparators likewise used their own call units, so cross-tool accuracy panels are descriptive rather
@@ -79,6 +110,12 @@ Two applications follow directly from the evidence. Native 2bRAD-M is appropriat
 mass or degradation limits shotgun recovery, with tumour, FFPE and skin as priority targets that remain to
 be tested. In-silico digestion is appropriate for large shotgun cohorts in which repeated per-species
 k-mer searches dominate cost. The rhesus GI analysis illustrates the second use: one panel spans multiple
-species and links strain-cluster structure to regional, mucosal/luminal and metabolic contrasts. Resolving
+species and links strain-cluster structure to regional, mucosal/luminal and metabolic contrasts. Two
+constraints on that illustration should travel with it. The cohort contributes 128 libraries but only four
+animals, so every sharing contrast is an unweighted description of these four hosts rather than a
+population estimate, and no library is an independent replicate of its host. The large-intestine enrichment
+is likewise computed in a panel whose species are themselves regionally structured, so cluster-level
+enrichment mixes species biogeography with within-species turnover; separating the two requires the
+within-species contrasts that the cluster calls alone cannot supply. Resolving
 those regimes in one marker space turns reduced-representation sequencing from a species-profile protocol
 into a practical route to strain-resolved microbiome analysis.

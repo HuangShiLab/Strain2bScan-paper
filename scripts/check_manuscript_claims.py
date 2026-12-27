@@ -38,8 +38,8 @@ if full_manuscript.count("\n## Results\n") != 1:
     fail("assembled manuscript must contain exactly one top-level Results heading")
 if re.search(r"^##\s+Results\s*\n+###\s+Results\s*$", full_manuscript, flags=re.M):
     fail("assembled manuscript contains a duplicated nested Results heading")
-for heading in ("## Introduction", "## Results", "## Discussion", "## Methods",
-                "## Figure legends", "## Tables", "## References"):
+for heading in ("## Background", "## Results", "## Discussion", "## Conclusions", "## Methods",
+                "## Declarations", "## Figure legends", "## Tables", "## References"):
     if full_manuscript.count("\n" + heading + "\n") != 1:
         fail(f"assembled manuscript must contain exactly one {heading!r} heading")
 config_path = ROOT / "results/benchmark_configuration.json"

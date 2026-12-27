@@ -302,12 +302,12 @@ call space; abundance error uses Bray–Curtis dissimilarity or L2 distance agai
 truth. Timing used the resource manager or `/usr/bin/time` and reports wall-clock time and maximum
 resident set size.
 
-### 2bRAD versus 16S reference panels
+### 2bRAD versus 16S rRNA gene reference panels
 
 For the 15-species motivation analysis, ~50 genomes per species were obtained from NCBI through ENA and
 restricted to CheckM [18] completeness ≥ 97%, contamination ≤ 5% and assembly level Complete
 Genome/Chromosome. Whole-genome distance used bottom-3000 canonical 21-mer MinHash; 2bRAD distance used
-BcgI tags built by Strain2bScan; 16S distance used the longest barrnap [20] gene, HMMER [21] alignment
+BcgI tags built by Strain2bScan; 16S rRNA gene distance used the longest barrnap [20] 16S rRNA gene, HMMER [21] alignment
 and 21-mer Jaccard. Mash [14] distances were converted with
 D(J) = −ln(2J/(1+J)), and per-species Spearman correlations against whole-genome distance used 95% CIs
 from 500 genome subsamples.
@@ -333,7 +333,9 @@ within-day timepoints. Libraries were profiled against the original oral panel (
 species, up to 25 genomes/species; henceforth the original oral panel) with species gates of 20 panel-specific markers and two detected species markers and call
 gates of two supporting markers and 0.01 coverage. Strain- and species-level cross-species matrices used
 `sample_fraction`; within-species analyses used within-species relative abundance. Bray–Curtis
-dissimilarities were tested by PERMANOVA with 4,999 label permutations (seed 42) [24]. Host assignment used
+dissimilarities were tested by PERMANOVA with 4,999 unconstrained label permutations (seed 42) [24];
+libraries were treated as exchangeable units, so the resulting R² is a library-level between-host fraction
+and is not adjusted for the repeated-measures design. Host assignment used
 leave-one-timepoint-out 1-nearest-neighbour classification, and subject-aware cluster bootstrap with
 20,000 resamples provided uncertainty. Full-depth paired comparisons used all 32 WMS/native pairs.
 

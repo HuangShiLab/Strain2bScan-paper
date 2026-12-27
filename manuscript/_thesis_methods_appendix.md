@@ -149,10 +149,10 @@ the *community* cost. A full-k-mer tool has no shared per-sample representation 
 the sample-side count once *per species*: total ≈ *N × S ×* (k-mer count + search). Strain2bScan digests
 each sample **once** into a shared marker multiset and matches it against every species' inverted index at a
 marginal cost *ε* of a hash-set intersection: total ≈ *N × (digest + S·ε)*. Because *ε* ≪ (k-mer count),
-the ratio grows with *S*; an *S*-fold structural advantage confirmed empirically at ~132× on 100 samples
-of a 55-species community (Fig 9C) and reproduced in the head-to-head, where StrainScan, lacking a
+the ratio grows with *S*; an *S*-fold structural advantage confirmed empirically at 46–105× across the
+three measured community sizes (Fig 8D) and reproduced in the head-to-head, where StrainScan, lacking a
 multi-species mode, must run each community sample once per species and so pays 100–398 s per sample versus
-1–9 s for a single Strain2bScan pass (Fig 9F).
+1–9 s for a single Strain2bScan pass.
 
 ### Implementation and determinism
 

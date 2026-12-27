@@ -20,7 +20,7 @@
 | *S. epidermidis* | 15 | 50 | 9 | 9 | 1.000 | 1.000 | 1.000 | 1.000 | 0.667 | 0.800 | 0.800 | 1.6 s / 0.14 GiB | 15 min / 8 GiB |
 | *S. pneumoniae* | 15 | 50 | 38 | 38 | 1.000 | 1.000 | 1.000 | 1.000 | 0.667 | 0.800 | 1.000 | 1.5 s / 0.16 GiB | 11 min / 11 GiB |
 
-**Median across 14 species with completed paired runs:** Strain2bScan P 1.000 / R 1.000 / F1 1.000; StrainScan P 1.000 / R 0.667 / F1 0.800. Species medians conceal a precision/recall trade-off for *K. pneumoniae*. Mean paired differences and 95% intervals are in `strainscan_rerun/current_uncertainty_summary.tsv`.
+**Median across 14 species with completed paired runs:** Strain2bScan P 1.000 / R 1.000 / F1 1.000; StrainScan P 1.000 / R 0.667 / F1 0.800. **Mean across the same 14 species:** Strain2bScan P 0.945 / R 0.931 / F1 0.928; StrainScan P 1.000 / R 0.753 / F1 0.854. Medians and means disagree because one species, *K. pneumoniae*, reaches only F1 0.286 for Strain2bScan against 0.889 for StrainScan; across the remaining 13 completed species both tools have median F1 1.000. The species median is therefore a statement about typical behaviour and the mean a statement about average behaviour, and both are reported. Mean paired differences and 95% intervals are in `strainscan_rerun/current_uncertainty_summary.tsv`.
 **Table 2. Accuracy and same-container per-sample cost by sequencing depth (single-species medians).** Accuracy uses final Strain2bScan and StrainScan on the 204 completed paired runs from `strainscan_rerun/current_single_by_depth.tsv`; StrainGST accuracy uses its separate 0.90-reference space from `strainge_rerun/simulation_single_by_depth.tsv` and is not pooled. Cost is the median of the same-container subset in `sim_headtohead_profile_sameenv.tsv`; both tools ran as linux/amd64 containers; RSS is in binary MiB. Cost n is reported separately from accuracy n.
 
 | Depth (×) | Accuracy n | S2B P/R/F1 | StrainScan P/R/F1 | StrainGST P/R/F1† | Cost n | S2B time / RSS | StrainScan time / RSS |
@@ -118,6 +118,7 @@ can also process after in-silico digestion.
 | 2bRAD-M / Fast2bRAD-M | No | Native BcgI 2bRAD reads | Mainly species | Same restriction-assay family; provides the species-level upstream context for Strain2bScan. |
 | sylph | No | Shotgun sketches | Mainly species and ANI | Context for rapid species-level profiling; not a strain-resolved benchmark here. |
 | StrainPhlAn | No | Shotgun marker genes | Strain types | Context for marker-gene strain profiling; not evaluated here. |
+| ZipStrain | No | Mapped shotgun reads; per-position nucleotide-frequency profiles | Genome-wide SNV resolution, gene-level comparisons, identity-by-state | Mapping-based population-comparison engine; 500-fold speed-up is measured against inStrain and its throughput figures describe pairwise comparison, not per-species marker search. Native BcgI 2bRAD input is not documented. Context only (Discussion). |
 **Table S1. ATCC strain identifiers represented in the four DNA mock communities.** Each row maps the species-level colour key used in mock figures to the ATCC strain/reference genome and its 0.95-cluster representative. For MSA-1003, only staggered taxonomic abundance was provided; sequence abundance is therefore not shown.
 
 | Mock | Species | ATCC strain/reference | Truth abundance | 0.95 cluster |

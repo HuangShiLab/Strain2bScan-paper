@@ -29,6 +29,7 @@ MAIN = {
     "08": ["computational_performance"],
     "09": ["fig11_wms_toolcompare"],
     "10": ["saliva_fig08"],
+    "11": ["monkey_fig11_hybrid"],
 }
 
 SUPP = {
@@ -55,6 +56,7 @@ LABELS = {
     "S3": "tree_expansion",
     "S6": "instrain_derep",
     "S5": "species_expansion_strainscan",
+    "11": "monkey_spatial_cohort",
 }
 
 def montage(tag, sources):

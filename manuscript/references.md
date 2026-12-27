@@ -23,8 +23,7 @@
    *bioRxiv* 2025; 2025.10.10.681738 (preprint).
    doi:10.1101/2025.10.10.681738.
 10. Ghadermazi P, Emerson JB, Olm MR. **ZipStrain enables rapid and precise strain-resolved metagenomics.**
-   *bioRxiv* 2026; 2026.05.20.726564 (preprint).
-   doi:10.64898/2026.05.20.726564.
+   *Genome Biology* 2026. doi:10.1186/s13059-026-04391-6.
 11. Sahil R, Jain M. **Benchmarking of reference-based tools for strain-level resolution of plant microbiome.**
    *Molecular Ecology Resources* 2026; 26(7):e70197.
    doi:10.1111/1755-0998.70197.
