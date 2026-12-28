@@ -14,8 +14,7 @@ at 99% human DNA, whereas the primary shotgun comparators lost one or both quant
 spaces (Fig 9). The saliva analysis extended this observation from a synthetic host ladder to person-specific
 profiles: with the species-first GTDB r226 Method1 panel, species and strain features each identified the
 subject in 96.9% of leave-one-timepoint-out tests, and within-subject dominant-cluster sharing exceeded
-between-subject sharing by 0.320 (bootstrap 95% CI 0.264–0.375) (Fig 4; Supplementary Table S3). On the
-original 19-species oral panel used for the shotgun comparison, strain features reached 96.9% while species
+between-subject sharing by 0.320 (bootstrap 95% CI 0.264–0.375) (Fig 4; Supplementary Table S3). On the matched 19-species oral reference panel, strain features reached 96.9% while species
 features reached 78.1%, which is where the WMS species baseline originates (Fig 10C). The full-depth
 32-library comparison showed both modality-specific sensitivity and modality-specific omissions, reinforcing that
 these real-data comparisons describe assay scope rather than validate either modality (Fig 10).
@@ -24,16 +23,16 @@ A rhesus macaque GI spatial cohort extended this logic from person-specific stab
 The primary hybrid GTDB r226 plus study-MAG panel, which combined 315 study MAGs with 164 GTDB
 representatives into 150 strain clusters, recovered strain calls in 72/128 GI samples (56.3%; 38/66 luminal
 and 34/62 mucosal), and 114 of the 150 clusters were LI-enriched after Benjamini–Hochberg correction
-(Fig 11; Supplementary Table S2). A complementary analysis with the legacy MAG-only panel recovered calls
-in 113/128 GI samples and 56/66 luminal samples, and identified 89 LI-enriched and 13 luminal-enriched
-clusters under matched-position Bonferroni correction (Supplementary Table S17); those legacy cluster
-labels are not mapped into the hybrid cluster space and are reported separately. In shotgun/HUMAnN/bile-acid subsets, strain composition was associated with bile-acid classes,
+(Fig 11; Supplementary Table S2). A MAG-defined cluster analysis recovered calls
+in 113/128 GI samples and 56/66 luminal samples and identified 89 LI-enriched and 13 luminal-enriched
+clusters under matched-position Bonferroni correction (Supplementary Table S15); its labels are distinct
+from hybrid-panel labels. In shotgun/HUMAnN/bile-acid subsets, strain composition was associated with bile-acid classes,
 butyrate and propionate programs and N-acetyl-sugar degradation. These are cohort-level ecological
 associations rather than assignments of individual pathway genes to strains, but they show that
-reduced-representation strain calls can support spatial and metabolic hypotheses in real animal cohorts (Supplementary Tables S18 and S19).
+reduced-representation strain calls can support spatial and metabolic hypotheses in real animal cohorts (Supplementary Tables S16 and S17).
 Dominant-cluster sharing followed the same ecological logic: it was higher within monkeys between GI
-positions than between monkeys, and old/young sharing was higher for LI luminal than LI mucosal calls
-(Fig 11; Supplementary Tables S20 and S21). This cluster-sharing summary is a population-resolution ecological measure rather than
+positions than between monkeys, and age-contrast sharing was higher for LI luminal than LI mucosal calls
+(Fig 11; Supplementary Tables S18 and S21). This cluster-sharing summary is a population-resolution ecological measure rather than
 SNV/popANI-level transmission proof.
 
 In shotgun mode, the structural advantage is a change in search economics. A sample is digested once and the

@@ -61,7 +61,7 @@ What it buys is **density**. An enzyme panel offers 1, 2, 4 or at most 16 discre
 sketch scale is continuous. This matters because the Cluster Search Tree's internal nodes are
 defined by intersection over a subtree minus the union of everything outside it, and are squeezed
 from both sides as a panel grows: a marker absent from any one member of the subtree is lost from
-the intersection, and the union to subtract only grows. The density-control measurements are reported in Results and Supplementary Table S22. Separate hash-implementation checks are described below.
+the intersection, and the union to subtract only grows. The density-control measurements are reported in Results and Supplementary Table S20. Separate hash-implementation checks are described below.
 
 The sketch implementation was verified to behave as FracMinHash rule requires. Marker count tracked 1 / *S* to within sampling noise across three decades of scale (ratios 0.995–1.008 relative to the unsketched set on *E. coli* K-12). The FNV-1a hash produced no collisions on the 989,962 distinct canonical 31-mers of a 1 Mb window, against approximately 2.7 × 10⁻⁸ expected for a uniform 64-bit hash. The apparent shortfall against genome length (4,523,995 markers from 4,641,622 windows) was entirely the single-copy filter removing the 30,274 multi-copy 31-mers, matching an independent count exactly.
 
@@ -329,41 +329,39 @@ Supplementary Table S1.
 ### Real saliva time-course
 
 Native BcgI 2bRAD and paired whole-metagenome shotgun (WMS) saliva from PRJNA1131785 comprised eight subjects and four
-within-day timepoints. Libraries were profiled against the original oral panel (19 oral-commensal
-species, up to 25 genomes/species; henceforth the original oral panel) with species gates of 20 panel-specific markers and two detected species markers and call
-gates of two supporting markers and 0.01 coverage. Strain- and species-level cross-species matrices used
-`sample_fraction`; within-species analyses used within-species relative abundance. Bray–Curtis
-dissimilarities were tested by PERMANOVA with 4,999 unconstrained label permutations (seed 42) [25];
-libraries were treated as exchangeable units, so the resulting R² is a library-level between-host fraction
-and is not adjusted for the repeated-measures design. Host assignment used
-leave-one-timepoint-out 1-nearest-neighbour classification, and subject-aware cluster bootstrap with
-20,000 resamples provided uncertainty. Full-depth paired comparisons used all 32 WMS/native pairs.
+within-day timepoints. The primary native analysis used the species-first GTDB r226 Method1 cap20 panel defined below,
+BcgI native gates (50 species-specific markers, five detected species markers, eight supporting markers, coverage 0.1
+and consistency 0.5), `sample_fraction` for strain- and species-level cross-species matrices and within-species relative
+abundance for within-species analyses. Bray–Curtis dissimilarities were tested by PERMANOVA with 4,999 unconstrained
+label permutations (seed 42) [25]; libraries were treated as exchangeable units, so R² is a library-level
+between-host fraction and is not adjusted for the repeated-measures design. Host assignment used
+leave-one-timepoint-out 1-nearest-neighbour classification, and subject-aware cluster bootstrap with 20,000 resamples
+provided uncertainty.
 
-### Reference-scope sensitivity panel
+The gate-matched WMS/native comparison retained the 19-species oral reference panel (up to 25 genomes/species), species
+gates of 20 panel-specific markers and two detected species markers, call gates of two supporting markers and 0.01
+coverage. Full-depth paired comparisons used all 32 WMS/native pairs.
 
-To test whether the primary saliva result depended on reference breadth, we rebuilt BcgI
-panels matched to a shared sensitivity list of 79 species. Species were selected from the archived
-saliva species-abundance table at species level using abundance >= 0.01% and prevalence >= 0.8
-(>=80% of the 32 libraries); no strain-level metric entered this selection. The GTDB-derived build is
-the GTDB selected79 panel. The other build used genomes from the Human Reference Oral Microbiome
-(HROM) catalog [12], not HOMD; legacy safe identifiers in archived outputs retain the
-`HOMD__HROM_...` prefix, but their genome paths and metadata identify HROM. GTDB r226 provided
-3,072 matched genomes across 198 species; HROM provided 255 matched species clusters across 153
-species databases. Each GTDB/HROM species group was clustered at 0.95 Jaccard with BcgI tags, and the 32
-native saliva libraries were reprofiled with the same species and strain gates as above.
-Host discrimination used the same PERMANOVA and leave-one-timepoint-out nearest-neighbour
-metrics as the primary saliva analysis.
+### Reference-scope comparison panels
 
-For the WMS sensitivity rerun, complete GTDB r226 genomes matching the saliva selected79 species list
-were linked, capped at 50 genomes per GTDB species group and clustered at 0.95 with the recommended
-14-enzyme set. The resulting 32 WMS libraries were profiled with the same release and call gates as the
-shotgun simulations; native BcgI sensitivity used the separate BcgI-tag panel described above.
+To test whether saliva host discrimination depended on reference breadth, we built BcgI panels matched to a shared list
+of 79 species. Species were selected from the saliva species-abundance table at species level using abundance >= 0.01%
+and prevalence >= 0.8 (>=80% of the 32 libraries); no strain-level metric entered this selection. The GTDB-derived build
+is the GTDB selected79 panel. The other build used genomes from the Human Reference Oral Microbiome (HROM) catalog [12].
+GTDB r226 provided 3,072 matched genomes across 198 species; HROM provided 255 matched species clusters across 153
+species databases. Each GTDB/HROM species group was clustered at 0.95 Jaccard with BcgI tags, and the 32 native saliva
+libraries were profiled with the same species and strain gates as above. Host discrimination used the same PERMANOVA and
+leave-one-timepoint-out nearest-neighbour metrics as the primary saliva analysis.
 
-For public-cohort sensitivity, an 18-target GTDB r226 panel was selected with up to 50 representative
-genomes per canonical species (880 genomes total). Each species was clustered with the recommended
-14-enzyme set at 0.95. The 22 public libraries were profiled under both default gates and low-biomass
-sensitivity gates (minimum support 2, minimum coverage 0.01, two detected species markers), and
-isolate compatibility was scored at the expected-species level.
+For the WMS GTDB reference analysis, complete GTDB r226 genomes matching the selected79 species list were linked, capped
+at 50 genomes per GTDB species group and clustered at 0.95 with the recommended 14-enzyme set. The resulting 32 WMS
+libraries were profiled with the same release and call gates as the shotgun simulations; native BcgI analysis used the
+separate BcgI-tag panel above.
+
+For the public-cohort GTDB analysis, an 18-target GTDB r226 panel was selected with up to 50 representative genomes per
+canonical species (880 genomes total). Each species was clustered with the recommended 14-enzyme set at 0.95. The 22
+public libraries were profiled under both default gates and low-biomass gates (minimum support 2, minimum coverage 0.01,
+two detected species markers), and isolate compatibility was scored at the expected-species level.
 
 ### Species-first real-sample panels
 
@@ -380,23 +378,7 @@ representatives (up to 20 GTDB genomes per species). All hybrid genomes were clu
 BcgI at 0.95 Jaccard, collapsing redundant GTDB and MAG genomes into 150 final strain clusters.
 Profiling used the same BcgI species and strain gates as the corresponding native analyses.
 
-### Simulation pool and comparator workflows
-
-A fixed 15-species pool containing 15–50 complete or near-complete NCBI genomes per species was used for
-single-species and multi-species simulations. Single-species samples contained 2, 3 or 5 co-present strains
-from the same or different 0.95 clusters at per-strain depths of 0.5, 1, 3, 5 and 10×, with five replicates
-per cell (2,025 samples). Multi-species samples mixed approximately 18 species across three community depth
-gradients (60 samples). Truth tables recorded genome accession and 0.95-cluster assignment. Supplementary
-Table S7 enumerates the single-species design.
-
-A GTDB r226 simulation sensitivity rerun selected up to 50 representative genomes per canonical species,
-balancing across GTDB letter-suffixed species groups; the rerun targeted the 15 historical simulation species and the executed GTDB panel contained 750 representative genomes (LEDGER record G02); the panel-generation snapshot was later overwritten by the 18-species/880-genome public-cohort snapshot, so the per-genome manifest is not independently released. Reads
-were regenerated with ART using the same 2/3/5-strain, 0.5–10× and five-replicate design and profiled in
-the recommended 14-enzyme space (the primary NCBI-pool enzyme ladder included all 16 enzymes; the GTDB rerun used the recommended 14-enzyme subset). The 1,900 runs matched by species, strategy, strain count, replicate and
-depth to the historical simulation were compared with paired bootstrap differences (10,000 resamples,
-seed 42). Source paths for all selected GTDB genomes were verified against the archived `GTDBr226_reference_genome_path_list.txt` in the paper repository (tag `results-simplified-2026-12-17`).
-
-For the matched comparator experiment on the primary NCBI-derived pool, Strain2bScan databases were built with `--enzyme all --similarity 0.95` (the supported 16-enzyme ceiling) and samples were profiled with `profile` or `multi-profile --enzyme all` using default depth-adaptive gates. StrainScan
+For the matched comparator experiment on the fixed NCBI-derived pool, Strain2bScan databases were built with `--enzyme all --similarity 0.95` (the supported 16-enzyme ceiling) and samples were profiled with `profile` or `multi-profile --enzyme all` using default depth-adaptive gates. StrainScan
 v1.0.14 [1] clustered the same genome pool independently and was run in a `linux/amd64` Docker container.
 Because clustering differs, each tool was scored against truth genomes mapped to its own clusters. The
 matched subset contained 225 intended single-species entries; 204 produced StrainScan final reports and 21
@@ -473,9 +455,7 @@ modalities detected the species.
 
 Targeted bile-acid SRM data were acquired by UHPLC–MS/MS in negative MRM mode with internal-standard
 calibration in the original study. We reprocessed 44 vendor WIFF-derived mzML files from the original
-study's institutional archive; SHA-256 checksums and the public-deposition manifest are in
-`monkey_spatial_148/bileacid_mzml_manifest.txt` and
-`monkey_spatial_148/zenodo_package_manifest.tsv`. mzML metadata identified an ABI/SCIEX WIFF source,
+study. mzML metadata identified an ABI/SCIEX WIFF source,
 Analyst acquisition software and ProteoWizard `pwiz_Reader_ABI` v3.0.24360 conversion. Because the converted
 transition labels were generic and did not retain the vendor compound mapping, features were interpreted at
 precursor-class resolution: LCA-like (Q1 375), dihydroxy (Q1 391), cholate-like (Q1 407) and
@@ -512,14 +492,14 @@ validation, evidence of strain identity at nucleotide resolution.
 
 ### Public real-metagenome cohorts and isolate-derived panels
 
-To supplement the controlled analyses, we profiled representative paired-end WGS subsets from four
-public BioProjects: PRJNA288562 (pregnancy saliva/vagina/distal-gut time series), PRJNA1517970 (preterm
-vaginal and meconium metagenomes), PRJNA1191223 (preterm-infant stool time series) and PRJNA1191225
-(preterm-infant isolate WGS). The 22 run accessions, SRA spot/base counts, mean read lengths, instruments, sample roles and generic-panel outcomes are enumerated in `realworld_cohort_benchmark/public_run_manifest.tsv`. These were exploratory application subsets selected to test multi-site
-stability, low-biomass specificity and isolate-derived strain recovery; they were not complete
-epidemiological cohorts. Reads were supplied directly to Strain2bScan as paired FASTQ without an external host-removal or trimming step; the tool's own streaming I/O and marker-count gates were used as described above. For the generic-panel screen we used the existing 20-species MSA database in
-`all`-enzyme mode with `--min-species-markers 20 --min-species-detect 2 --min-support 2
---min-coverage 0.01 --min-abundance 0`. PRJNA288562 analyses used subject T23 at gestational days 84 and
+We profiled representative paired-end WGS subsets from four public BioProjects: PRJNA288562 (pregnancy
+saliva/vagina/distal-gut time series), PRJNA1517970 (preterm vaginal and meconium metagenomes), PRJNA1191223
+(preterm-infant stool time series) and PRJNA1191225 (preterm-infant isolate WGS). These were application subsets chosen
+to test multi-site stability, low-biomass specificity and isolate-derived strain recovery, not complete epidemiological
+cohorts. Reads were supplied directly to Strain2bScan as paired FASTQ without an external host-removal or trimming step;
+the tool's own streaming I/O and marker-count gates were used as described above. For the generic-panel screen we used
+the existing 20-species MSA database in `all`-enzyme mode with `--min-species-markers 20 --min-species-detect 2
+--min-support 2 --min-coverage 0.01 --min-abundance 0`. PRJNA288562 analyses used subject T23 at gestational days 84 and
 273 for all three body sites. PRJNA1517970 analyses used three vaginal, three meconium and one negative
 extraction-control library.
 
@@ -531,8 +511,7 @@ profiled with the cohort panel using `--min-species-markers 50 --min-species-det
 --min-coverage 0.01 --min-abundance 0`. Because these reads also generated the assemblies, the 6/6
 self-recovery is a panel/read compatibility check, not an independent classification benchmark. P08
 W1–W3 metagenomes were profiled with the same cohort panel using `--min-species-markers 20
---min-species-detect 2` and otherwise the gates above. Timings were measured on a local Apple Silicon
-workstation; full command lines and per-sample outputs are provided in the `realworld_cohort_benchmark` release folder.
+--min-species-detect 2` and otherwise the gates above. Timings were measured on an Apple Silicon workstation.
 To avoid reference mismatch in PRJNA1517970, we built a body-site-oriented panel from 13 species commonly
 representing vaginal, neonatal-gut and meconium communities: *Bifidobacterium adolescentis*,
 *Cutibacterium acnes*, *Enterococcus faecalis*, *Escherichia coli*, *Gardnerella vaginalis*,

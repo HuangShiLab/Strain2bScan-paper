@@ -17,9 +17,8 @@ recall 1.0 at every depth in its own 0.90-reference space. In 32 gate-matched sa
 subjects, full-depth whole-metagenome shotgun (WMS) and native profiles shared 495 strain-cluster calls. In
 a published cohort of 128 rhesus macaque gastrointestinal (GI) libraries from four animals, a hybrid GTDB
 r226 plus study-MAG panel recovered strain calls in 56.3% of samples (72/128) and resolved 114
-large-intestine-enriched strain clusters (Benjamini–Hochberg q < 0.05). Companion analyses in a legacy
-MAG-only cluster space showed sample-level coupling to bile-acid classes and SCFA/glycan-associated
-pathways. Pairwise dominant-cluster sharing was higher within hosts than between hosts. Strain2bScan used
+large-intestine-enriched strain clusters (Benjamini–Hochberg q < 0.05). Shotgun-functional subsets showed strain-cluster associations with bile-acid classes and
+SCFA/glycan-associated pathways. Pairwise dominant-cluster sharing was higher within hosts than between hosts. Strain2bScan used
 median 0.56 s and 0.059 GiB per sample versus 4.79 s and 0.811 GiB for StrainScan.
 
 **Conclusions.** Strain2bScan extends reduced-representation sequencing from species profiles to scalable

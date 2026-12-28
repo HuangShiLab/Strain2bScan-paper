@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild Figure 5: accuracy across the complete 2,025-sample simulation pool."""
+"""Rebuild Figure 5: accuracy across the complete 2,050-sample GTDB simulation pool."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import numpy as np
 import figstyle as fs
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "results/sim2025_current/current_single_persample.tsv"
+DATA = ROOT / "results/gtdb_primary_benchmark/hpc_snapshots/simulations/gtdb_simulation_scores/single_persample.tsv"
 OUT = ROOT / "figures/source_panels/sim2025_summary"
 
 SHORT = {
@@ -60,20 +60,16 @@ def main():
     y = np.arange(len(order))
     ax.barh(y, vals, height=0.68, color=blue, edgecolor="white", linewidth=0.3, zorder=2)
     for yi, v in zip(y, vals):
-        ax.annotate(f"{v:.2f}", (v, yi), textcoords="offset points", xytext=(3, 0),
+        ax.annotate(f"{v:.2f}", (v, yi), textcoords="offset points", xytext=(32, 0),
                     va="center", fontsize=6, color=ink)
     overall = np.mean([float(r["f1"]) for r in rows])
     ax.axvline(overall, color=muted, lw=0.6, ls=(0, (3, 2)), zorder=3)
-    ax.plot([], [], color=muted, lw=0.6, ls=(0, (3, 2)),
-            label=f"overall mean {overall:.3f}")
-    ax.legend(loc="lower right", fontsize=6, handlelength=1.4, labelspacing=0.2,
-              frameon=True, facecolor="white", edgecolor="none", framealpha=1.0)
     ax.set_yticks(y)
     ax.set_yticklabels([SHORT.get(s, s) for s in order], fontsize=6, style="italic")
-    ax.set_xlim(0, 1.12)
+    ax.set_xlim(0, 1.30)
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
     ax.set_xlabel("Mean F1")
-    ax.set_title("Per-species accuracy (n = 2,025)", loc="left", fontsize=7, color=ink, pad=3)
+    ax.set_title("Per-species accuracy (n = 2,050)", loc="left", fontsize=7, color=ink, pad=3)
     fs.light_grid(ax, "x")
     fs.panel_label(ax, "A", x=-0.22)
 
@@ -93,17 +89,12 @@ def main():
         vals = [np.mean([float(r[metric]) for r in by_depth[d]]) for d in depths]
         ax.plot(depths, vals, "--", color=color, lw=0.9, marker=marker, ms=2.4,
                 label=metric.capitalize(), zorder=3)
-    for d, m in zip(depths, means):
-        if d in (depths[0], depths[-1]):
-            dx, dy = (12, -2) if d == depths[0] else (0, -12)
-            ax.annotate(f"{m:.3f}", (d, m), textcoords="offset points", xytext=(dx, dy),
-                        ha="left" if dx else "center", fontsize=6, color=blue)
     ax.set_xscale("log")
     ax.set_xticks(depths)
     ax.set_xticklabels([str(d) for d in depths])
     ax.set_xlabel("Per-strain depth ($\\times$)")
     ax.set_ylabel("Mean score")
-    ax.set_ylim(0.72, 0.92)
+    ax.set_ylim(0.80, 1.00)
     ax.set_title("Depth trend", loc="left", fontsize=7, color=ink, pad=3)
     fs.light_grid(ax, "y")
     fs.panel_label(ax, "B")
@@ -111,7 +102,7 @@ def main():
 
     # ---- C design contrast (dot-and-CI; avoids a truncated bar baseline) ----
     ax = fig.add_subplot(gs[0, 2])
-    labels = ["Different\n0.95 clusters\n(n = 1,050)", "Same\n0.95 cluster\n(n = 975)"]
+    labels = ["Different\n0.95 clusters\n(n = 1,125)", "Same\n0.95 cluster\n(n = 925)"]
     keys = ["diff", "same"]
     vals = [np.array([float(r["f1"]) for r in by_strategy[k]]) for k in keys]
     rng = np.random.default_rng(7)
@@ -120,18 +111,15 @@ def main():
         # thin centre guide so each group reads as a unit without a grey band
         ax.plot([i, i], [0.755, v.mean() - 1.96 * sem], color=fs.PALETTE["grid"],
                 lw=0.6, ls=(0, (2, 2)), zorder=1)
-        jitter = rng.normal(0, 0.035, size=min(200, len(v)))
-        ax.scatter(i + jitter, rng.choice(v, size=len(jitter), replace=False), s=2.6,
-                   color=fs.PALETTE["muted"], alpha=0.30, linewidth=0, zorder=2)
-        ax.errorbar(i, v.mean(), yerr=1.96 * sem, color=ink, capsize=2.5, lw=0.6, zorder=4)
-        ax.scatter(i, v.mean(), s=16, color=blue, edgecolor="white", linewidth=0.5, zorder=5)
-        ax.annotate(f"{v.mean():.3f}", (i, v.mean() + 1.96 * sem + 0.006),
+        ax.errorbar(i, v.mean(), yerr=1.96 * sem, color=ink, capsize=2.5, lw=0.6, zorder=2)
+        ax.scatter(i, v.mean(), s=18, color=blue, edgecolor="white", linewidth=0.5, zorder=3)
+        ax.annotate(f"{v.mean():.3f}", (i, v.mean() + 1.96 * sem + 0.032),
                     ha="center", va="bottom", fontsize=6, color=ink)
     ax.set_xticks([0, 1])
     ax.set_xticklabels(labels)
     ax.set_ylabel("F1")
     ax.set_xlim(-0.5, 1.5)
-    ax.set_ylim(0.745, 1.02)
+    ax.set_ylim(0.745, 1.08)
     ax.set_title("Design contrast", loc="left", fontsize=7, color=ink, pad=3)
     fs.light_grid(ax, "y")
     fs.panel_label(ax, "C")

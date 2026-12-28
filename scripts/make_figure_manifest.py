@@ -9,7 +9,7 @@ SOURCES = {
  "Fig02_mash_2brad_vs_16s": "figures/source_panels/mash_2brad_vs_16s.{png,pdf}",
  "Fig03_native_2brad_mocks": "figures/source_panels/fig06_native_2brad_mocks.{png,pdf}",
  "Fig04_real_saliva_timecourse": "figures/source_panels/saliva_fig07_species_first.{png,pdf} (species-first GTDB saliva; panels A-H)",
- "Fig05_sim2025_summary": "figures/source_panels/sim2025_summary.{png,pdf} (complete 2,025-sample simulation aggregate)",
+ "Fig05_sim2025_summary": "figures/source_panels/sim2025_summary.{png,pdf} (complete 2,050-sample GTDB r226 simulation aggregate)",
  "Fig06_enzyme_ladder": "figures/source_panels/enzyme_sweep.{png,pdf}",
  "Fig07_sim_headtohead": "figures/source_panels/sim_headtohead.{png,pdf} (Strain2bScan/StrainScan/StrainGST/inStrain 225-sample simulation)",
  "Fig08_computational_performance": "figures/source_panels/computational_performance.{png,pdf}",

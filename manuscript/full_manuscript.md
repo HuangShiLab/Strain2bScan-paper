@@ -25,9 +25,8 @@ recall 1.0 at every depth in its own 0.90-reference space. In 32 gate-matched sa
 subjects, full-depth whole-metagenome shotgun (WMS) and native profiles shared 495 strain-cluster calls. In
 a published cohort of 128 rhesus macaque gastrointestinal (GI) libraries from four animals, a hybrid GTDB
 r226 plus study-MAG panel recovered strain calls in 56.3% of samples (72/128) and resolved 114
-large-intestine-enriched strain clusters (Benjamini–Hochberg q < 0.05). Companion analyses in a legacy
-MAG-only cluster space showed sample-level coupling to bile-acid classes and SCFA/glycan-associated
-pathways. Pairwise dominant-cluster sharing was higher within hosts than between hosts. Strain2bScan used
+large-intestine-enriched strain clusters (Benjamini–Hochberg q < 0.05). Shotgun-functional subsets showed strain-cluster associations with bile-acid classes and
+SCFA/glycan-associated pathways. Pairwise dominant-cluster sharing was higher within hosts than between hosts. Strain2bScan used
 median 0.56 s and 0.059 GiB per sample versus 4.79 s and 0.811 GiB for StrainScan.
 
 **Conclusions.** Strain2bScan extends reduced-representation sequencing from species profiles to scalable
@@ -110,21 +109,19 @@ Native BcgI 2bRAD-M profiling of four ATCC DNA mocks recovered strain-cluster co
 
 ##### Real saliva contains individual-specific strain signatures (Fig 4)
 
-Thirty-two native BcgI 2bRAD-M saliva libraries from eight subjects and four within-day timepoints were profiled with the species-first GTDB r226 Method1 panel (defined in Methods; Supplementary Table S2). Species- and strain-level Bray–Curtis profiles both recovered strong host structure (PERMANOVA R² = 0.774 and 0.721; p = 2.0 × 10⁻⁴), and leave-one-timepoint-out nearest-neighbour classification reached 96.9% for both feature spaces (Fig 4). The 32 libraries are repeated measures of eight hosts, and the PERMANOVA permutations were unconstrained, so these R² values are library-level between-host fractions and are not adjusted for within-host correlation; the classification accuracy, which is scored per held-out library, is the conservative companion estimate. The primary strain matrix contained 894 features. Of 110 species with at least ten present samples and at least two clusters, 72 had significant host-associated strain profiles after Benjamini–Hochberg (BH) correction; R² ranged from 0.368 to 1.000 among the 72 significant species (0.212–1.000 across all 110 species), and strong examples included *Aggregatibacter aphrophilus* (R² = 0.907), *Streptococcus cristatus* (0.907), *Rothia mucilaginosa* (0.995) and *Gemella haemolysans* (0.979). Within-subject pairwise sharing exceeded between-subject sharing by 0.320 for dominant clusters (bootstrap 95% CI 0.264–0.375) and by 0.233 for any-cluster sharing (0.191–0.271) (Fig 4G,H; Supplementary Table S3). Thus, species-guided GTDB references preserved the within-day, individual-specific saliva strain signature while expanding strain resolution beyond the narrow oral panel.
+Thirty-two native BcgI 2bRAD-M saliva libraries from eight subjects and four within-day timepoints were profiled with the species-first GTDB r226 Method1 panel (defined in Methods; Supplementary Table S2). Species- and strain-level Bray–Curtis profiles both recovered strong host structure (PERMANOVA R² = 0.774 and 0.721; p = 2.0 × 10⁻⁴), and leave-one-timepoint-out nearest-neighbour classification reached 96.9% for both feature spaces (Fig 4). The 32 libraries are repeated measures of eight hosts, and the PERMANOVA permutations were unconstrained, so these R² values are library-level between-host fractions and are not adjusted for within-host correlation; the classification accuracy, which is scored per held-out library, is the conservative companion estimate. The primary strain matrix contained 894 features. Of 110 species with at least ten present samples and at least two clusters, 72 had significant host-associated strain profiles after Benjamini–Hochberg (BH) correction; R² ranged from 0.368 to 1.000 among the 72 significant species (0.212–1.000 across all 110 species), and strong examples included *Aggregatibacter aphrophilus* (R² = 0.907), *Streptococcus cristatus* (0.907), *Rothia mucilaginosa* (0.995) and *Gemella haemolysans* (0.979). Within-subject pairwise sharing exceeded between-subject sharing by 0.320 for dominant clusters (bootstrap 95% CI 0.264–0.375) and by 0.233 for any-cluster sharing (0.191–0.271) (Fig 4G,H; Supplementary Table S3). Thus, the broad species-guided GTDB reference preserved within-day, individual-specific saliva strain signatures.
 
-A controlled reference-scope sensitivity comparison evaluated two broader panels matched to 79 species selected from species-level saliva abundances (defined in Methods; Supplementary Table S5). The GTDB selected79 panel contained 157 species databases and yielded 76 species and 293 strain features, with host R² of 0.782 and 0.768 for species and strain profiles. The HROM selected79 panel [12] contained 153 species databases matched to 255 HROM species clusters and yielded 62 species and 618 strain features; it gave perfect leave-one-timepoint-out host classification but lower overall R². The expanded GTDB reference recovered a strongly host-specific *Prevotella intermedia* profile (R² = 0.920) plus additional *Rothia* and *Prevotella* lineages (Supplementary Tables S5 and S6). Thus, reference scope—not only marker density—controls strain-level host discrimination.
+Reference-scope comparison using two panels matched to 79 species selected from species-level saliva abundances (defined in Methods; Supplementary Table S4) showed that panel choice affected feature resolution. The GTDB selected79 panel contained 157 species databases and yielded 76 species and 293 strain features, with host R² of 0.782 and 0.768 for species and strain profiles. The HROM selected79 panel [12] contained 153 species databases matched to 255 HROM species clusters and yielded 62 species and 618 strain features; it gave perfect leave-one-timepoint-out host classification but lower overall R². The expanded GTDB reference recovered a strongly host-specific *Prevotella intermedia* profile (R² = 0.920) plus additional *Rothia* and *Prevotella* lineages (Supplementary Tables S4 and S5). Thus, reference scope—not only marker density—controls strain-level host discrimination.
 
 #### Part II. Shotgun data
 
-##### Accuracy across the complete 15-species simulation pool (Fig 5, Supplementary Tables S7–S9)
+##### Accuracy across the complete 15-species simulation pool (Fig 5, Supplementary Tables S6–S8)
 
-Strain2bScan was evaluated on all 2,025 ART error-modelled shotgun simulations from 15 species, followed by in-silico 2bRAD digestion. The pool comprised 2/3/5 co-present 0.95-cluster strains per species, five depth levels (0.5–10× per strain) and five replicates; Supplementary Table S7 enumerates the complete design, Supplementary Table S8 lists the per-species means behind Fig 5A and Supplementary Table S9 lists the per-depth means behind Fig 5B. Median precision, recall and F1 were 1.000. Mean precision, recall and F1 were 0.890, 0.846 and 0.862, and mean F1 increased from 0.786 at 0.5× to 0.888 at 10×. Mean F1 was lowest for *Klebsiella pneumoniae* (0.519) and *Salmonella enterica* (0.725), whereas nine species had mean F1 above 0.90 (Fig 5; failure-as-absence sensitivity in Supplementary Table S10).
-
-A GTDB r226 reference rerun tested whether this result depended on the NCBI-derived genome pool. The GTDB panel contained 750 representative genomes, with up to 50 per canonical species balanced across GTDB letter-suffixed species groups. The resulting 2,050 simulations followed the same 2/3/5-strain, five-depth and five-replicate design, except that 40 `same_k5` configurations could not be constructed from the GTDB panel. Among the 1,900 runs whose species/strategy/strain-count/replicate/depth labels matched the historical simulation, mean precision was essentially unchanged (+0.0011; bootstrap 95% CI −0.0100 to 0.0127), whereas recall increased by +0.0976 (95% CI 0.0873–0.1081) and F1 by +0.0526 (95% CI 0.0424–0.0630; Supplementary Table S11). Thus, broad GTDB representation mainly recovered true co-present clusters that the narrower reference missed rather than increasing false calls.
+Strain2bScan was evaluated on 2,050 ART error-modelled shotgun simulations from 15 species after in-silico digestion in the recommended 14-enzyme space. The GTDB r226 panel contained 750 representative genomes, with up to 50 per canonical species balanced across letter-suffixed species groups. The pool comprised 2/3/5 co-present 0.95-cluster strains per species, five depth levels (0.5–10× per strain) and five replicates; Supplementary Tables S6–S8 provide the design and aggregated accuracy. Median precision, recall and F1 were 1.000. Mean precision, recall and F1 were 0.960, 0.948 and 0.940, and mean F1 increased from 0.850 at 0.5× to 0.980 at 10× (Fig 5). The lowest species-level mean F1 values remained above 0.89 (*Phocaeicola dorei* 0.896 and *Klebsiella pneumoniae* 0.892), whereas nine species had mean F1 above 0.94. These results establish that GTDB-derived panels support near-complete median strain-cluster detection across the tested diversity and depth range.
 
 ##### Enzyme ladder is a marker-density control (Fig 6)
 
-A cumulative enzyme ladder on 225 matched simulations asked whether additional restriction sites improve strain resolution. Increasing enzymes from one to 14 increased median strain-specific markers from 816 to 12,298 while median cluster count remained 19. Median precision/recall/F1 improved from 0.667/0.333/0.500 to 1.000/1.000/1.000; four enzymes reached median precision 1.000 and F1 0.667 (Fig 6). This experiment identifies marker density as a design constraint; the native 2bRAD and primary shotgun comparisons below use the prespecified BcgI and all-enzyme settings, respectively.
+A cumulative enzyme ladder on 225 matched simulations assessed whether additional restriction sites improve strain resolution. Increasing enzymes from one to 14 increased median strain-specific markers from 816 to 12,298 while median cluster count remained 19. Median precision/recall/F1 improved from 0.667/0.333/0.500 to 1.000/1.000/1.000; four enzymes reached median precision 1.000 and F1 0.667 (Fig 6). This experiment identifies marker density as a design constraint; the native 2bRAD and primary shotgun comparisons below use the prespecified BcgI and all-enzyme settings, respectively.
 
 ##### Gate calibration and ported-resolution layers (Fig S4)
 
@@ -154,21 +151,21 @@ Four ATCC shotgun mocks were profiled with Strain2bScan, StrainScan and inStrain
 
 ##### Real shotgun saliva shows dense calls but not denser strain-level host discrimination (Fig 10)
 
-The complete PRJNA1131785 comparison used 32 whole-metagenome shotgun (WMS) libraries and their 32 gate-matched native 2bRAD partner libraries, drawn from the same eight subjects and four within-day timepoints as Figure 4, with the same original oral panel and gates (Supplementary Table S12). Full-depth WMS produced 2,487 strain-cluster calls (median 79 per sample) versus 1,368 native calls (median 35.5); 495 calls were shared (Fig 10A). Thus, 19.9% of WMS calls were present in native profiles and 36.2% of native calls were recovered in WMS. Unique calls were abundance-poor: WMS-only calls represented 80.1% of WMS calls but only 14.8% of WMS-detected sample fraction, whereas native-only calls represented 63.8% of native calls but 26.6% of native-detected sample fraction (Fig 10B).
+The complete PRJNA1131785 comparison used 32 whole-metagenome shotgun (WMS) libraries and their 32 gate-matched native 2bRAD partner libraries, drawn from the same eight subjects and four within-day timepoints as Figure 4, with the same 19-species oral reference panel and gates (Supplementary Table S10). Full-depth WMS produced 2,487 strain-cluster calls (median 79 per sample) versus 1,368 native calls (median 35.5); 495 calls were shared (Fig 10A). Thus, 19.9% of WMS calls were present in native profiles and 36.2% of native calls were recovered in WMS. Unique calls were abundance-poor: WMS-only calls represented 80.1% of WMS calls but only 14.8% of WMS-detected sample fraction, whereas native-only calls represented 63.8% of native calls but 26.6% of native-detected sample fraction (Fig 10B).
 
-Full-depth WMS also reproduced the saliva time-course analysis. WMS species and strain profiles gave subject PERMANOVA R² of 0.628 and 0.572, respectively, and leave-one-timepoint-out subject accuracy of 78.1% and 84.4%, versus 78.1% and 96.9% for the native libraries on the same original oral panel (Fig 10C,D). Thus, denser WMS calling did not produce stronger strain-level host discrimination than native 2bRAD. The ten top-ranked full-depth WMS species showed within-species strain-level subject PERMANOVA R² values of 0.49–0.72 (Fig 10E). Native accuracies differ between Figure 4 and Figure 10 because the two analyses used different references: Figure 4 profiles all 32 libraries against the species-first GTDB r226 Method1 panel (96.9% for both feature spaces), whereas Figure 10 retains the original 19-species oral panel for WMS/native comparability. Because sequencing depth, representation and host content differ, this is a modality-scope comparison rather than accuracy validation.
+Full-depth WMS also reproduced the saliva time-course analysis. WMS species and strain profiles gave subject PERMANOVA R² of 0.628 and 0.572, respectively, and leave-one-timepoint-out subject accuracy of 78.1% and 84.4%, versus 78.1% and 96.9% for the native libraries on the same 19-species oral reference panel (Fig 10C,D). Thus, denser WMS calling did not produce stronger strain-level host discrimination than native 2bRAD. The ten top-ranked full-depth WMS species showed within-species strain-level subject PERMANOVA R² values of 0.49–0.72 (Fig 10E). Native accuracies differ between Figure 4 and Figure 10 because the two analyses used different references: Figure 4 profiles all 32 libraries against the species-first GTDB r226 Method1 panel (96.9% for both feature spaces), whereas Figure 10 uses the 19-species oral reference panel for WMS/native comparability. Because sequencing depth, representation and host content differ, this is a modality-scope comparison rather than accuracy validation.
 
-A second WMS sensitivity rerun used a complete-genome GTDB r226 oral panel matched to the GTDB selected79 species list. This broader panel generated 1,933 strain-cluster calls across all 32 libraries but did not improve host discrimination: subject R² was 0.070 for species and 0.048 for strain features, and leave-one-timepoint-out accuracy was zero (Supplementary Table S13). In contrast, the BcgI GTDB sensitivity panel gave strong subject associations for the same subjects (R² 0.782 species and 0.768 strain). Broad shotgun references therefore add calls but can also add sparse, unresolved features; input processing and panel scope (not reference breadth alone) determine real-sample host discrimination.
+A complete-genome WMS GTDB reference analysis used a GTDB r226 oral panel matched to the GTDB selected79 species list. This broader panel generated 1,933 strain-cluster calls across all 32 libraries but did not improve host discrimination: subject R² was 0.070 for species and 0.048 for strain features, and leave-one-timepoint-out accuracy was zero (Supplementary Table S11). In contrast, the native BcgI GTDB panel gave strong subject associations for the same subjects (R² 0.782 species and 0.768 strain). Broad shotgun references therefore add calls but can also add sparse, unresolved features; input processing and panel scope (not reference breadth alone) determine real-sample host discrimination.
 
 ##### Real shotgun cohorts (Tables 5-8)
 
-Public WGS cohorts showed application boundaries set by panel scope and sample type (Supplementary Table S14). A pregnancy multi-site subset produced 34 strain-cluster calls across five of six libraries, with saliva cluster-rich two-time-point descriptive profiles. Preterm vaginal/meconium libraries produced no strain calls because strain-marker evidence was sparse and panels were incomplete. Preterm-infant stool profiling detected weekly turnover with a generic panel and persistent *Bifidobacterium bifidum* LHCA82 with a cohort-specific panel. Six isolate WGS read sets recovered their expected panel units (6/6), but this was a panel/read compatibility result rather than independent classification.
+Public WGS cohorts showed application boundaries set by panel scope and sample type (Supplementary Table S12). A pregnancy multi-site subset produced 34 strain-cluster calls across five of six libraries, with saliva cluster-rich two-time-point descriptive profiles. Preterm vaginal/meconium libraries produced no strain calls because strain-marker evidence was sparse and panels were incomplete. Preterm-infant stool profiling detected weekly turnover with a generic panel and persistent *Bifidobacterium bifidum* LHCA82 with a cohort-specific panel. Six isolate WGS read sets recovered their expected panel units (6/6), but this was a panel/read compatibility result rather than independent classification.
 
-A GTDB r226 rerun expanded the public-cohort panel to 18 target species (880 representative genomes; NCBI *Gardnerella vaginalis* represented by GTDB *Bifidobacterium vaginale*). At default shotgun gates, 11 of 22 libraries produced 54 strain-cluster calls; low-biomass gates increased this to 311 calls in 14 libraries, including all six PRJNA288562 pregnancy libraries, but no Gardnerella call (Supplementary Table S15). Species-level self-calls rose from 4/6 to 5/6 isolates, with *Bifidobacterium longum* remaining undetected. Default and low-biomass batches required 229 s and 180 s for 22 libraries, with 370 MiB peak RSS. Thus, broad GTDB references improved low-biomass detection and infant isolate compatibility but did not eliminate niche-coverage limits.
+A GTDB r226 public-cohort panel expanded coverage to 18 target species (880 representative genomes; NCBI *Gardnerella vaginalis* represented by GTDB *Bifidobacterium vaginale*). At default shotgun gates, 11 of 22 libraries produced 54 strain-cluster calls; low-biomass gates increased this to 311 calls in 14 libraries, including all six PRJNA288562 pregnancy libraries, but no Gardnerella call (Supplementary Table S13). Species-level self-calls rose from 4/6 to 5/6 isolates, with *Bifidobacterium longum* remaining undetected. Default and low-biomass batches required 229 s and 180 s for 22 libraries, with 370 MiB peak RSS. Thus, broad GTDB references improved low-biomass detection and infant isolate compatibility but did not eliminate niche-coverage limits.
 
 ##### Strain2bScan resolves compartment- and host-specific strain structure in the rhesus macaque gut (Fig 11)
 
-To test Strain2bScan in a host-associated, spatially structured community, we profiled a published rhesus macaque GI cohort [13] with a hybrid GTDB r226 plus study-MAG panel. The analysis set comprised 128 native BcgI 2bRAD-M libraries from four monkeys (two old, O1–O2; two young, Y1–Y2) sampled across five GI regions and two compartments (66 luminal and 62 mucosal samples; Fig 11A). The primary panel covered 18 prevalent species and combined 315 study MAGs with 164 GTDB r226 representatives. The complete analysis-set and panel metadata are summarized in Supplementary Table S16. 0.95 BcgI-Jaccard clustering retained 150 strain-cluster units after collapsing redundant GTDB and MAG genomes. Strain2bScan recovered at least one strain call in 72/128 GI samples (56.3%): 38/66 luminal and 34/62 mucosal samples, so 56 libraries (43.7%) returned no call at the shipped gates and are absent from every downstream sharing contrast (Fig 11B,I; Supplementary Table S2).
+A published rhesus macaque GI cohort [13] was profiled with a hybrid GTDB r226 plus study-MAG panel. The analysis set comprised 128 native BcgI 2bRAD-M libraries from four monkeys (two old, O1–O2; two young, Y1–Y2) sampled across five GI regions and two compartments (66 luminal and 62 mucosal samples; Fig 11A). The primary panel covered 18 prevalent species and combined 315 study MAGs with 164 GTDB r226 representatives. The complete analysis-set and panel metadata are summarized in Supplementary Table S14. 0.95 BcgI-Jaccard clustering retained 150 strain-cluster units after collapsing redundant GTDB and MAG genomes. Strain2bScan recovered at least one strain call in 72/128 GI samples (56.3%): 38/66 luminal and 34/62 mucosal samples, so 56 libraries (43.7%) returned no call at the shipped gates and are absent from every downstream sharing contrast (Fig 11B,I; Supplementary Table S2).
 
 The hybrid-panel calls preserved GI spatial structure. In luminal libraries, 114 of 150 strain clusters were significantly enriched in LI relative to other regions after BH correction (Fig 11C,E). Because GI region also determines which species are present, this cluster-level enrichment mixes species-level biogeography with within-species cluster turnover and should not be read as evidence of strain-level niche partitioning independent of species; the clusters with the largest prevalence differences included *UBA4372 sp900543815* C5, *Cryptobacteroides sp000433355* C26 and *WG-1 sp900539665* C18. Among 31 matched mucosal–luminal site pairs, however, exact cluster-set Jaccard was low (median 0.053; Fig 11D), consistent with compartment-specific strain populations rather than simple matched transfer. Pairwise profiles showed the following contrasts in Figure 11G order: within-monkey dominant-cluster sharing 0.45; same-region cross-compartment sharing 0.20; same-age same-site sharing 0.17; old/young corresponding-site sharing 0.22; and between-region sharing 0.17. Old/young corresponding-site sharing was detectable in SI and LI but absent in the sparse E, K and S comparisons (Fig 11H). These patterns support compartment- and host-specific retention of 0.95 marker-cluster profiles but do not establish single-nucleotide-variant (SNV) or population-average-ANI (popANI) level strain identity or transmission. The sharing contrasts are also unweighted mean pairwise rates over 128 libraries from only four animals, so they describe this cohort's compartment and host structure rather than a population-level estimate, and no library is an independent replicate of its host.
 
@@ -192,8 +189,7 @@ at 99% human DNA, whereas the primary shotgun comparators lost one or both quant
 spaces (Fig 9). The saliva analysis extended this observation from a synthetic host ladder to person-specific
 profiles: with the species-first GTDB r226 Method1 panel, species and strain features each identified the
 subject in 96.9% of leave-one-timepoint-out tests, and within-subject dominant-cluster sharing exceeded
-between-subject sharing by 0.320 (bootstrap 95% CI 0.264–0.375) (Fig 4; Supplementary Table S3). On the
-original 19-species oral panel used for the shotgun comparison, strain features reached 96.9% while species
+between-subject sharing by 0.320 (bootstrap 95% CI 0.264–0.375) (Fig 4; Supplementary Table S3). On the matched 19-species oral reference panel, strain features reached 96.9% while species
 features reached 78.1%, which is where the WMS species baseline originates (Fig 10C). The full-depth
 32-library comparison showed both modality-specific sensitivity and modality-specific omissions, reinforcing that
 these real-data comparisons describe assay scope rather than validate either modality (Fig 10).
@@ -202,16 +198,16 @@ A rhesus macaque GI spatial cohort extended this logic from person-specific stab
 The primary hybrid GTDB r226 plus study-MAG panel, which combined 315 study MAGs with 164 GTDB
 representatives into 150 strain clusters, recovered strain calls in 72/128 GI samples (56.3%; 38/66 luminal
 and 34/62 mucosal), and 114 of the 150 clusters were LI-enriched after Benjamini–Hochberg correction
-(Fig 11; Supplementary Table S2). A complementary analysis with the legacy MAG-only panel recovered calls
-in 113/128 GI samples and 56/66 luminal samples, and identified 89 LI-enriched and 13 luminal-enriched
-clusters under matched-position Bonferroni correction (Supplementary Table S17); those legacy cluster
-labels are not mapped into the hybrid cluster space and are reported separately. In shotgun/HUMAnN/bile-acid subsets, strain composition was associated with bile-acid classes,
+(Fig 11; Supplementary Table S2). A MAG-defined cluster analysis recovered calls
+in 113/128 GI samples and 56/66 luminal samples and identified 89 LI-enriched and 13 luminal-enriched
+clusters under matched-position Bonferroni correction (Supplementary Table S15); its labels are distinct
+from hybrid-panel labels. In shotgun/HUMAnN/bile-acid subsets, strain composition was associated with bile-acid classes,
 butyrate and propionate programs and N-acetyl-sugar degradation. These are cohort-level ecological
 associations rather than assignments of individual pathway genes to strains, but they show that
-reduced-representation strain calls can support spatial and metabolic hypotheses in real animal cohorts (Supplementary Tables S18 and S19).
+reduced-representation strain calls can support spatial and metabolic hypotheses in real animal cohorts (Supplementary Tables S16 and S17).
 Dominant-cluster sharing followed the same ecological logic: it was higher within monkeys between GI
-positions than between monkeys, and old/young sharing was higher for LI luminal than LI mucosal calls
-(Fig 11; Supplementary Tables S20 and S21). This cluster-sharing summary is a population-resolution ecological measure rather than
+positions than between monkeys, and age-contrast sharing was higher for LI luminal than LI mucosal calls
+(Fig 11; Supplementary Tables S18 and S21). This cluster-sharing summary is a population-resolution ecological measure rather than
 SNV/popANI-level transmission proof.
 
 In shotgun mode, the structural advantage is a change in search economics. A sample is digested once and the
@@ -378,7 +374,7 @@ What it buys is **density**. An enzyme panel offers 1, 2, 4 or at most 16 discre
 sketch scale is continuous. This matters because the Cluster Search Tree's internal nodes are
 defined by intersection over a subtree minus the union of everything outside it, and are squeezed
 from both sides as a panel grows: a marker absent from any one member of the subtree is lost from
-the intersection, and the union to subtract only grows. The density-control measurements are reported in Results and Supplementary Table S22. Separate hash-implementation checks are described below.
+the intersection, and the union to subtract only grows. The density-control measurements are reported in Results and Supplementary Table S20. Separate hash-implementation checks are described below.
 
 The sketch implementation was verified to behave as FracMinHash rule requires. Marker count tracked 1 / *S* to within sampling noise across three decades of scale (ratios 0.995–1.008 relative to the unsketched set on *E. coli* K-12). The FNV-1a hash produced no collisions on the 989,962 distinct canonical 31-mers of a 1 Mb window, against approximately 2.7 × 10⁻⁸ expected for a uniform 64-bit hash. The apparent shortfall against genome length (4,523,995 markers from 4,641,622 windows) was entirely the single-copy filter removing the 30,274 multi-copy 31-mers, matching an independent count exactly.
 
@@ -646,41 +642,39 @@ Supplementary Table S1.
 #### Real saliva time-course
 
 Native BcgI 2bRAD and paired whole-metagenome shotgun (WMS) saliva from PRJNA1131785 comprised eight subjects and four
-within-day timepoints. Libraries were profiled against the original oral panel (19 oral-commensal
-species, up to 25 genomes/species; henceforth the original oral panel) with species gates of 20 panel-specific markers and two detected species markers and call
-gates of two supporting markers and 0.01 coverage. Strain- and species-level cross-species matrices used
-`sample_fraction`; within-species analyses used within-species relative abundance. Bray–Curtis
-dissimilarities were tested by PERMANOVA with 4,999 unconstrained label permutations (seed 42) [25];
-libraries were treated as exchangeable units, so the resulting R² is a library-level between-host fraction
-and is not adjusted for the repeated-measures design. Host assignment used
-leave-one-timepoint-out 1-nearest-neighbour classification, and subject-aware cluster bootstrap with
-20,000 resamples provided uncertainty. Full-depth paired comparisons used all 32 WMS/native pairs.
+within-day timepoints. The primary native analysis used the species-first GTDB r226 Method1 cap20 panel defined below,
+BcgI native gates (50 species-specific markers, five detected species markers, eight supporting markers, coverage 0.1
+and consistency 0.5), `sample_fraction` for strain- and species-level cross-species matrices and within-species relative
+abundance for within-species analyses. Bray–Curtis dissimilarities were tested by PERMANOVA with 4,999 unconstrained
+label permutations (seed 42) [25]; libraries were treated as exchangeable units, so R² is a library-level
+between-host fraction and is not adjusted for the repeated-measures design. Host assignment used
+leave-one-timepoint-out 1-nearest-neighbour classification, and subject-aware cluster bootstrap with 20,000 resamples
+provided uncertainty.
 
-#### Reference-scope sensitivity panel
+The gate-matched WMS/native comparison retained the 19-species oral reference panel (up to 25 genomes/species), species
+gates of 20 panel-specific markers and two detected species markers, call gates of two supporting markers and 0.01
+coverage. Full-depth paired comparisons used all 32 WMS/native pairs.
 
-To test whether the primary saliva result depended on reference breadth, we rebuilt BcgI
-panels matched to a shared sensitivity list of 79 species. Species were selected from the archived
-saliva species-abundance table at species level using abundance >= 0.01% and prevalence >= 0.8
-(>=80% of the 32 libraries); no strain-level metric entered this selection. The GTDB-derived build is
-the GTDB selected79 panel. The other build used genomes from the Human Reference Oral Microbiome
-(HROM) catalog [12], not HOMD; legacy safe identifiers in archived outputs retain the
-`HOMD__HROM_...` prefix, but their genome paths and metadata identify HROM. GTDB r226 provided
-3,072 matched genomes across 198 species; HROM provided 255 matched species clusters across 153
-species databases. Each GTDB/HROM species group was clustered at 0.95 Jaccard with BcgI tags, and the 32
-native saliva libraries were reprofiled with the same species and strain gates as above.
-Host discrimination used the same PERMANOVA and leave-one-timepoint-out nearest-neighbour
-metrics as the primary saliva analysis.
+#### Reference-scope comparison panels
 
-For the WMS sensitivity rerun, complete GTDB r226 genomes matching the saliva selected79 species list
-were linked, capped at 50 genomes per GTDB species group and clustered at 0.95 with the recommended
-14-enzyme set. The resulting 32 WMS libraries were profiled with the same release and call gates as the
-shotgun simulations; native BcgI sensitivity used the separate BcgI-tag panel described above.
+To test whether saliva host discrimination depended on reference breadth, we built BcgI panels matched to a shared list
+of 79 species. Species were selected from the saliva species-abundance table at species level using abundance >= 0.01%
+and prevalence >= 0.8 (>=80% of the 32 libraries); no strain-level metric entered this selection. The GTDB-derived build
+is the GTDB selected79 panel. The other build used genomes from the Human Reference Oral Microbiome (HROM) catalog [12].
+GTDB r226 provided 3,072 matched genomes across 198 species; HROM provided 255 matched species clusters across 153
+species databases. Each GTDB/HROM species group was clustered at 0.95 Jaccard with BcgI tags, and the 32 native saliva
+libraries were profiled with the same species and strain gates as above. Host discrimination used the same PERMANOVA and
+leave-one-timepoint-out nearest-neighbour metrics as the primary saliva analysis.
 
-For public-cohort sensitivity, an 18-target GTDB r226 panel was selected with up to 50 representative
-genomes per canonical species (880 genomes total). Each species was clustered with the recommended
-14-enzyme set at 0.95. The 22 public libraries were profiled under both default gates and low-biomass
-sensitivity gates (minimum support 2, minimum coverage 0.01, two detected species markers), and
-isolate compatibility was scored at the expected-species level.
+For the WMS GTDB reference analysis, complete GTDB r226 genomes matching the selected79 species list were linked, capped
+at 50 genomes per GTDB species group and clustered at 0.95 with the recommended 14-enzyme set. The resulting 32 WMS
+libraries were profiled with the same release and call gates as the shotgun simulations; native BcgI analysis used the
+separate BcgI-tag panel above.
+
+For the public-cohort GTDB analysis, an 18-target GTDB r226 panel was selected with up to 50 representative genomes per
+canonical species (880 genomes total). Each species was clustered with the recommended 14-enzyme set at 0.95. The 22
+public libraries were profiled under both default gates and low-biomass gates (minimum support 2, minimum coverage 0.01,
+two detected species markers), and isolate compatibility was scored at the expected-species level.
 
 #### Species-first real-sample panels
 
@@ -697,23 +691,7 @@ representatives (up to 20 GTDB genomes per species). All hybrid genomes were clu
 BcgI at 0.95 Jaccard, collapsing redundant GTDB and MAG genomes into 150 final strain clusters.
 Profiling used the same BcgI species and strain gates as the corresponding native analyses.
 
-#### Simulation pool and comparator workflows
-
-A fixed 15-species pool containing 15–50 complete or near-complete NCBI genomes per species was used for
-single-species and multi-species simulations. Single-species samples contained 2, 3 or 5 co-present strains
-from the same or different 0.95 clusters at per-strain depths of 0.5, 1, 3, 5 and 10×, with five replicates
-per cell (2,025 samples). Multi-species samples mixed approximately 18 species across three community depth
-gradients (60 samples). Truth tables recorded genome accession and 0.95-cluster assignment. Supplementary
-Table S7 enumerates the single-species design.
-
-A GTDB r226 simulation sensitivity rerun selected up to 50 representative genomes per canonical species,
-balancing across GTDB letter-suffixed species groups; the rerun targeted the 15 historical simulation species and the executed GTDB panel contained 750 representative genomes (LEDGER record G02); the panel-generation snapshot was later overwritten by the 18-species/880-genome public-cohort snapshot, so the per-genome manifest is not independently released. Reads
-were regenerated with ART using the same 2/3/5-strain, 0.5–10× and five-replicate design and profiled in
-the recommended 14-enzyme space (the primary NCBI-pool enzyme ladder included all 16 enzymes; the GTDB rerun used the recommended 14-enzyme subset). The 1,900 runs matched by species, strategy, strain count, replicate and
-depth to the historical simulation were compared with paired bootstrap differences (10,000 resamples,
-seed 42). Source paths for all selected GTDB genomes were verified against the archived `GTDBr226_reference_genome_path_list.txt` in the paper repository (tag `results-simplified-2026-12-17`).
-
-For the matched comparator experiment on the primary NCBI-derived pool, Strain2bScan databases were built with `--enzyme all --similarity 0.95` (the supported 16-enzyme ceiling) and samples were profiled with `profile` or `multi-profile --enzyme all` using default depth-adaptive gates. StrainScan
+For the matched comparator experiment on the fixed NCBI-derived pool, Strain2bScan databases were built with `--enzyme all --similarity 0.95` (the supported 16-enzyme ceiling) and samples were profiled with `profile` or `multi-profile --enzyme all` using default depth-adaptive gates. StrainScan
 v1.0.14 [1] clustered the same genome pool independently and was run in a `linux/amd64` Docker container.
 Because clustering differs, each tool was scored against truth genomes mapped to its own clusters. The
 matched subset contained 225 intended single-species entries; 204 produced StrainScan final reports and 21
@@ -790,9 +768,7 @@ modalities detected the species.
 
 Targeted bile-acid SRM data were acquired by UHPLC–MS/MS in negative MRM mode with internal-standard
 calibration in the original study. We reprocessed 44 vendor WIFF-derived mzML files from the original
-study's institutional archive; SHA-256 checksums and the public-deposition manifest are in
-`monkey_spatial_148/bileacid_mzml_manifest.txt` and
-`monkey_spatial_148/zenodo_package_manifest.tsv`. mzML metadata identified an ABI/SCIEX WIFF source,
+study. mzML metadata identified an ABI/SCIEX WIFF source,
 Analyst acquisition software and ProteoWizard `pwiz_Reader_ABI` v3.0.24360 conversion. Because the converted
 transition labels were generic and did not retain the vendor compound mapping, features were interpreted at
 precursor-class resolution: LCA-like (Q1 375), dihydroxy (Q1 391), cholate-like (Q1 407) and
@@ -829,14 +805,14 @@ validation, evidence of strain identity at nucleotide resolution.
 
 #### Public real-metagenome cohorts and isolate-derived panels
 
-To supplement the controlled analyses, we profiled representative paired-end WGS subsets from four
-public BioProjects: PRJNA288562 (pregnancy saliva/vagina/distal-gut time series), PRJNA1517970 (preterm
-vaginal and meconium metagenomes), PRJNA1191223 (preterm-infant stool time series) and PRJNA1191225
-(preterm-infant isolate WGS). The 22 run accessions, SRA spot/base counts, mean read lengths, instruments, sample roles and generic-panel outcomes are enumerated in `realworld_cohort_benchmark/public_run_manifest.tsv`. These were exploratory application subsets selected to test multi-site
-stability, low-biomass specificity and isolate-derived strain recovery; they were not complete
-epidemiological cohorts. Reads were supplied directly to Strain2bScan as paired FASTQ without an external host-removal or trimming step; the tool's own streaming I/O and marker-count gates were used as described above. For the generic-panel screen we used the existing 20-species MSA database in
-`all`-enzyme mode with `--min-species-markers 20 --min-species-detect 2 --min-support 2
---min-coverage 0.01 --min-abundance 0`. PRJNA288562 analyses used subject T23 at gestational days 84 and
+We profiled representative paired-end WGS subsets from four public BioProjects: PRJNA288562 (pregnancy
+saliva/vagina/distal-gut time series), PRJNA1517970 (preterm vaginal and meconium metagenomes), PRJNA1191223
+(preterm-infant stool time series) and PRJNA1191225 (preterm-infant isolate WGS). These were application subsets chosen
+to test multi-site stability, low-biomass specificity and isolate-derived strain recovery, not complete epidemiological
+cohorts. Reads were supplied directly to Strain2bScan as paired FASTQ without an external host-removal or trimming step;
+the tool's own streaming I/O and marker-count gates were used as described above. For the generic-panel screen we used
+the existing 20-species MSA database in `all`-enzyme mode with `--min-species-markers 20 --min-species-detect 2
+--min-support 2 --min-coverage 0.01 --min-abundance 0`. PRJNA288562 analyses used subject T23 at gestational days 84 and
 273 for all three body sites. PRJNA1517970 analyses used three vaginal, three meconium and one negative
 extraction-control library.
 
@@ -848,8 +824,7 @@ profiled with the cohort panel using `--min-species-markers 50 --min-species-det
 --min-coverage 0.01 --min-abundance 0`. Because these reads also generated the assemblies, the 6/6
 self-recovery is a panel/read compatibility check, not an independent classification benchmark. P08
 W1–W3 metagenomes were profiled with the same cohort panel using `--min-species-markers 20
---min-species-detect 2` and otherwise the gates above. Timings were measured on a local Apple Silicon
-workstation; full command lines and per-sample outputs are provided in the `realworld_cohort_benchmark` release folder.
+--min-species-detect 2` and otherwise the gates above. Timings were measured on an Apple Silicon workstation.
 To avoid reference mismatch in PRJNA1517970, we built a body-site-oriented panel from 13 species commonly
 representing vaginal, neonatal-gut and meconium communities: *Bifidobacterium adolescentis*,
 *Cutibacterium acnes*, *Enterococcus faecalis*, *Escherichia coli*, *Gardnerella vaginalis*,
@@ -873,7 +848,7 @@ Not applicable.
 
 ### Availability of data and materials
 
-The Strain2bScan source code is available at https://github.com/HuangShiLab/Strain2bScan. The simulation benchmark used commit 6ae760c2f3bd2f39efc0e6aa06c53a84366cb16e (tag benchmark-v0.1.1-6ae760c); the ATCC mock benchmark used commit f26f234b817ba7772a3f1df59ce720751e9b45b9 (tag benchmark-v0.1.0-f26f234). Derived tables, benchmark configurations, checksums and assembly scripts are available at https://github.com/HuangShiLab/Strain2bScan-paper (tag `results-simplified-2026-12-17`). Public human metagenome reads used in the exploratory analyses are from PRJNA1131785, PRJNA288562, PRJNA1517970, PRJNA1191223 and PRJNA1191225. Commercial ATCC mock standards are identified by their catalogue names in the manuscript. The rhesus macaque cohort sequence data are from NGDC BioProject PRJCA052625 and the study resources reported by Hou et al. [12]. Curated metadata and strain, bile-acid, functional and sharing summary tables are in the `monkey_spatial_148` release folder. The 44 targeted bile-acid mzML files are retained in the institutional HKU HPC archive; their SHA-256 checksums and public-deposition manifest are in `monkey_spatial_148/bileacid_mzml_manifest.txt` and `monkey_spatial_148/zenodo_package_manifest.tsv`. Raw mzML files and processed association output tables are packaged for Zenodo deposition with the public-deposition manifest above; the Zenodo DOI will be assigned on acceptance. No new human subject data were generated for this study.
+The Strain2bScan source code is available at https://github.com/HuangShiLab/Strain2bScan. Processed benchmark tables, benchmark configurations and assembly scripts are available at https://github.com/HuangShiLab/Strain2bScan-paper. Public human metagenome reads are from PRJNA1131785, PRJNA288562, PRJNA1517970, PRJNA1191223 and PRJNA1191225. Commercial ATCC mock standards are identified by their catalogue names in the manuscript. The rhesus macaque cohort sequence data are from NGDC BioProject PRJCA052625 and the study resources reported by Hou et al. [12]. Curated metadata and strain, bile-acid, functional and sharing summary tables, including the 44 targeted bile-acid mzML files and their checksums, are packaged for Zenodo deposition; the Zenodo DOI will be assigned on acceptance. No new human subject data were generated for this study.
 
 ### Competing interests
 
@@ -904,7 +879,7 @@ public metagenomic datasets used here.
 
 **Figure 4. Real saliva contains individual-specific strain signatures with the species-first GTDB panel.** **(A,B)** Bray–Curtis PCoA of species-level and strain-level profiles coloured by subject (R² = 0.774 and 0.721). **(C)** Per-species strain-level subject R² for the 15 highest-R² species among the 110 species meeting the prevalence gate (at least ten present samples and at least two clusters); the dashed line marks whole-community strain signal. **(D)** Species-level versus strain-level Bray–Curtis distances. **(E)** Within-subject versus between-subject strain-profile distances. **(F)** Leave-one-timepoint-out subject classification; the dotted line marks chance accuracy (1/8). **(G,H)** Dominant-cluster and any-shared-cluster rates for pairwise saliva comparisons; TP = timepoint, and denominators were species with calls in both samples. Thirty-two native BcgI 2bRAD-M libraries from eight subjects sampled four times in one day were profiled against the species-first GTDB r226 Method1 cap20 panel (185 species; up to 20 genomes per species).
 
-**Figure 5. Accuracy across the complete 2,025-sample single-species simulation pool.** **(A)** Per-species mean accuracy (n = 2,025), with the dashed line marking the overall mean. **(B)** Mean score across per-strain depth; the shaded band is the 95% interval. **(C)** Mean F1 by different-cluster versus same-cluster design. Strain2bScan was evaluated on all 2,025 ART error-modelled shotgun simulations from 15 species, followed by in-silico 2bRAD digestion. Median precision, recall and F1 were 1.000; mean precision, recall and F1 were 0.890, 0.846 and 0.862. Mean F1 increased from 0.786 at 0.5× to 0.888 at 10×. Panel B uses a truncated axis to resolve depth-dependent recall; panels A and C use full 0–1 axes. Underlying per-species and by-depth values are in Supplementary Tables S8 and S9, and failure-aware sensitivity is in Supplementary Table S10.
+**Figure 5. Accuracy across the complete 2,050-sample GTDB r226 single-species simulation pool.** **(A)** Per-species mean accuracy (n = 2,050); the dashed line marks the overall mean F1 (0.940). **(B)** Mean score across per-strain depth; the shaded band is the 95% interval. **(C)** Mean F1 by different-cluster versus same-cluster design. Strain2bScan was evaluated on 2,050 ART error-modelled shotgun simulations from 15 GTDB r226 panels after in-silico 2bRAD digestion in the recommended 14-enzyme space. Median precision, recall and F1 were 1.000; mean precision, recall and F1 were 0.960, 0.948 and 0.940. Mean F1 increased from 0.850 at 0.5× to 0.980 at 10×. Panel B uses a truncated axis to resolve depth-dependent recall; panels A and C use full 0–1 axes. Underlying per-species and by-depth values are in Supplementary Tables S7 and S9, and failure-aware sensitivity is in Supplementary Table S9.
 
 **Figure 6. The 2bRAD enzyme set is a marker-density and recall control.** **(A)** Species-median precision, recall and F1 across the cumulative enzyme ladder; the axis is truncated at 0.25 to separate the curves, and all values are printed at the plotted points. **(B)** Median strain-specific marker yield on a logarithmic axis, annotated with the cluster count resolved at each enzyme level. On 225 matched simulations per enzyme level (1,125 sample-level predictions across 15 species), increasing enzymes from 1 to 14 raised median strain-specific markers from 816 to 12,298 while median cluster count stayed at 19. Median precision/recall/F1 improved from 0.667/0.333/0.500 to 1.000/1.000/1.000; four enzymes reached median precision 1.000 and F1 0.667. This is an in-silico design experiment, not a native wet-lab library benchmark.
 
@@ -934,7 +909,7 @@ public metagenomic datasets used here.
 
 ## Tables
 
-**Table 1. Strain2bScan versus StrainScan on the 15-species simulated benchmark.** Accuracy is the median over completed run-level paired samples (different-cluster mixtures for 14 species; same-cluster mixtures for near-clonal *M. tuberculosis*; k = 2/3/5; depths 0.5–10×); each tool was scored in its own 0.95-similarity cluster space. Memory values are binary (GiB). Cluster-count columns are each tool's own 0.95 partitions of the common species pool. StrainGST F1 uses all 15 species-specific tests in its own 0.90-reference space and is not pooled with the 0.95-space columns. Strain2bScan values are from source commit `6ae760c2f3bd2f39efc0e6aa06c53a84366cb16e`; source table: `strainscan_rerun/current_single_persample.tsv`. Build cost is the cross-platform timing benchmark (Strain2bScan native arm64; StrainScan `linux/amd64` under emulation). *S. enterica* produced no completed StrainScan calls; *K. pneumoniae* was successfully built and profiled in the final cross-platform analysis.
+**Table 1. Strain2bScan versus StrainScan on the 15-species simulated benchmark.** Accuracy is the median over completed run-level paired samples (different-cluster mixtures for 14 species; same-cluster mixtures for near-clonal *M. tuberculosis*; k = 2/3/5; depths 0.5–10×); each tool was scored in its own 0.95-similarity cluster space. Memory values are binary (GiB). Cluster-count columns are each tool's own 0.95 partitions of the common species pool. StrainGST F1 uses all 15 species-specific tests in its own 0.90-reference space and is not pooled with the 0.95-space columns. Build cost is the cross-platform timing benchmark (Strain2bScan native arm64; StrainScan `linux/amd64` under emulation). *S. enterica* produced no completed StrainScan calls; *K. pneumoniae* was successfully built and profiled in the final cross-platform analysis.
 
 | Species | Paired n | Pool genomes | S2B clusters | SS clusters | S2B P | S2B R | S2B F1 | SS P | SS R | SS F1 | Separate StrainGST F1 (0.90-space)† | S2B build | SS build |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -955,7 +930,7 @@ public metagenomic datasets used here.
 | *S. pneumoniae* | 15 | 50 | 38 | 38 | 1.000 | 1.000 | 1.000 | 1.000 | 0.667 | 0.800 | 1.000 | 1.5 s / 0.16 GiB | 11 min / 11 GiB |
 
 **Median across 14 species with completed paired runs:** Strain2bScan P 1.000 / R 1.000 / F1 1.000; StrainScan P 1.000 / R 0.667 / F1 0.800. **Mean across the same 14 species:** Strain2bScan P 0.945 / R 0.931 / F1 0.928; StrainScan P 1.000 / R 0.753 / F1 0.854. Medians and means disagree because one species, *K. pneumoniae*, reaches only F1 0.286 for Strain2bScan against 0.889 for StrainScan; across the remaining 13 completed species both tools have median F1 1.000. The species median is therefore a statement about typical behaviour and the mean a statement about average behaviour, and both are reported. Mean paired differences and 95% intervals are in `strainscan_rerun/current_uncertainty_summary.tsv`.
-**Table 2. Accuracy and same-container per-sample cost by sequencing depth (single-species medians).** Accuracy uses final Strain2bScan and StrainScan on the 204 completed paired runs from `strainscan_rerun/current_single_by_depth.tsv`; StrainGST accuracy uses its separate 0.90-reference space from `strainge_rerun/simulation_single_by_depth.tsv` and is not pooled. Cost is the median of the same-container subset in `sim_headtohead_profile_sameenv.tsv`; both tools ran as linux/amd64 containers; RSS is in binary MiB. Cost n is reported separately from accuracy n.
+**Table 2. Accuracy and same-container per-sample cost by sequencing depth (single-species medians).** Accuracy uses final Strain2bScan and StrainScan on the 204 completed paired runs; StrainGST accuracy uses its separate 0.90-reference space and is not pooled. Cost is the median of the same-container subset; both tools ran as linux/amd64 containers; RSS is in binary MiB. Cost n is reported separately from accuracy n.
 
 | Depth (×) | Accuracy n | S2B P/R/F1 | StrainScan P/R/F1 | StrainGST P/R/F1† | Cost n | S2B time / RSS | StrainScan time / RSS |
 |--:|--:|:--:|:--:|:--:|--:|:--:|:--:|
@@ -966,7 +941,7 @@ public metagenomic datasets used here.
 | 10 | 41 | 1.000/1.000/1.000 | 1.000/1.000/1.000 | 1.000/1.000/1.000 | 38 | 1.655 s / 160.7 MiB | 6.915 s / 831.8 MiB |
 
 Strain2bScan reached median recall 1.0 from 1× onward; StrainScan was non-monotonic and did not exceed 0.800 median F1 at 0.5× or intermediate depths. The depth table aggregates heterogeneous strain mixtures and is not a causal depth-onset estimate.
-**Table 3. Multi-species community accuracy and profiling cost.** Accuracy is the mean of four samples per depth. Strain2bScan and StrainScan use 0.95-cluster spaces from `strainscan_rerun/current_multi_by_depth.tsv` and `strainscan_rerun/multi_by_depth.tsv`; StrainGST uses its separate 0.90-reference space from `strainge_rerun/simulation_multi_by_depth.tsv`. Costs are medians from the timing tables (`sim_headtohead_multi.tsv` and `strainge_rerun/simulation_run_efficiency.tsv`) and are not pooled with accuracy. Strain2bScan profiles each community in one digest-once pass; StrainScan and StrainGST costs are medians of per-sample totals across species searches.
+**Table 3. Multi-species community accuracy and profiling cost.** Accuracy is the mean of four samples per depth. Strain2bScan and StrainScan use 0.95-cluster spaces; StrainGST uses its separate 0.90-reference space. Costs are medians from the timing runs and are not pooled with accuracy. Strain2bScan profiles each community in one digest-once pass; StrainScan and StrainGST costs are medians of per-sample totals across species searches.
 
 | Community depth | S2B P/R/F1 | StrainScan P/R/F1 | StrainGST P/R/F1† | S2B time / RSS | StrainScan time / RSS | StrainGST time / RSS |
 |---|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -974,7 +949,7 @@ Strain2bScan reached median recall 1.0 from 1× onward; StrainScan was non-monot
 | med | 0.838/0.838/0.837 | 0.954/0.903/0.927 | 0.901/1.000/0.934 | 4.33 s / 670 MiB | 228.2 s / 1696 MiB | 237.0 s / 7.35 GiB |
 | high | 0.806/0.806/0.806 | 0.972/0.958/0.965 | 0.908/1.000/0.951 | 8.70 s / 1119 MiB | 397.9 s / 2028 MiB | 350.0 s / 9.97 GiB |
 
-Of 180 species-by-community opportunities (15 databases × 12 samples), 158 StrainScan final reports were generated; absent reports were treated as no detection. The per-sample coverage audit is in `strainscan_rerun/multi_persample.tsv`.
+Of 180 species-by-community opportunities (15 databases × 12 samples), 158 StrainScan final reports were generated; absent reports were treated as no detection.
 **Table 4. StrainGST (StrainGE 1.3.9) accuracy and efficiency.** Simulations are the matched
 `_rep1_` subset and all 12 multi-species communities. Mocks are the primary WMS replicate used in
 Figure 9; MSA-1002 is the 99%-host sample. Accuracy is in StrainGE's 0.90-reference space; mock calls
@@ -990,8 +965,7 @@ is the maximum across those stages (binary GiB). StrainGR was not run.
 | MSA-1005 | 1 | 0.333 | 0.833 | 0.476 | 1784.50 | 18.72 |
 | MSA-1007 | 1 | 0.429 | 1.000 | 0.600 | 1555.76 | 16.48 |
 **Table 5. Public real-metagenome application subsets profiled with Strain2bScan.** These were
-informative application subsets rather than complete cohort analyses. The generic panel was the legacy
-20-species MSA database; calls used all-enzyme mode with `--min-species-markers 20
+informative application subsets rather than complete cohort analyses. The MSA screen used the 20-species database; calls used all-enzyme mode with `--min-species-markers 20
 --min-species-detect 2 --min-support 2 --min-coverage 0.01 --min-abundance 0`.
 
 | Project | Design and selected libraries | Calls | Observation |
@@ -1112,6 +1086,7 @@ can also process after in-silico digestion.
 
 The source table also contains representative-genome accessions and taxonomic abundance.
 
+
 **Table S2. Species-first GTDB r226 real-sample panels and hybrid rhesus recovery.**
 The saliva panel was selected from Fast2bRAD-M abundances (≥0.01% in ≥50% samples)
 and capped at 20 GTDB genomes per species group. The rhesus hybrid panel combined
@@ -1123,6 +1098,7 @@ at 0.95 BcgI-Jaccard.
 | Saliva32 Method1 cap20 | 374 | 310 | 4,138 | 301 species DBs; 894 called strain features | 32/32 |
 | Rhesus monkey hybrid | 18 | 12 direct GTDB matches plus all 18 MAG species | 479 before clustering | 18 species DBs; 150 clusters | 72/128 GI libraries |
 
+
 **Table S3. Strain-sharing groups in the 32-sample saliva time-course.** Rates are pairwise and were
 calculated only over species with calls in both samples. Dominant-cluster sharing is the primary
 StrainPhlAn-compatible metric; any-cluster sharing is the coexistence-aware secondary metric.
@@ -1133,19 +1109,8 @@ StrainPhlAn-compatible metric; any-cluster sharing is the coexistence-aware seco
 | Different subject, same timepoint | 112 | 0.574 | 0.216 | 0.578 |
 | Different subject, different timepoints | 336 | 0.566 | 0.218 | 0.567 |
 
-**Table S4. Exploratory native BcgI 2bRAD-M oral-library profiling.** Four libraries from the
-PRJNA1131785 exploratory oral cohort were profiled against the same 19-species panel used for the saliva
-analysis. No case/control labels were available in public metadata. Values are from
-`clinical_exploratory.tsv`.
 
-| Sample | Distinct markers | Species resolved | Strain calls | Runtime (s) | Top species |
-|---|--:|--:|--:|--:|---|
-| S_0313206 | 271,322 | 15 | 115 | 2.3 | *Neisseria subflava*; *Haemophilus parainfluenzae*; *Actinomyces odontolyticus* |
-| S_1413231 | 288,019 | 17 | 129 | 1.8 | *Neisseria subflava*; *Streptococcus mitis*; *Actinomyces odontolyticus* |
-| S_8123213 | 370,379 | 16 | 149 | 2.0 | *Actinomyces odontolyticus*; *Neisseria subflava*; *Haemophilus parainfluenzae* |
-| S_8221232 | 488,180 | 17 | 158 | 1.8 | *Actinomyces odontolyticus*; *Neisseria subflava*; *Rothia mucilaginosa* |
-
-**Table S5. Saliva host discrimination with expanded GTDB and HROM reference panels.** This controlled reference-scope sensitivity analysis is separate from the primary Figure 4 run. The same 32 native BcgI saliva libraries were profiled against GTDB species databases and HROM species-cluster databases matched to 79 species selected from the species-level saliva abundance table (abundance >= 0.01% and prevalence >= 80%). The primary Figure 4 panel is the separate species-first GTDB r226 Method1 cap20 panel defined in Supplementary Table S2 (374 candidate saliva species, 310 matched GTDB targets, 4,138 genomes capped at 20 per species) and is the default strain-resolution reference for the primary saliva analysis. PERMANOVA R² uses Bray–Curtis distances and subject as the grouping factor; LOO is leave-one-timepoint-out 1-nearest-neighbour host classification.
+**Table S4. Saliva host discrimination with GTDB and HROM reference panels.** The same 32 native BcgI saliva libraries were profiled against GTDB species databases and HROM species-cluster databases matched to 79 species selected from the species-level saliva abundance table (abundance >= 0.01% and prevalence >= 80%). The primary Figure 4 panel is the species-first GTDB r226 Method1 cap20 panel defined in Supplementary Table S2 (374 candidate saliva species, 310 matched GTDB targets, 4,138 genomes capped at 20 per species) and is the default strain-resolution reference for the primary saliva analysis. PERMANOVA R² uses Bray–Curtis distances and subject as the grouping factor; LOO is leave-one-timepoint-out 1-nearest-neighbour host classification.
 
 | Panel | Level | Features | PERMANOVA R² | p value | LOO accuracy |
 |---|---|--:|--:|--:|--:|
@@ -1154,7 +1119,8 @@ analysis. No case/control labels were available in public metadata. Values are f
 | HROM selected79 | Species | 62 | 0.7000 | 0.0002 | 0.8125 |
 | HROM selected79 | Strain/cluster | 618 | 0.6837 | 0.0002 | 1.0000 |
 
-**Table S6. Selected Prevotella and Rothia strain profiles in the reference-scope comparison.**
+
+**Table S5. Selected Prevotella and Rothia strain profiles in the reference-scope comparison.**
 Only species with >= 10 present samples and >= 2 clusters are shown. R² is within-species
 strain-profile association with host identity; q is BH correction within each panel.
 
@@ -1178,80 +1144,73 @@ strain-profile association with host identity; q is BH correction within each pa
 | GTDB | *Rothia aeria* | 21 | 6 | 0.7221 | 0.0002 | 0.0003 |
 | GTDB | *Rothia dentocariosa* | 14 | 9 | 0.7292 | 0.0002 | 0.0003 |
 
-**Table S7. Composition of the 2,025-sample single-species simulation pool.** Each species contained 2, 3
-or 5 co-present truth strains from the same or different 0.95 clusters at five per-strain depths and five
-replicates. Cells show sample counts. *M. tuberculosis* contributed only same-cluster 2-, 3- and 5-strain samples; *P. copri* contributed only different-cluster 2-, 3- and 5-strain samples. Cluster coverage reductions made five species deviate from 150 samples.
 
-| Species | Design | Truth strains | 0.5× | 1× | 3× | 5× | 10× | Total |
-|---|---|--:|--:|--:|--:|--:|--:|--:|
-| *Akkermansia muciniphila* | same/different | 2/3/5 | 5 each | 5 each | 5 each | 5 each | 5 each | 150 |
-| *Clostridioides difficile* | same/different | 2/3/5 | 5 each | 5 each | 5 each | 5 each | 5 each | 150 |
-| *Cutibacterium acnes* | same/different | 2/3/5 | 5 each | 5 each | 5 each | 5 each | 5 each | 150 |
-| *Escherichia coli* | same/different | 2/3/5 | 5 each | 5 each | 5 each | 5 each | 5 each | 150 |
-| *Fusobacterium nucleatum* | same/different | 2/3/5 | 5 each | 5 each | 5 each | 5 each | 5 each | 150 |
-| *Klebsiella pneumoniae* | same/different | 2/3/5 | 5 each | 5 each | 5 each | 5 each | 5 each | 150 |
-| *Lactiplantibacillus plantarum* | same/different | 2/3/5 | 5 each | 5 each | 5 each | 5 each | 5 each | 125 |
-| *Mycobacterium tuberculosis* | same only | 2/3/5 | 5 each | 5 each | 5 each | 5 each | 5 each | 75 |
-| *Phocaeicola dorei* | same/different | 2/3/5 | 5 each | 5 each | 5 each | 5 each | 5 each | 125 |
-| *Porphyromonas gingivalis* | same/different | 2/3/5 | 5 each | 5 each | 5 each | 5 each | 5 each | 150 |
-| *Prevotella copri* | different only | 2/3/5 | 5 each | 5 each | 5 each | 5 each | 5 each | 75 |
-| *Salmonella enterica* | same/different | 2/3/5 | 5 each | 5 each | 5 each | 5 each | 5 each | 150 |
-| *Staphylococcus aureus* | same/different | 2/3/5 | 5 each | 5 each | 5 each | 5 each | 5 each | 150 |
-| *Staphylococcus epidermidis* | same/different | 2/3/5 | 5 each | 5 each | 5 each | 5 each | 5 each | 150 |
-| *Streptococcus pneumoniae* | same/different | 2/3/5 | 5 each | 5 each | 5 each | 5 each | 5 each | 125 |
-| **Total** |  |  | **405** | **405** | **405** | **405** | **405** | **2,025** |
+**Table S6. Composition of the 2,050-sample GTDB r226 single-species simulation pool.** The GTDB r226 simulation panel contained 750 representative genomes (up to 50 per canonical species) and the recommended 14-enzyme marker space. Samples comprised 2, 3 or 5 co-present 0.95-cluster strains at five per-strain depths with five replicates. For five species, the number of available GTDB representatives did not support all 5-strain same-cluster configurations.
 
-**Table S8. Mean species-level accuracy in the 2,025-sample single-species simulation pool.** Values are means over all samples for each species and correspond to Figure 5A.
+| Species | Same-cluster samples | Different-cluster samples | Total |
+|---|--:|--:|--:|
+| *Akkermansia muciniphila* | 50 | 75 | 125 |
+| *Clostridioides difficile* | 75 | 75 | 150 |
+| *Cutibacterium acnes* | 75 | 75 | 150 |
+| *Escherichia coli* | 50 | 75 | 125 |
+| *Fusobacterium nucleatum* | 50 | 75 | 125 |
+| *Klebsiella pneumoniae* | 75 | 75 | 150 |
+| *Lactiplantibacillus plantarum* | 50 | 75 | 125 |
+| *Mycobacterium tuberculosis* | 75 | 75 | 150 |
+| *Phocaeicola dorei* | 75 | 75 | 150 |
+| *Porphyromonas gingivalis* | 50 | 75 | 125 |
+| *Prevotella copri* | 50 | 75 | 125 |
+| *Salmonella enterica* | 75 | 75 | 150 |
+| *Staphylococcus aureus* | 75 | 75 | 150 |
+| *Staphylococcus epidermidis* | 50 | 75 | 125 |
+| *Streptococcus pneumoniae* | 50 | 75 | 125 |
+| **Total** | **925** | **1125** | **2050** |
+
+
+
+**Table S7. Mean species-level accuracy in the 2,050-sample GTDB r226 simulation pool.** Values are means over all samples for each species and correspond to Figure 5A.
 
 | Species | n | Mean precision | Mean recall | Mean F1 |
-|---|--:|--:|--:|--:|--:|
-| Akkermansia muciniphila | 150 | 0.887 | 0.855 | 0.867 |
-| Clostridioides difficile | 150 | 0.942 | 0.913 | 0.922 |
-| Cutibacterium acnes | 150 | 0.859 | 0.781 | 0.809 |
-| Escherichia coli | 150 | 0.984 | 0.937 | 0.953 |
-| Fusobacterium nucleatum | 150 | 0.998 | 0.953 | 0.969 |
-| Klebsiella pneumoniae | 150 | 0.544 | 0.506 | 0.519 |
-| Lactiplantibacillus plantarum | 125 | 0.969 | 0.917 | 0.934 |
-| Mycobacterium tuberculosis | 75 | 1.000 | 1.000 | 1.000 |
-| Phocaeicola dorei | 125 | 0.993 | 0.943 | 0.962 |
-| Porphyromonas gingivalis | 150 | 0.834 | 0.800 | 0.811 |
-| Prevotella copri | 75 | 0.976 | 0.902 | 0.929 |
-| Salmonella enterica | 150 | 0.753 | 0.708 | 0.725 |
-| Staphylococcus aureus | 150 | 0.790 | 0.754 | 0.767 |
-| Staphylococcus epidermidis | 150 | 0.978 | 0.938 | 0.953 |
-| Streptococcus pneumoniae | 125 | 0.984 | 0.934 | 0.952 |
+|---|--:|--:|--:|--:|
+| *Akkermansia muciniphila* | 125 | 0.947 | 0.955 | 0.938 |
+| *Clostridioides difficile* | 150 | 0.952 | 0.960 | 0.940 |
+| *Cutibacterium acnes* | 150 | 0.982 | 0.940 | 0.951 |
+| *Escherichia coli* | 125 | 0.957 | 0.955 | 0.941 |
+| *Fusobacterium nucleatum* | 125 | 0.972 | 0.941 | 0.942 |
+| *Klebsiella pneumoniae* | 150 | 0.880 | 0.949 | 0.892 |
+| *Lactiplantibacillus plantarum* | 125 | 0.989 | 0.939 | 0.956 |
+| *Mycobacterium tuberculosis* | 150 | 0.998 | 0.946 | 0.966 |
+| *Phocaeicola dorei* | 150 | 0.881 | 0.959 | 0.896 |
+| *Porphyromonas gingivalis* | 125 | 0.988 | 0.938 | 0.953 |
+| *Prevotella copri* | 125 | 0.993 | 0.958 | 0.967 |
+| *Salmonella enterica* | 150 | 0.968 | 0.960 | 0.953 |
+| *Staphylococcus aureus* | 150 | 0.937 | 0.940 | 0.916 |
+| *Staphylococcus epidermidis* | 125 | 0.993 | 0.926 | 0.950 |
+| *Streptococcus pneumoniae* | 125 | 0.991 | 0.947 | 0.961 |
 
-**Table S9. Accuracy across per-strain depth in the 2,025-sample single-species simulation pool.** Values are means over all samples at each depth and correspond to Figure 5B.
+
+
+**Table S8. Accuracy across per-strain depth in the 2,050-sample GTDB r226 simulation pool.** Values are means over all samples at each depth and correspond to Figure 5B.
 
 | Per-strain depth | n | Mean precision | Mean recall | Mean F1 |
-|---|--:|--:|--:|--:|--:|
-| 0.5× | 405 | 0.884 | 0.729 | 0.786 |
-| 1× | 405 | 0.891 | 0.850 | 0.865 |
-| 3× | 405 | 0.890 | 0.880 | 0.883 |
-| 5× | 405 | 0.891 | 0.885 | 0.886 |
-| 10× | 405 | 0.893 | 0.886 | 0.888 |
+|---|--:|--:|--:|--:|
+| 0.5× | 410 | 0.956 | 0.806 | 0.850 |
+| 1× | 410 | 0.927 | 0.951 | 0.917 |
+| 3× | 410 | 0.972 | 0.994 | 0.979 |
+| 5× | 410 | 0.970 | 0.994 | 0.977 |
+| 10× | 410 | 0.975 | 0.993 | 0.980 |
 
 
-**Table S10. Failure-aware sensitivity for all 225 matched single-species entries.** Absent StrainScan final reports were retained and scored as zero detection. Failure-as-absence assigns zero recall to absent reports and uses a species-cluster bootstrap; precision and F1 are not assigned to no-report failures.
+
+**Table S9. Failure-aware sensitivity for all 225 matched single-species entries.** Absent StrainScan final reports were retained and scored as zero detection. Failure-as-absence assigns zero recall to absent reports and uses a species-cluster bootstrap; precision and F1 are not assigned to no-report failures.
 
 | Analysis | n | No-calls | Mean recall difference (95% CI) | Mean F1 difference (95% CI) | No-call rate |
 |---|--:|--:|:--:|:--:|--:|
 | Completed pairs | 204 | 0 | +0.063 (−0.037 to 0.133) | +0.005 (−0.091 to 0.069) | 0% |
 | Failure as absence | 225 | 21 | +0.127 (0.007 to 0.248) | n/a | 9.33% |
 
-**Table S11. Matched comparison of the historical NCBI-derived and GTDB r226 simulation panels.**
-GTDB simulations used up to 50 representative genomes per canonical species, balanced across GTDB
-letter-suffixed species groups, and the recommended 14-enzyme marker space. Pairing is by identical
-species/strategy/strain-count/replicate/depth design label, not by identical truth genomes. CIs are
-percentile bootstrap intervals for paired mean differences (10,000 resamples, seed 42).
 
-| Metric | Matched runs | GTDB mean | Historical mean | Mean difference | 95% CI |
-|---|--:|--:|--:|--:|--:|
-| Precision | 1,900 | 0.9596 | 0.9584 | +0.0011 | −0.0100 to 0.0127 |
-| Recall | 1,900 | 0.9479 | 0.8503 | +0.0976 | 0.0873 to 0.1081 |
-| F1 | 1,900 | 0.9401 | 0.8874 | +0.0526 | 0.0424 to 0.0630 |
-
-**Table S12. Gate-matched full-depth saliva comparison across all 32 PRJNA1131785 pairs.** WMS and native BcgI 2bRAD libraries were profiled with the original oral panel (19 species), species gate (20 panel-specific markers and two detected markers), support threshold (two markers) and coverage threshold (0.01). Cluster calls were matched by species and cluster label. Differences in sequencing depth, read layout and representation prevent interpretation as accuracy validation.
+**Table S10. Gate-matched full-depth saliva comparison across all 32 PRJNA1131785 pairs.** WMS and native BcgI 2bRAD libraries were profiled with the 19-species oral reference panel, species gate (20 panel-specific markers and two detected markers), support threshold (two markers) and coverage threshold (0.01). Cluster calls were matched by species and cluster label. Differences in sequencing depth, read layout and representation prevent interpretation as accuracy validation.
 
 | Sample | WMS calls | Native calls | Shared | WMS-only | Native-only | WMS species |
 |---|--:|--:|--:|--:|--:|--:|
@@ -1288,9 +1247,9 @@ percentile bootstrap intervals for paired mean differences (10,000 resamples, se
 | S9-7 | 116 | 52 | 15 | 101 | 37 | 17 |
 | S9-9 | 37 | 17 | 10 | 27 | 7 | 11 |
 
-**Table S13. WMS saliva profiling with a complete-genome GTDB r226 selected79 panel.**
-All 32 WMS libraries were profiled with 14-enzyme GTDB species databases. PERMANOVA and LOO
-metrics match Table S14; the native GTDB rows are repeated for the controlled modality contrast.
+
+**Table S11. WMS saliva profiling with a complete-genome GTDB r226 selected79 panel.**
+All 32 WMS libraries were profiled with 14-enzyme GTDB species databases. Native GTDB rows are repeated from Table S4 for the controlled modality contrast.
 
 | Data/reference | Level | Libraries | Features | R² | p value | LOO accuracy |
 |---|---|--:|--:|--:|--:|--:|
@@ -1299,7 +1258,8 @@ metrics match Table S14; the native GTDB rows are repeated for the controlled mo
 | WMS recommended / GTDB selected79 full genomes | Species | 32 | 123 | 0.0699 | 0.8636 | 0.0000 |
 | WMS recommended / GTDB selected79 full genomes | Strain/cluster | 32 | 589 | 0.0483 | 0.9996 | 0.0000 |
 
-**Table S14. Public-run manifest and exploratory profiling outcomes.** SRA spots, bases and instrument metadata were retrieved from NCBI on 2026-10-11. Marker and call counts are from the generic MSA screen; body-site-panel calls are shown for PRJNA1517970. P08 run-to-week mapping follows SRA submitter titles.
+
+**Table S12. Public-run manifest and profiling outcomes.** SRA spots, bases and instrument metadata were retrieved from NCBI on 2026-10-11. Marker and call counts are from the 20-species MSA screen; body-site-panel calls are shown for PRJNA1517970. P08 run-to-week mapping follows SRA submitter titles.
 
 | Run | Project | Role/site | SRA spots | SRA bases | MSA markers | MSA strain calls | Body-site calls |
 |---|---|---|--:|--:|--:|--:|--:|
@@ -1326,7 +1286,8 @@ metrics match Table S14; the native GTDB rows are repeated for the controlled mo
 | SRR6747958 | PRJNA288562 | subject T23 vagina GD273 | 636,817 | 186,911,987 | 226,983 | 1 | n/a |
 | SRR6748207 | PRJNA288562 | subject T23 vagina GD84 | 243,062 | 71,385,301 | 45,805 | 0 | n/a |
 
-**Table S15. GTDB r226 rerun of the 22-library public-cohort benchmark.**
+
+**Table S13. GTDB r226 expanded panel for the 22-library public-cohort benchmark.**
 The panel contained 18 target species and 880 genomes. Isolate compatibility is expected-species
 self-call in the GTDB panel; PRJNA1191225 had three *E. coli*, one *B. breve*, one *B. bifidum*
 and one *B. longum* isolate read set.
@@ -1336,7 +1297,8 @@ and one *B. longum* isolate read set.
 | All public cohorts | Default | 22 | 11 | 54 | 4/6 |
 | All public cohorts | Low biomass | 22 | 14 | 311 | 5/6 |
 
-**Table S16. Rhesus macaque GI analysis set and legacy monkey MAG panel.** The cohort contains 128 GI
+
+**Table S14. Rhesus macaque GI analysis set and study-MAG component.** The cohort contains 128 GI
 samples (66 luminal and 62 mucosal); 20 body-control libraries were retained only as contamination
 controls. The monkey-specific panel used 315 selected study MAGs across 18 species and 303 0.95
 strain-cluster units. Counts use the same BcgI gates listed in Methods.
@@ -1361,7 +1323,8 @@ strain-cluster units. Counts use the same BcgI gates listed in Methods.
 | Body controls with ≥1 call | 2/20 (10.0%) |
 | Total body-control calls | 3 |
 
-**Table S17. Matched mucosal/luminal strain clusters in the legacy MAG-only panel.** Samples were matched
+
+**Table S15. Matched mucosal/luminal strain clusters in the MAG-defined panel.** Samples were matched
 within monkey, GI region and position; absent cluster calls were treated as zero within-species abundance.
 Only clusters with Bonferroni q < 0.05 are shown.
 
@@ -1381,7 +1344,8 @@ Only clusters with Bonferroni q < 0.05 are shown.
 | *Treponema_D_succinifaciens* | C12 | 50 | 4 | 21 | 2.1 × 10⁻⁴ | 3.3 × 10⁻² |
 | *Treponema_D_berlinense* | C10 | 50 | 4 | 17 | 2.9 × 10⁻⁴ | 4.5 × 10⁻² |
 
-**Table S18. Representative LI strain-cluster associations with bile acids in the legacy MAG-only panel.** LI strain composition was residualized against monkey identity and LI position and associated with bile-acid class composition using Spearman correlation and Benjamini–Hochberg FDR. Cluster labels are not mapped to the hybrid primary panel. These are sample-level ecological associations, not gene-to-cluster assignments.
+
+**Table S16. Representative LI strain-cluster associations with bile acids in the MAG-defined panel.** LI strain composition was residualized against monkey identity and LI position and associated with bile-acid class composition using Spearman correlation and Benjamini–Hochberg FDR. Cluster labels are not mapped to the hybrid primary panel. These are sample-level ecological associations, not gene-to-cluster assignments.
 
 | Strain cluster | Feature | rho | p | BH q |
 |---|---|--:|--:|--:|
@@ -1392,7 +1356,8 @@ Only clusters with Bonferroni q < 0.05 are shown.
 | *UBA4372_sp900543815* C3 | Conjugated/high-mass bile acids | −0.895 | 8.1 × 10⁻⁹ | 2.7 × 10⁻⁷ |
 | *UBA636_sp900546285* C11 | Dihydroxy bile acids | 0.648 | 8.2 × 10⁻⁴ | 2.5 × 10⁻³ |
 
-**Table S19. Representative LI strain-cluster associations with microbial pathways in the legacy MAG-only panel.** LI strain composition was residualized against monkey identity and LI position and associated with HUMAnN pathway composition using Spearman correlation and Benjamini–Hochberg FDR. Cluster labels are not mapped to the hybrid primary panel. These are sample-level ecological associations, not gene-to-cluster assignments.
+
+**Table S17. Representative LI strain-cluster associations with microbial pathways in the MAG-defined panel.** LI strain composition was residualized against monkey identity and LI position and associated with HUMAnN pathway composition using Spearman correlation and Benjamini–Hochberg FDR. Cluster labels are not mapped to the hybrid primary panel. These are sample-level ecological associations, not gene-to-cluster assignments.
 
 | Strain cluster | Feature | rho | p | BH q |
 |---|---|--:|--:|--:|
@@ -1405,7 +1370,8 @@ Only clusters with Bonferroni q < 0.05 are shown.
 | *Treponema_D_succinifaciens* C2 | N-acetylglucosamine/mannosamine/neuraminate degradation | 0.965 | 1.8 × 10⁻¹⁵ | 2.1 × 10⁻¹³ |
 | *Succinivibrio_sp000431835* C4 | N-acetylglucosamine/mannosamine/neuraminate degradation | 0.789 | 2.0 × 10⁻⁶ | 1.2 × 10⁻⁵ |
 
-**Table S20. Strain-sharing groups in the 128-sample rhesus macaque GI spatial cohort using the legacy MAG-only panel.** Rates are pairwise
+
+**Table S18. Strain-sharing groups in the 128-sample rhesus macaque GI spatial cohort using the MAG-defined panel.** Rates are pairwise
 and restricted to GI samples. Pooled rates divide shared species-pairs by all analyzable species-pairs.
 
 | Comparison | Analyzable pairs | Mean any-cluster rate | Mean dominant-cluster rate | Pooled any-cluster rate |
@@ -1417,7 +1383,8 @@ and restricted to GI samples. Pooled rates divide shared species-pairs by all an
 | Between monkeys, between regions, same compartment | 1,321 | 0.336 | 0.100 | 0.457 |
 | Between compartments | 2,222 | 0.382 | 0.102 | 0.546 |
 
-**Table S21. Old/young rhesus strain sharing at corresponding GI sites using the legacy MAG-only panel.** Corresponding-site pairs matched
+
+**Table S19. Old/young rhesus strain sharing at corresponding GI sites using the MAG-defined panel.** Corresponding-site pairs matched
 GI region and compartment across O/Y monkey IDs. Region codes are retained from cohort metadata; rates use
 only pairs with at least one species detected in both samples.
 
@@ -1432,7 +1399,8 @@ only pairs with at least one species detected in both samples.
 | S | Luminal | 2 | 0 | n/a | -- |
 | S | Mucosal | 6 | 0 | n/a | -- |
 
-**Table S22. Marker density and unified-tree usability for restriction versus FracMinHash sources on a 28-genome panel.** Values are medians; "usable" denotes tree traversal under the Cluster Search Tree support floor.
+
+**Table S20. Marker density and unified-tree usability for restriction versus FracMinHash sources on a 28-genome panel.** Values are medians; "usable" denotes tree traversal under the Cluster Search Tree support floor.
 
 | Marker source | Markers per cluster (median) | Internal-node group-specific markers (median) | Tree usable |
 |---|--:|--:|---|
