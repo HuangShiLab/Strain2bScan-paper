@@ -3,7 +3,7 @@
 ## Question
 
 A saliva reference-panel comparison tested whether host identity could be
-recovered more strongly when using a broad GTDB/HOMD-like reference. This run
+recovered more strongly when using a broad GTDB- or HROM-derived reference. This run
 isolates the reference-panel effect for Strain2bScan by keeping the reads,
 BcgI marker space, profiling gates and downstream metrics fixed while changing
 only the reference panel.
@@ -27,36 +27,33 @@ species (`broad403_species.txt`).
 
 | Panel | Reference | Species DBs | Construction |
 |---|---|---:|---|
-| current oral panel | 19-species oral panel | 19 | existing manuscript panel; 18 species had strain calls |
 | GTDB selected79 | GTDB r226 2bRAD-M tags | 157 | 3,072 selected genomes across 198 GTDB species; clustered at 0.95 Jaccard |
-| HOMD selected79 | HROM/HOMD nonredundant genomes | 153 | 255 matched HROM species clusters; clustered at 0.95 Jaccard |
+| HROM selected79 | HROM nonredundant representative genomes | 153 | 255 matched HROM species clusters; clustered at 0.95 Jaccard |
 
-All GTDB/HOMD species DBs were built with `strain2bscan cluster --enzyme BcgI
+An additional legacy current oral panel is retained in the frozen source comparison but is not part of the manuscript sensitivity table. Archived safe identifiers and filenames may contain `HOMD__HROM_...`; this is a legacy prefix. The genomes and metadata used for this panel are from HROM.
+
+All GTDB/HROM species DBs were built with `strain2bscan cluster --enzyme BcgI
 --similarity 0.95`. Profiling used the same gates as the current saliva run:
 `--min-species-markers 50 --min-species-detect 5 --min-support 8
 --min-coverage 0.1 --min-consistency 0.5`.
 
 ## Overall host-discrimination result
 
-Source: `saliva_reference_panel_comparison.tsv`.
+Source: `saliva_reference_panel_comparison.tsv`. The manuscript reports the two expanded panels; the frozen source table also retains a historical current oral panel, which is not used in this sensitivity comparison.
 
 | Panel | Level | Features | PERMANOVA R2 | p | LOO accuracy |
 |---|---|---:|---:|---:|---:|
-| current oral | species | 18 | 0.7553 | 0.0002 | 0.7813 |
-| current oral | strain/cluster | 125 | 0.7567 | 0.0002 | 0.9688 |
-| HOMD selected79 | species | 62 | 0.7000 | 0.0002 | 0.8125 |
-| HOMD selected79 | strain/cluster | 618 | 0.6837 | 0.0002 | 1.0000 |
+| HROM selected79 | species | 62 | 0.7000 | 0.0002 | 0.8125 |
+| HROM selected79 | strain/cluster | 618 | 0.6837 | 0.0002 | 1.0000 |
 | GTDB selected79 | species | 76 | 0.7818 | 0.0002 | 0.9688 |
 | GTDB selected79 | strain/cluster | 293 | 0.7675 | 0.0002 | 1.0000 |
 
 Interpretation:
 
-* Expanding from the current 19-species oral panel to GTDB selected79 raised
-  overall species R2 from 0.7553 to 0.7818 and strain-cluster R2 from 0.7567
-  to 0.7675. Thus, reference breadth does improve the Strain2bScan host signal.
-* The improvement is modest, not as large as simply comparing a broad species
-  table with a narrow strain panel.
-* HOMD selected79 produced perfect LOO host classification but lower overall
+* GTDB selected79 yielded host R2 values of 0.7818 for species and 0.7675 for strain/cluster profiles.
+* HROM selected79 yielded host R2 values of 0.7000 for species and 0.6837 for strain/cluster profiles.
+* Relative to a broad species-abundance expectation, the gain in host signal is modest; both expanded panels nevertheless retain strong host discrimination.
+* HROM selected79 produced perfect LOO host classification but lower overall
   PERMANOVA R2, because the much larger feature set added noisy/sparse
   species-specific profiles.
 
@@ -66,16 +63,14 @@ Source: `saliva_reference_perspecies_subject.tsv`.
 
 Key examples:
 
-* Current oral panel: *Rothia mucilaginosa* R2 = 0.8521; only
-  *Prevotella melaninogenica* was strain-resolved (R2 = 0.4640).
 * GTDB selected79: *Prevotella intermedia* R2 = 0.9197;
   *Prevotella loescheii* R2 = 0.7001; *Rothia aeria* R2 = 0.7221;
   *Rothia dentocariosa* R2 = 0.7292.
-* HOMD selected79: multiple additional Prevotella species were resolved,
+* HROM selected79: multiple additional Prevotella species were resolved,
   including *P. intermedia* R2 = 0.6824 and *P. melaninogenica* R2 = 0.6801.
 
 This comparison shows that host-discrimination differences were partly driven by
-reference scope: broader oral/GTDB references recover additional
+reference scope: broader GTDB/HROM references recover additional
 Prevotella/Rothia lineages with strong host-specific strain structure.
 
 ## Metrics
@@ -93,7 +88,7 @@ Prevotella/Rothia lineages with strong host-specific strain structure.
 
 * This isolates reference-panel scope for Strain2bScan. It does not compare alternative
   abundance-deconvolution algorithms on identical inputs.
-* GTDB/HOMD species names were matched by normalized nomenclature, including
+* GTDB/HROM species names were matched by normalized nomenclature, including
   GTDB placeholder-suffix fallbacks. Some oral-taxonomy or SGB-style names do
   not map exactly and remain absent.
 * Species-gate thresholds were held constant for comparability, although broad
@@ -109,4 +104,4 @@ Prevotella/Rothia lineages with strong host-specific strain structure.
 * HROM genomes: `/lustre1/g/aos_shihuang/databases/HROM/data/genome_catalog/HROM_nonredundant_genomes`
 * HROM metadata: `/lustre1/g/aos_shihuang/databases/HROM/data/genome_catalog/HROM_representative_genome_metadata.tsv`
 * GTDB build job: `4476964` (completed)
-* HOMD build/profile job: `4476568` (completed)
+* HROM build/profile job: legacy job label `4476568` (completed)

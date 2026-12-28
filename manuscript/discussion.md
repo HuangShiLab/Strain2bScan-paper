@@ -103,7 +103,7 @@ dominant-cluster Jaccard summaries with a metric that has an established populat
 is implemented in the present release, and both are the most direct route from the current cluster calls to
 SNV-level questions without adopting a mapping step.
 
-The scope of the executed comparators is equally explicit. StrainScan [1] and inStrain [13] were executed on the shotgun
+The scope of the executed comparators is equally explicit. StrainScan [1] and inStrain [14] were executed on the shotgun
 benchmarks, whereas StrainGST [2] was analyzed in StrainGE's 0.90-reference space and reported separately
 because those calls cannot be pooled with 0.95-space Strain2bScan or StrainScan metrics (Tables 4 and 9). The
 other comparators likewise used their own call units, so cross-tool accuracy panels are descriptive rather

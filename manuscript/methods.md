@@ -72,16 +72,16 @@ hierarchical clustering at 0.95 marker-set similarity (0.05 distance), matching 
 `hclsMap_95`. Single-linkage at threshold τ is exactly the connected components of the graph
 whose edges join genome pairs with Jaccard ≥ τ, computed with union-find. For panels of ≤96
 genomes we use exact all-pairs Jaccard on the tag sets; above that we estimate Jaccard from
-bottom-*k* MinHash [14] sketches (*k* = 2000) of each genome's markers, which reduces the pairwise
+bottom-*k* MinHash [15] sketches (*k* = 2000) of each genome's markers, which reduces the pairwise
 cost from O(n²·m) to O(n²·k) with *k* ≪ *m* and yields partitions identical to exact on real
-data (Results), without the multiple whole-genome alignments used by tools such as SibeliaZ [15]. Clusters are the finest reliable resolution unit: strains within one cluster
+data (Results), without the multiple whole-genome alignments used by tools such as SibeliaZ [16]. Clusters are the finest reliable resolution unit: strains within one cluster
 are too similar to separate from short reads.
 
 **Containment clustering for uneven-completeness panels (`--containment`).** Jaccard penalises
 incompleteness: an incomplete genome's markers are approximately a *subset* of a complete relative's,
 so |A∩B|/|A∪B| falls below τ and the two spuriously split. The optional `--containment` mode instead
 links on **max-containment**, |A∩B| / min(|A|,|B|), which stays ≈ 1 when one marker set is contained in
-the other; the containment estimator used by Mash-screen [16] and sourmash [17] for uneven-completeness genomes.
+the other; the containment estimator used by Mash-screen [17] and sourmash [18] for uneven-completeness genomes.
 It is exact for small panels; for large panels the intersection is estimated from the MinHash-sketch
 Jaccard and the exact set sizes (|A∩B| = J·(|A|+|B|)/(1+J)), then divided by min(|A|,|B|). Because
 max-containment ≥ Jaccard it merges at least as much, so it is opt-in (for reference sets of mixed
@@ -102,7 +102,7 @@ still being reachable from that cluster's reads.
 
 **Assembly-quality filtering.** Variable reference completeness biases Jaccard clustering
 toward spurious splits: an incomplete genome's marker set is approximately a subset of its
-complete twin's, so their Jaccard falls below 1 and they fail to cluster. Because CheckM [18] is
+complete twin's, so their Jaccard falls below 1 and they fail to cluster. Because CheckM [19] is
 not run in-line, two dependency-free proxies computed from data already at hand are used;
 contig count (`--max-contigs`), and single-copy tag count relative to the conspecific median
 (`--min-tag-fraction`, a completeness proxy). Genomes far below the median are always flagged;
@@ -294,7 +294,7 @@ which is what makes multi-GB samples tractable.
 
 ### Overview
 
-All simulated reads were generated with ART [19] using `art_illumina -p -l 250 -m 600 -s 150`; this
+All simulated reads were generated with ART [20] using `art_illumina -p -l 250 -m 600 -s 150`; this
 250 bp paired-end configuration includes the ART Illumina quality-error model and was used for every
 primary simulation. Reference panels were restricted to complete or near-complete genomes unless stated
 otherwise. Detection metrics use cluster-set precision, recall and F1 in each tool's own reference or
@@ -305,10 +305,10 @@ resident set size.
 ### 2bRAD versus 16S rRNA gene reference panels
 
 For the 15-species motivation analysis, ~50 genomes per species were obtained from NCBI through ENA and
-restricted to CheckM [18] completeness ≥ 97%, contamination ≤ 5% and assembly level Complete
+restricted to CheckM [19] completeness ≥ 97%, contamination ≤ 5% and assembly level Complete
 Genome/Chromosome. Whole-genome distance used bottom-3000 canonical 21-mer MinHash; 2bRAD distance used
-BcgI tags built by Strain2bScan; 16S rRNA gene distance used the longest barrnap [20] 16S rRNA gene, HMMER [21] alignment
-and 21-mer Jaccard. Mash [14] distances were converted with
+BcgI tags built by Strain2bScan; 16S rRNA gene distance used the longest barrnap [21] 16S rRNA gene, HMMER [22] alignment
+and 21-mer Jaccard. Mash [15] distances were converted with
 D(J) = −ln(2J/(1+J)), and per-species Spearman correlations against whole-genome distance used 95% CIs
 from 500 genome subsamples.
 
@@ -320,8 +320,8 @@ genomes per species (164 genomes), including the ATCC strain and up to five high
 decoys per species; genomes were clustered at 0.95 similarity with `--containment`. Native BcgI used the
 BcgI tree; shotgun used the all-enzyme tree. Strain2bScan used default gates (`--min-support 8`,
 `--min-coverage 0.1`, `--min-abundance 0`, `--min-consistency 0.5`). Shotgun StrainScan 1.0.14 [1] used
-per-species databases in a `linux/amd64` container. inStrain 1.9.1 [13] used Bowtie2 [22] alignments,
-sorted BAM files and skani [23]-dereplicated references at 98% ANI. Genome-level calls required breadth
+per-species databases in a `linux/amd64` container. inStrain 1.9.1 [14] used Bowtie2 [23] alignments,
+sorted BAM files and skani [24]-dereplicated references at 98% ANI. Genome-level calls required breadth
 ≥ 0.5 and reference popANI ≥ 0.99999; abundance was normalized and detection thresholded at 10⁻⁴.
 Supplementary Fig S6 shows the non-dereplicated control. Mock species-to-ATCC-strain mappings are in
 Supplementary Table S1.
@@ -333,7 +333,7 @@ within-day timepoints. Libraries were profiled against the original oral panel (
 species, up to 25 genomes/species; henceforth the original oral panel) with species gates of 20 panel-specific markers and two detected species markers and call
 gates of two supporting markers and 0.01 coverage. Strain- and species-level cross-species matrices used
 `sample_fraction`; within-species analyses used within-species relative abundance. Bray–Curtis
-dissimilarities were tested by PERMANOVA with 4,999 unconstrained label permutations (seed 42) [24];
+dissimilarities were tested by PERMANOVA with 4,999 unconstrained label permutations (seed 42) [25];
 libraries were treated as exchangeable units, so the resulting R² is a library-level between-host fraction
 and is not adjusted for the repeated-measures design. Host assignment used
 leave-one-timepoint-out 1-nearest-neighbour classification, and subject-aware cluster bootstrap with
@@ -341,12 +341,15 @@ leave-one-timepoint-out 1-nearest-neighbour classification, and subject-aware cl
 
 ### Reference-scope sensitivity panel
 
-To test whether saliva host discrimination depended on reference breadth, we rebuilt BcgI
-panels matched to 79 species selected from the saliva species table using abundance >= 0.01%
-and prevalence >= 0.8 (the selected79 list). The GTDB-derived build is the GTDB selected79 panel and
-the HOMD-derived build the HOMD selected79 panel (Supplementary Table S5). GTDB r226
-provided 3,072 matched genomes across 198 species; HOMD/HROM provided 255 matched species
-clusters. Each GTDB/HOMD species was clustered at 0.95 Jaccard with BcgI tags, and the 32
+To test whether the primary saliva result depended on reference breadth, we rebuilt BcgI
+panels matched to a shared sensitivity list of 79 species. Species were selected from the archived
+saliva species-abundance table at species level using abundance >= 0.01% and prevalence >= 0.8
+(>=80% of the 32 libraries); no strain-level metric entered this selection. The GTDB-derived build is
+the GTDB selected79 panel. The other build used genomes from the Human Reference Oral Microbiome
+(HROM) catalog [12], not HOMD; legacy safe identifiers in archived outputs retain the
+`HOMD__HROM_...` prefix, but their genome paths and metadata identify HROM. GTDB r226 provided
+3,072 matched genomes across 198 species; HROM provided 255 matched species clusters across 153
+species databases. Each GTDB/HROM species group was clustered at 0.95 Jaccard with BcgI tags, and the 32
 native saliva libraries were reprofiled with the same species and strain gates as above.
 Host discrimination used the same PERMANOVA and leave-one-timepoint-out nearest-neighbour
 metrics as the primary saliva analysis.
@@ -406,7 +409,7 @@ for each panel. Each sample was k-merized once and searched against every releva
 used StrainGST score ≥ 0.02. Accuracy was mapped through StrainGE's 0.90-reference clusters. Wall time
 summed sample k-merization and all species searches; peak RSS was the maximum across those stages.
 
-inStrain 1.11.0 [13] aligned reads to full species genome pools with Bowtie2 and scored genomeCoverage
+inStrain 1.11.0 [14] aligned reads to full species genome pools with Bowtie2 and scored genomeCoverage
 detections at coverage ≥ 0.1 and breadth ≥ 0.05 after mapping references to truth 0.95 clusters. Profiling
 runtime used the same matched simulation set.
 
@@ -441,7 +444,7 @@ StrainGST uses its own 0.90-reference space. Metrics were therefore not pooled a
 
 ### Rhesus macaque GI spatial cohort
 
-The final real-cohort application reanalyzed the published rhesus macaque GI spatial cohort [12]. Briefly,
+The final real-cohort application reanalyzed the published rhesus macaque GI spatial cohort [13]. Briefly,
 Hou et al. sampled four *Macaca mulatta* (two 20-year-old and two 8-year-old animals) across five GI
 regions and paired luminal/mucosal compartments under institutional animal ethics approval. Luminal-content
 shotgun libraries used MagPure Soil DNA extraction, Vazyme ND617-02 library preparation and MGISEQ-T7
@@ -491,7 +494,7 @@ pathway genes to individual strain clusters.
 Pairwise strain sharing was computed only among samples with at least one species-level call and used the
 same gate-filtered 0.95 cluster calls as the preceding analyses. For each sample pair, species detected in
 both samples formed the denominator, following the strain-sharing-rate framework used in epidemiological
-microbiome studies [25,26]. A species contributed to the primary dominant-cluster rate when its
+microbiome studies [26,27]. A species contributed to the primary dominant-cluster rate when its
 highest-within-species-abundance cluster label was identical in both samples. A species contributed to the
 secondary any-cluster rate when at least one cluster label was shared; this secondary metric is more
 sensitive to multi-strain coexistence but less conservative. Exact merged labels (for example,
@@ -520,7 +523,7 @@ epidemiological cohorts. Reads were supplied directly to Strain2bScan as paired 
 273 for all three body sites. PRJNA1517970 analyses used three vaginal, three meconium and one negative
 extraction-control library.
 
-For cohort-specific compatibility testing, six PRJNA1191225 isolate read sets were assembled with SPAdes 4.3.0 [27]
+For cohort-specific compatibility testing, six PRJNA1191225 isolate read sets were assembled with SPAdes 4.3.0 [28]
 (`--isolate`, 8 threads). Three *E. coli* assemblies were clustered at 0.95 similarity into three
 resolvable units; one assembly each from *B. longum*, *B. breve* and *B. bifidum* was built as a
 single-genome species database. Panels used `--enzyme recommended`. All six isolate read sets were then

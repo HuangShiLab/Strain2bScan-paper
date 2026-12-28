@@ -27,43 +27,46 @@
    doi:10.1111/1755-0998.70197.
 11. Ghadermazi P, Emerson JB, Olm MR. **ZipStrain enables rapid and precise strain-resolved metagenomics.**
    *Genome Biology* 2026. doi:10.1186/s13059-026-04391-6.
-12. Hou S, Jiang Y, Zhang D, Xu Z, Li Y, Liu X, Zhang H, Zhang J, Zhai Q, Zhang C, Wang X, Huang S.
+12. Cha JH, Kim N, Ma J, Lee S, Koh G, Yang S, *et al.* **A high-quality genomic catalog of the human
+    oral microbiome broadens its phylogeny and clinical insights.** *Cell Host & Microbe*
+    2025; 33(11):1977–1994.e8. doi:10.1016/j.chom.2025.10.001.
+13. Hou S, Jiang Y, Zhang D, Xu Z, Li Y, Liu X, Zhang H, Zhang J, Zhai Q, Zhang C, Wang X, Huang S.
     **A high-resolution spatial model of the primate gut microbiome defines niche-specific functions and
     host-adapted microbial metabolism.** *Gut Microbes* 2026; 18(1):2748153.
     doi:10.1080/19490976.2026.2748153.
-13. Olm MR, Crits-Christoph A, Bouma-Gregson K, Firek BA, Morowitz MJ, Banfield JF. **inStrain profiles
+14. Olm MR, Crits-Christoph A, Bouma-Gregson K, Firek BA, Morowitz MJ, Banfield JF. **inStrain profiles
     population microdiversity from metagenomic data and sensitively detects shared microbial strains.**
     *Nature Biotechnology* 2021; 39(6):727–736. doi:10.1038/s41587-020-00797-0.
-14. Ondov BD, Treangen TJ, Melsted P, *et al.* **Mash: fast genome and metagenome distance estimation using
+15. Ondov BD, Treangen TJ, Melsted P, *et al.* **Mash: fast genome and metagenome distance estimation using
    MinHash.** *Genome Biology* 2016; 17:132. doi:10.1186/s13059-016-0997-x.
-15. Minkin I, Medvedev P. **Scalable multiple whole-genome alignment and locally collinear block
+16. Minkin I, Medvedev P. **Scalable multiple whole-genome alignment and locally collinear block
     construction with SibeliaZ.** *Nature Communications* 2020; 11:6327.
     doi:10.1038/s41467-020-19777-8.
-16. Ondov BD, Starrett GJ, Sappington A, *et al.* **Mash Screen: high-throughput sequence containment
+17. Ondov BD, Starrett GJ, Sappington A, *et al.* **Mash Screen: high-throughput sequence containment
    estimation for genome discovery.** *Genome Biology* 2019; 20:232.
    doi:10.1186/s13059-019-1841-x.
-17. Brown CT, Irber L. **sourmash: a library for MinHash sketching of DNA.** *Journal of Open Source
+18. Brown CT, Irber L. **sourmash: a library for MinHash sketching of DNA.** *Journal of Open Source
    Software* 2016; 1(5):27. doi:10.21105/joss.00027.
-18. Parks DH, Imelfort M, Skennerton CT, Hugenholtz P, Tyson GW. **CheckM: assessing the quality of
+19. Parks DH, Imelfort M, Skennerton CT, Hugenholtz P, Tyson GW. **CheckM: assessing the quality of
     microbial genomes recovered from isolates, single cells, and metagenomes.** *Genome Research*
     2015; 25(7):1043–1055. doi:10.1101/gr.186072.114.
-19. Huang W, Li L, Myers JR, Marth GT. **ART: a next-generation sequencing read simulator.**
+20. Huang W, Li L, Myers JR, Marth GT. **ART: a next-generation sequencing read simulator.**
     *Bioinformatics* 2012; 28(4):593–594. doi:10.1093/bioinformatics/btr708.
-20. Seemann T. **Barrnap: basic rapid ribosomal RNA predictor.** Software, https://github.com/tseemann/barrnap.
-21. Eddy SR. **Accelerated profile HMM searches.** *PLoS Computational Biology* 2011; 7(10):e1002195.
+21. Seemann T. **Barrnap: basic rapid ribosomal RNA predictor.** Software, https://github.com/tseemann/barrnap.
+22. Eddy SR. **Accelerated profile HMM searches.** *PLoS Computational Biology* 2011; 7(10):e1002195.
     doi:10.1371/journal.pcbi.1002195.
-22. Langmead B, Salzberg SL. **Fast gapped-read alignment with Bowtie 2.** *Nature Methods* 2012;
+23. Langmead B, Salzberg SL. **Fast gapped-read alignment with Bowtie 2.** *Nature Methods* 2012;
     9(4):357–359. doi:10.1038/nmeth.1923.
-23. Shaw J, Yu YW. **Fast and robust metagenomic sequence comparison through sparse chaining with skani.**
+24. Shaw J, Yu YW. **Fast and robust metagenomic sequence comparison through sparse chaining with skani.**
     *Nature Methods* 2023; 20(11):1661–1665. doi:10.1038/s41592-023-02018-3.
-24. Anderson MJ. **A new method for non-parametric multivariate analysis of variance.** *Austral Ecology*
+25. Anderson MJ. **A new method for non-parametric multivariate analysis of variance.** *Austral Ecology*
     2001; 26(1):32–46. doi:10.1046/j.1442-9993.2001.01070.x.
-25. Beghini F, Pullman J, Alexander M, *et al.* **Gut microbiome strain-sharing within isolated village
+26. Beghini F, Pullman J, Alexander M, *et al.* **Gut microbiome strain-sharing within isolated village
     social networks.** *Nature* 2025; 637(8044):167–175.
     doi:10.1038/s41586-024-08222-1.
-26. Heidrich V, Fackelmann G, Ricci L, *et al.* **Strain transmission links human microbiomes along the
+27. Heidrich V, Fackelmann G, Ricci L, *et al.* **Strain transmission links human microbiomes along the
     oral-gut axis and across cohabiting individuals.** *Cell Press Blue* 2026; 1(3):100034.
     doi:10.1016/j.cpblue.2026.100034.
-27. Bankevich A, Nurk S, Antipov D, *et al.* **SPAdes: a new genome assembly algorithm and its
+28. Bankevich A, Nurk S, Antipov D, *et al.* **SPAdes: a new genome assembly algorithm and its
     applications to single-cell sequencing.** *Journal of Computational Biology* 2012; 19(5):455–477.
     doi:10.1089/cmb.2012.0021.
