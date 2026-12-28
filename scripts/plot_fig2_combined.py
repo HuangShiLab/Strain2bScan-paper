@@ -89,9 +89,13 @@ for k,path in enumerate(order):
     wgs=rankpct([float(row[2]) for row in pairs])
     b2=rankpct([float(row[3]) for row in pairs])
     s16=rankpct([float(row[4]) for row in pairs])
-    ax.scatter(wgs,b2,s=18,color="#1F77B4",alpha=.36,edgecolors="none",label="2bRAD")
-    ax.scatter(wgs,s16,s=18,color="#D62728",alpha=.36,edgecolors="none",label="16S rRNA")
-    ax.plot([0,1],[0,1],color=".45",ls="--",linewidth=1.1)
+    # 16S distances are highly tied. Draw each tied rank as a horizontal band so
+    # the compression inherent in a 15-panel composite cannot hide the bands.
+    for band in np.unique(s16):
+        ax.hlines(band,-.04,1.04,color="#D62728",alpha=.11,linewidth=3.0,zorder=1)
+    ax.scatter(wgs,b2,s=14,color="#1F77B4",alpha=.38,edgecolors="none",label="2bRAD",zorder=3)
+    ax.scatter(wgs,s16,s=11,color="#D62728",alpha=.34,edgecolors="none",label="16S rRNA",zorder=3)
+    ax.plot([0,1],[0,1],color=".45",ls="--",linewidth=1.1,zorder=4)
     genus,species_epithet=species.split("_",1)
     title_species=f"$\\it{{{genus[0]}.\\ {species_epithet.replace('_',' ')}}}$"
     ax.set_title(f"{title_species}\nρ {values['rho2']:.2f} / {values['rho16']:.2f}  (n={len(pairs)})",

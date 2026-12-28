@@ -211,11 +211,15 @@ analysis. No case/control labels were available in public metadata. Values are f
 | S_8123213 | 370,379 | 16 | 149 | 2.0 | *Actinomyces odontolyticus*; *Neisseria subflava*; *Haemophilus parainfluenzae* |
 | S_8221232 | 488,180 | 17 | 158 | 1.8 | *Actinomyces odontolyticus*; *Neisseria subflava*; *Rothia mucilaginosa* |
 
-**Table S5. Saliva host discrimination with expanded GTDB and HOMD reference panels.** The same
+**Table S5. Saliva host discrimination with expanded GTDB and HOMD reference panels.** This controlled reference-scope sensitivity analysis is separate from the primary Figure 4 run. The same
 32 native BcgI saliva libraries were profiled against the current 19-species oral panel, GTDB
 species databases matched to a saliva prevalence-selected 79-species list, and HOMD/HROM species-cluster
-databases. PERMANOVA R² uses Bray–Curtis distances and subject as the grouping factor;
-LOO is leave-one-timepoint-out 1-nearest-neighbour host classification.
+databases. "Current oral panel" therefore denotes the original 19-species oral panel (18 species
+detected; 125 strain features), not GTDB or HOMD. The primary Figure 4 panel is the separate
+species-first GTDB r226 Method1 cap20 panel defined in Supplementary Table S2 (374 candidate saliva
+species, 310 matched GTDB targets, 4,138 genomes capped at 20 per species). PERMANOVA R² uses
+Bray–Curtis distances and subject as the grouping factor; LOO is leave-one-timepoint-out
+1-nearest-neighbour host classification.
 
 | Panel | Level | Features | PERMANOVA R² | p value | LOO accuracy |
 |---|---|--:|--:|--:|--:|

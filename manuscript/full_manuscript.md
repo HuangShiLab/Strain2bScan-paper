@@ -895,7 +895,7 @@ public metagenomic datasets used here.
 
 **Figure 1. Strain2bScan overview and depth–breadth quality control.** **(A)** Reference construction: type-IIB (2bRAD) digestion into single-copy 25–33 bp tags, within-species clustering at 0.95 Jaccard, marker classification (core, cluster-specific or strain-specific) and the resulting cluster × marker database, built once per species panel. **(B)** Digest-once profiling: a native BcgI 2bRAD-M library or an in-silico-digested shotgun library is reduced once, then species gating, cross-species marker restriction, cluster detection on unique markers, depth–breadth consistency filtering and abundance estimation are applied; the marginal cost of another species is one panel search. **(C)** Depth–breadth consistency: the observed-breadth curve separates a genuine low-depth strain (0.44×, breadth 0.39) from a partial-marker shadow (7.7×, breadth 0.35).
 
-**Figure 2. 2bRAD tags track genome-wide strain distance; 16S rRNA genes do not.** **(A)** Per-species Spearman correlation (95% CI) between whole-genome strain distance and 2bRAD-tag or 16S rRNA gene distance across 15 complete/near-complete genome panels; 2bRAD median 0.94 versus 16S median 0.36. **(B)** Rank–rank scatter panels for all 15 panels, ordered from lowest to highest 16S concordance; 2bRAD follows the diagonal whereas 16S forms off-diagonal bands.
+**Figure 2. 2bRAD tags track genome-wide strain distance; 16S rRNA genes do not.** **(A)** Per-species Spearman correlation (95% CI) between whole-genome strain distance and 2bRAD-tag or 16S rRNA gene distance across 15 complete/near-complete genome panels; 2bRAD median 0.94 versus 16S median 0.36. **(B)** Rank–rank scatter panels for all 15 panels, ordered from lowest to highest 16S concordance; 2bRAD follows the diagonal whereas 16S forms off-diagonal horizontal bands. Horizontal red shading marks the rank of each tied 16S-distance value and is a visual guide, not a fitted line.
 
 **Figure 3. Native BcgI 2bRAD-M across four ATCC DNA mocks.** **(A)** MSA-1002 host-DNA ladder (0, 90, 95, 99 and 99.9% human DNA). F1 (blue) was 1.00, 0.98, 1.00 and 1.00 at 0–99% host DNA and 0.10 at 99.9%; Bray–Curtis similarity (orange) was 0.65–0.76 at 0–99% and 0.07 at 99.9%. The shaded band marks the detection floor, so 99% host DNA is the upper bound of reliable native calling. **(B)** MSA-1002 DNA-input titration (0.001, 0.01, 0.1 and 1 ng): F1 0.31, 0.62, 0.95 and 1.00, with the 0.001-ng point below detection. **(C)** Clean mocks MSA-1003/1005/1007, three replicates each. F1 was 0.76–0.82 for MSA-1003, 1.00 for all three MSA-1005 replicates and 0.67–1.00 for MSA-1007; Bray–Curtis similarity ranged 0.75–0.91, and the dashed line marks the 0.90 reference. **(D)** MSA-1002 species composition at 0% versus 99% host DNA against truth. Species-level colour keys correspond to the ATCC strain identifiers listed in Supplementary Table S1.
 
@@ -1142,11 +1142,15 @@ analysis. No case/control labels were available in public metadata. Values are f
 | S_8123213 | 370,379 | 16 | 149 | 2.0 | *Actinomyces odontolyticus*; *Neisseria subflava*; *Haemophilus parainfluenzae* |
 | S_8221232 | 488,180 | 17 | 158 | 1.8 | *Actinomyces odontolyticus*; *Neisseria subflava*; *Rothia mucilaginosa* |
 
-**Table S5. Saliva host discrimination with expanded GTDB and HOMD reference panels.** The same
+**Table S5. Saliva host discrimination with expanded GTDB and HOMD reference panels.** This controlled reference-scope sensitivity analysis is separate from the primary Figure 4 run. The same
 32 native BcgI saliva libraries were profiled against the current 19-species oral panel, GTDB
 species databases matched to a saliva prevalence-selected 79-species list, and HOMD/HROM species-cluster
-databases. PERMANOVA R² uses Bray–Curtis distances and subject as the grouping factor;
-LOO is leave-one-timepoint-out 1-nearest-neighbour host classification.
+databases. "Current oral panel" therefore denotes the original 19-species oral panel (18 species
+detected; 125 strain features), not GTDB or HOMD. The primary Figure 4 panel is the separate
+species-first GTDB r226 Method1 cap20 panel defined in Supplementary Table S2 (374 candidate saliva
+species, 310 matched GTDB targets, 4,138 genomes capped at 20 per species). PERMANOVA R² uses
+Bray–Curtis distances and subject as the grouping factor; LOO is leave-one-timepoint-out
+1-nearest-neighbour host classification.
 
 | Panel | Level | Features | PERMANOVA R² | p value | LOO accuracy |
 |---|---|--:|--:|--:|--:|
