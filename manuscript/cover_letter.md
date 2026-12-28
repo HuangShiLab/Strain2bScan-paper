@@ -29,7 +29,7 @@ multi-species cost we report, and it is a structural difference rather than a tu
 
 **Evidence base.** The claims rest on 15 genome panels comparing 2bRAD-tag and 16S rRNA gene distances
 against whole-genome distance; four ATCC DNA mocks including a host-DNA ladder to 99.9% and an input
-titration to 0.001 ng; 2,025 single-species simulations plus 225 matched four-tool simulations; and three
+titration to 0.001 ng; 2,050 single-species simulations plus 225 matched four-tool simulations; and three
 real cohorts — 32 saliva libraries from eight subjects, 32 paired whole-metagenome shotgun libraries, and a
 published 128-library rhesus macaque gastrointestinal cohort spanning five regions and two compartments.
 

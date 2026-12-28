@@ -6,9 +6,9 @@ B  MSA-1002 host ladder, Bray-Curtis similarity
 C  clean mocks MSA-1003/1005/1007, F1 by tool
 D  true versus false-positive abundance at 99% host (truth, Strain2bScan, StrainScan)
 
-Note: the archived inStrain rows for MSA-1005/1007 use the non-dereplicated
-`derep164` reference, so inStrain is shown only where the 98%-ANI dereplicated
-reference is available (MSA-1002/1003). This is recorded in the caption.
+inStrain uses the 98%-ANI dereplicated reference generated for each mock:
+MSA-1002/1003 use `derep98`; MSA-1005/1007 use `derep164` (164 inputs dereplicated
+to 47 references).
 """
 
 from __future__ import annotations
@@ -21,6 +21,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
+from matplotlib.ticker import FixedFormatter, FixedLocator, NullFormatter
 
 import figstyle as fs
 
@@ -40,6 +41,10 @@ def load():
 
 def score(r):
     return float(r["f1_at_1e_4"]), 1 - float(r["bray_curtis"])
+
+
+def instrain_variant(mock):
+    return "derep164" if mock in ("MSA1005", "MSA1007") else "derep98"
 
 
 def main():
@@ -68,13 +73,6 @@ def main():
                 ys.append(score(d[key])[0])
         ax.plot(xs, ys, marker=marker, color=color, ls=ls, ms=3.2, lw=1.1,
                 label=name, zorder=3)
-    for i, (code, label) in enumerate(host_levels):
-        for name, variant, color, marker, ls in tools:
-            key = (f"WMS_MSA1002_{code}_100ng_1", name, variant)
-            if key in d and name == "Strain2bScan":
-                ax.annotate(f"{score(d[key])[0]:.2f}", (i, score(d[key])[0]),
-                            textcoords="offset points", xytext=(0, 6), ha="center",
-                            fontsize=6, color=color)
     ax.set_xticks(range(len(host_levels)))
     ax.set_xticklabels([h[1] for h in host_levels])
     ax.set_xlabel("Human DNA (%)")
@@ -115,19 +113,13 @@ def main():
     for k, (name, variant, color, marker, ls) in enumerate(tools):
         vals = []
         for mock in mocks:
-            rows = [d[(s, name, variant)] for s in
+            lookup_variant = instrain_variant(mock) if name == "inStrain" else variant
+            rows = [d[(s, name, lookup_variant)] for s in
                     [f"WMS_{mock}_0_100ng_{r}" for r in (1, 2, 3)]
-                    if (s, name, variant) in d]
+                    if (s, name, lookup_variant) in d]
             vals.append(np.mean([score(r)[0] for r in rows]) if rows else np.nan)
         ax.bar(x + (k - 1) * width, vals, width, color=color, edgecolor="white",
                linewidth=0.4, label=name, zorder=2)
-        for xi, v in zip(x + (k - 1) * width, vals):
-            if np.isfinite(v):
-                ax.annotate(f"{v:.2f}", (xi, v), textcoords="offset points", xytext=(0, 2),
-                            ha="center", fontsize=6, color=ink)
-            else:
-                ax.annotate("not\nrun", (xi, 0.05), ha="center", va="bottom",
-                            fontsize=6, color=fs.PALETTE["neutral"], linespacing=0.95)
     ax.set_xticks(x)
     ax.set_xticklabels([m.replace("MSA", "MSA-") for m in mocks])
     ax.set_ylabel("F1")
@@ -152,12 +144,15 @@ def main():
         total = sum(agg.values()) or 1.0
         return {k: v / total for k, v in agg.items()}
 
-    truth = species_profile("WMS_MSA1002_99_100ng_1|truth|-")
-    s2b = species_profile("WMS_MSA1002_99_100ng_1|Strain2bScan|164")
-    ss = species_profile("WMS_MSA1002_99_100ng_1|StrainScan|-")
-    species = sorted(set(truth) | set(s2b) | set(ss))
+    key0 = "WMS_MSA1002_99_100ng_1"
+    truth = species_profile(f"{key0}|truth|-")
+    s2b = species_profile(f"{key0}|Strain2bScan|164")
+    ss = species_profile(f"{key0}|StrainScan|-")
+    ins = species_profile(f"{key0}|inStrain|derep98")
+    species = sorted(set(truth) | set(s2b) | set(ss) | set(ins))
     for prof, color, marker, label in ((s2b, blue, "o", "Strain2bScan"),
-                                        (ss, grey, "s", "StrainScan")):
+                                        (ss, grey, "s", "StrainScan"),
+                                        (ins, purple, "v", "inStrain")):
         xs = [truth.get(sp, 1e-6) for sp in species]
         ys = [prof.get(sp, 1e-6) for sp in species]
         ax.scatter(xs, ys, s=13, marker=marker, facecolor=color, edgecolor="white",
@@ -170,11 +165,21 @@ def main():
     ax.set_ylim(*lim)
     ax.set_xlabel("Truth species relative abundance")
     ax.set_ylabel("Observed relative abundance")
+    ticks = [1e-4, 1e-3, 1e-2, 1e-1]
+    labels = ["0.0001", "0.001", "0.01", "0.1"]
+    ax.xaxis.set_major_locator(FixedLocator(ticks))
+    ax.xaxis.set_major_formatter(FixedFormatter(labels))
+    ax.yaxis.set_major_locator(FixedLocator(ticks))
+    ax.yaxis.set_major_formatter(FixedFormatter(labels))
+    ax.xaxis.set_minor_formatter(NullFormatter())
+    ax.yaxis.set_minor_formatter(NullFormatter())
     ax.set_title("MSA-1002, 99% host: abundance recovery", loc="left",
                  fontsize=7, color=ink, pad=3)
     fs.light_grid(ax, "both")
     fs.panel_label(ax, "D")
-    ax.legend(loc="upper left", fontsize=6, handletextpad=0.3, labelspacing=0.2)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=3,
+              fontsize=6, handletextpad=0.5, columnspacing=0.9,
+              labelspacing=0.2, borderaxespad=0, frameon=False)
 
     paths = fs.save(fig, OUT, width_mm=176)
     print("wrote", *[p.name for p in paths])

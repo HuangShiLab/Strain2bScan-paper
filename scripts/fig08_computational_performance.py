@@ -20,6 +20,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
+from matplotlib.ticker import FixedFormatter, FixedLocator, NullFormatter
 
 import figstyle as fs
 
@@ -72,10 +73,17 @@ def main():
                 if r["scope"] == "simulation_15_species"}
 
     multi = rows("results/sim_headtohead_multi.tsv")
+    sg_multi_records = [r for r in rows("results/strainge_rerun/simulation_run_efficiency.tsv")
+                        if r["kind"] == "multi" and r["status"] == "completed"]
+    sg_multi = []
+    for level in ("low", "med", "high"):
+        vals = [float(r["total_wall_s"]) for r in sg_multi_records
+                if r["sample"].startswith(f"depth_{level}_")]
+        sg_multi.append(statistics.median(vals))
 
     fig = plt.figure(figsize=(fs.mm(176), fs.mm(150)))
     gs = fig.add_gridspec(2, 2, left=0.085, right=0.985, top=0.95, bottom=0.105,
-                          wspace=0.30, hspace=0.40)
+                          wspace=0.30, hspace=0.72)
 
     # ---------------- A wall time ----------------
     ax = fig.add_subplot(gs[0, 0])
@@ -94,13 +102,17 @@ def main():
     ax.set_yscale("log")
     ax.set_xticks(DEPTHS)
     ax.set_xticklabels([str(d) for d in DEPTHS])
+    ax.xaxis.set_minor_formatter(NullFormatter())
+    ax.yaxis.set_major_locator(FixedLocator([1, 10, 100]))
+    ax.yaxis.set_major_formatter(FixedFormatter(["1", "10", "100"]))
+    ax.yaxis.set_minor_formatter(NullFormatter())
     ax.set_xlabel("Per-strain depth ($\\times$)")
     ax.set_ylabel("Median wall time (s)")
     ax.set_title("Per-sample profiling time", loc="left", fontsize=7, color=ink, pad=3)
     fs.light_grid(ax, "both")
     fs.panel_label(ax, "A")
-    ax.legend(fontsize=6, loc="lower right", handlelength=1.4, labelspacing=0.08,
-              borderpad=0.25, borderaxespad=0.15)
+    ax.legend(fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.36), ncol=2,
+              handlelength=1.2, labelspacing=0.1, borderaxespad=0, frameon=False)
 
     # ---------------- B peak memory ----------------
     ax = fig.add_subplot(gs[0, 1])
@@ -119,13 +131,17 @@ def main():
     ax.set_yscale("log")
     ax.set_xticks(DEPTHS)
     ax.set_xticklabels([str(d) for d in DEPTHS])
+    ax.xaxis.set_minor_formatter(NullFormatter())
+    ax.yaxis.set_major_locator(FixedLocator([0.1, 1, 10]))
+    ax.yaxis.set_major_formatter(FixedFormatter(["0.1", "1", "10"]))
+    ax.yaxis.set_minor_formatter(NullFormatter())
     ax.set_xlabel("Per-strain depth ($\\times$)")
     ax.set_ylabel("Median peak RSS (GiB)")
     ax.set_title("Peak memory", loc="left", fontsize=7, color=ink, pad=3)
     fs.light_grid(ax, "both")
     fs.panel_label(ax, "B")
-    ax.legend(fontsize=6, loc="lower right", handlelength=1.4, labelspacing=0.08,
-              borderpad=0.25, borderaxespad=0.15)
+    ax.legend(fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.36), ncol=2,
+              handlelength=1.2, labelspacing=0.1, borderaxespad=0, frameon=False)
 
     # ---------------- C database build dumbbell ----------------
     ax = fig.add_subplot(gs[1, 0])
@@ -149,6 +165,9 @@ def main():
                        fontsize=6, style="italic")
     ax.set_xscale("log")
     ax.set_xlim(0.5, 40000)
+    ax.xaxis.set_major_locator(FixedLocator([1, 10, 100, 1000, 10000]))
+    ax.xaxis.set_major_formatter(FixedFormatter(["1", "10", "100", "1000", "10000"]))
+    ax.xaxis.set_minor_formatter(NullFormatter())
     ax.set_xlabel("Database-build wall time (s)")
     ax.set_title("Database build, 15 species panels", loc="left", fontsize=7, color=ink, pad=3)
     fs.light_grid(ax, "x")
@@ -158,35 +177,43 @@ def main():
         Line2D([], [], marker="s", color=grey, ls="", ms=3.5, label="StrainScan"),
         Line2D([], [], marker="^", color=green, ls="", ms=3.5, label="StrainGST"),
     ]
-    ax.legend(handles=handles, fontsize=6, loc="lower right", handletextpad=0.2,
-              labelspacing=0.2, borderaxespad=0.1)
+    ax.legend(handles=handles, fontsize=6, loc="upper center",
+              bbox_to_anchor=(0.5, -0.36), ncol=3, handletextpad=0.5,
+              columnspacing=0.9, labelspacing=0.2, borderaxespad=0,
+              frameon=False)
 
     ax = fig.add_subplot(gs[1, 1])
     labels = ["low", "medium", "high"]
     y = np.arange(len(multi))[::-1]
     s2b = [float(r["s2b_wall_s"]) for r in multi]
     ss = [float(r["ss_total_wall_s"]) for r in multi]
-    for yi, a, b in zip(y, s2b, ss):
-        ax.plot([a, b], [yi, yi], color=fs.PALETTE["neutral_light"], lw=0.9, zorder=1)
+    for yi, a, b, c in zip(y, s2b, ss, sg_multi):
+        ax.plot([min(a, b, c), max(a, b, c)], [yi, yi],
+                color=fs.PALETTE["neutral_light"], lw=0.9, zorder=1)
         ax.scatter(a, yi, s=22, marker="o", color=blue, zorder=3,
                    edgecolor="white", linewidth=0.3)
         ax.scatter(b, yi, s=22, marker="s", color=grey, zorder=3,
                    edgecolor="white", linewidth=0.3)
-        ax.annotate(f"{b / a:.0f}$\\times$", (b, yi), textcoords="offset points",
-                    xytext=(5, 0), va="center", ha="left", fontsize=6, color=ink,
-                    bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none"))
+        ax.scatter(c, yi, s=22, marker="^", color=green, zorder=3,
+                   edgecolor="white", linewidth=0.3)
     ax.set_xscale("log")
     ax.set_yticks(y)
     ax.set_yticklabels(labels)
     ax.set_xlabel("Wall time per community (s)")
-    ax.set_xlim(0.5, 1200)
+    ax.set_xlim(0.5, 2500)
     ax.set_title("Multi-species community profiling", loc="left", fontsize=7, color=ink, pad=3)
     fs.light_grid(ax, "x")
     fs.panel_label(ax, "D")
     handles = [Line2D([], [], marker="o", color=blue, ls="", ms=3.5, label="Strain2bScan"),
-               Line2D([], [], marker="s", color=grey, ls="", ms=3.5, label="StrainScan")]
-    ax.legend(handles=handles, fontsize=6, loc="lower left", handletextpad=0.2,
-              labelspacing=0.2, borderaxespad=0.35)
+               Line2D([], [], marker="s", color=grey, ls="", ms=3.5, label="StrainScan"),
+               Line2D([], [], marker="^", color=green, ls="", ms=3.5, label="StrainGST")]
+    ax.xaxis.set_major_locator(FixedLocator([1, 10, 100, 1000]))
+    ax.xaxis.set_major_formatter(FixedFormatter(["1", "10", "100", "1000"]))
+    ax.xaxis.set_minor_formatter(NullFormatter())
+    ax.legend(handles=handles, fontsize=6, loc="upper center",
+              bbox_to_anchor=(0.5, -0.36), ncol=3, handletextpad=0.5,
+              columnspacing=0.9, labelspacing=0.2, borderaxespad=0,
+              frameon=False)
 
     paths = fs.save(fig, OUT, width_mm=176)
     print("wrote", *[p.name for p in paths])

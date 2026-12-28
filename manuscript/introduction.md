@@ -47,7 +47,7 @@ marker space as a digest-once substrate for native and shotgun inputs.
 Our contributions are fourfold. (i) We quantify the strain information content of 2bRAD tags relative to
 16S across 15 genome panels (Results, Part I; Fig 2). (ii) We implement strain-cluster resolution,
 species gating and depth–breadth quality control in a digest-once Rust framework, and benchmark detection,
-abundance and comparator accuracy in DNA mocks, 2,025 single-species simulations, 225 matched comparator
+abundance and comparator accuracy in DNA mocks, 2,050 single-species simulations, 225 matched comparator
 simulations and public shotgun cohorts (Results, Parts I–II; Figs 3–10; Methods). (iii) We measure
 computational scaling and show that cohort-level shotgun cost is approximately flat in species count
 (Results, computational performance; Fig 8). (iv) We apply the framework to real oral and rhesus GI

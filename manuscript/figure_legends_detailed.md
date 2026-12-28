@@ -202,11 +202,11 @@ independent accuracy validation.
 
 
 
-## Figure 5; Accuracy across the complete 2,025-sample single-species simulation pool
+## Figure 5; Accuracy across the complete 2,050-sample GTDB r226 single-species simulation pool
 
 **1. Data source.**
 - *Data type:* in-silico shotgun simulation followed by Strain2bScan 2bRAD digestion.
-- *Production/collection:* all 2,025 single-species samples from the 15-species pool. Reads were ART PE250; each sample contained 2/3/5 co-present strains at 0.5/1/3/5/10× per-strain depth. Ten species had diff/same designs (150 samples each), three lacked one five-strain same-cluster cell (125 each), *M. tuberculosis* used same-cluster samples (75), and *P. copri* used diff-cluster samples (75).
+- *Production/collection:* all 2,050 single-species samples from the GTDB r226 pool. Reads were ART PE250; each sample contained 2/3/5 co-present strains at 0.5/1/3/5/10× per-strain depth. Ten species had diff/same designs (150 samples each), three lacked one five-strain same-cluster cell (125 each), *M. tuberculosis* used same-cluster samples (75), and *P. copri* used diff-cluster samples (75).
 - *Source:* `figure_raw_data/sim_headtohead/strain2bscan_single_native_persample.tsv`; aggregates in `sim2025_summary/`.
 
 **2. Key issue & conclusion.** Does the Strain2bScan marker framework remain accurate across the full simulation design? Median precision, recall and F1 were 1.000; mean precision/recall/F1 were 0.954/0.852/0.887, and mean F1 increased from 0.744 at 0.5× to 0.963 at 10×.
