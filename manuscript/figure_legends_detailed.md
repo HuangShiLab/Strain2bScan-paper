@@ -56,9 +56,9 @@ strain-level signal? Conclusion: **yes**. 2bRAD between-strain distances track w
 every species (median Spearman **0.94**), whereas 16S does not (median **0.36**), several 16S intervals
 overlapping zero. 16S resolves species, 2bRAD tags resolve strains.
 **3. Results by subfigure.**
-- **(A)** Per-species Spearman correlation of 2bRAD (blue) and 16S (red) between-strain distance with
-  whole-genome distance (bottom-3000 21-mer MinHash), sorted by 2bRAD advantage; 95 % CI error bars (500
-  genome subsamples); genome count per species at right. Every 2bRAD CI is high and non-overlapping with
+- **(A)** Paired per-species Spearman ρ estimates (dots) for 2bRAD (blue) and 16S (red) between-strain distance
+  versus whole-genome distance (bottom-3000 21-mer MinHash), sorted by 2bRAD advantage; grey lines connect the
+  paired estimates within each species. Horizontal 95 % CI error bars are from 500 genome subsamples. Every 2bRAD CI is high and non-overlapping with
   its 16S CI; 16S CIs for *M. tuberculosis* (−0.04), *L. plantarum* (0.02) and *P. dorei* (−0.13) span
   zero (no strain signal).
 - Rank–rank evidence for all 15 species is shown in **Figure 2B**: 2bRAD hugs the diagonal in every species, whereas 16S
