@@ -1,0 +1,13 @@
+sample	gradient	wall_s	maxrss_mb	returncode
+depth_low_sample01	low	6.7	2504.578125	0
+depth_low_sample03	low	6.67	2503.28125	0
+depth_low_sample02	low	6.75	2503.953125	0
+depth_low_sample04	low	6.79	2502.265625	0
+depth_med_sample01	med	8.13	2502.09375	0
+depth_med_sample02	med	8.5	2504.796875	0
+depth_med_sample04	med	8.48	2502.359375	0
+depth_med_sample03	med	8.9	2504.140625	0
+depth_high_sample03	high	10.15	2502.34375	0
+depth_high_sample02	high	10.75	2502.671875	0
+depth_high_sample04	high	10.81	2504.171875	0
+depth_high_sample01	high	11.58	2504.375	0

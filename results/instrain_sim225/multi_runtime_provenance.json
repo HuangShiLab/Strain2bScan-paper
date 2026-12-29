@@ -1,0 +1,12 @@
+{
+  "tool": "inStrain",
+  "version": "1.11.0",
+  "runtime": "quick_profile",
+  "threads_per_run": 2,
+  "concurrent_runs": 4,
+  "alignment": "bowtie2-align-s 2.5.5 against a combined 15-species simulation pool (1,244 contigs)",
+  "alignment_included": false,
+  "n_runs": 12,
+  "input": "12 multi-species simulation libraries (low/medium/high richness; four replicates each)",
+  "rss_source": "macOS /usr/bin/time -l maximum resident set size, converted from bytes to MiB"
+}

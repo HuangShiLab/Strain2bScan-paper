@@ -22,9 +22,9 @@ def matched():
  return rows
 
 def parse_time(stderr):
- m=re.search(r"real\s+([0-9.]+)",stderr)
- rss_values=[int(x) for x in re.findall(r"^\s*(\d+)\s+",stderr,re.M)]
- return float(m.group(1)) if m else None,(max(rss_values)/1024 if rss_values else None)
+ wall=re.search(r"real\s+([0-9.]+)",stderr)
+ rss=re.search(r"^\s*([0-9]+)\s+maximum resident set size",stderr,re.M)
+ return float(wall.group(1)) if wall else None,(int(rss.group(1))/1048576 if rss else None)
 
 def run_one(row):
  sample=row["sample"]; species=row["sample"].split("__",1)[0]

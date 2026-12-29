@@ -61,6 +61,11 @@ def main():
     isn = [{"depth": float(r["depth"]), "wall": float(r["wall_s"]),
             "rss": float(r["maxrss_mb"]) / 1024}
            for r in rows("results/instrain_sim225/profiling_runtime.tsv")]
+    isn_multi = []
+    for level in ("low", "med", "high"):
+        vals = [float(r["wall_s"]) for r in rows("results/instrain_sim225/multi_profiling_runtime.tsv")
+                if r["gradient"] == level]
+        isn_multi.append(statistics.median(vals))
 
     sg_time = median_by_depth(sg, "wall")
     sg_mem = median_by_depth(sg, "rss")
@@ -187,14 +192,17 @@ def main():
     y = np.arange(len(multi))[::-1]
     s2b = [float(r["s2b_wall_s"]) for r in multi]
     ss = [float(r["ss_total_wall_s"]) for r in multi]
-    for yi, a, b, c in zip(y, s2b, ss, sg_multi):
-        ax.plot([min(a, b, c), max(a, b, c)], [yi, yi],
+    for yi, a, b, c, d in zip(y, s2b, ss, sg_multi, isn_multi):
+        vals = (a, b, c, d)
+        ax.plot([min(vals), max(vals)], [yi, yi],
                 color=fs.PALETTE["neutral_light"], lw=0.9, zorder=1)
         ax.scatter(a, yi, s=22, marker="o", color=blue, zorder=3,
                    edgecolor="white", linewidth=0.3)
         ax.scatter(b, yi, s=22, marker="s", color=grey, zorder=3,
                    edgecolor="white", linewidth=0.3)
         ax.scatter(c, yi, s=22, marker="^", color=green, zorder=3,
+                   edgecolor="white", linewidth=0.3)
+        ax.scatter(d, yi, s=22, marker="v", color=purple, zorder=3,
                    edgecolor="white", linewidth=0.3)
     ax.set_xscale("log")
     ax.set_yticks(y)
@@ -206,7 +214,8 @@ def main():
     fs.panel_label(ax, "D")
     handles = [Line2D([], [], marker="o", color=blue, ls="", ms=3.5, label="Strain2bScan"),
                Line2D([], [], marker="s", color=grey, ls="", ms=3.5, label="StrainScan"),
-               Line2D([], [], marker="^", color=green, ls="", ms=3.5, label="StrainGST")]
+               Line2D([], [], marker="^", color=green, ls="", ms=3.5, label="StrainGST"),
+               Line2D([], [], marker="v", color=purple, ls="", ms=3.5, label="inStrain")]
     ax.xaxis.set_major_locator(FixedLocator([1, 10, 100, 1000]))
     ax.xaxis.set_major_formatter(FixedFormatter(["1", "10", "100", "1000"]))
     ax.xaxis.set_minor_formatter(NullFormatter())
